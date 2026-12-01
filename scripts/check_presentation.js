@@ -204,7 +204,8 @@ assert(!html.includes('SCIENTIFIC CATALOG'));assert(!html.includes('data-sort="w
 assert(html.includes('id="additional-downloads"'));assert(!html.includes('id="additional-downloads" open'));
 assert(html.includes('id="host"'));assert(html.includes('assets/logo.svg'));
 assert(html.includes('aria-labelledby="detail-name"'));
-assert.equal((html.match(/data-jump=/g)||[]).length,6);
+assert.equal((html.match(/data-jump=/g)||[]).length,7);
+assert(html.includes('data-jump="scientific-source"'));
 const definitions=vm.runInContext('columnDefinitions',context);
 assert.deepEqual(Array.from(definitions,c=>c.key),['source_name','classification_labels','ra_deg','dec_deg','galactic_l_deg','galactic_b_deg','preferred_distance_pc','preferred_orbital_period_h','preferred_wd_spin_period_s','radio_measurements','gaia_dr3_id']);
 assert.equal((context.tableHead().match(/<th\b/g)||[]).length,11);

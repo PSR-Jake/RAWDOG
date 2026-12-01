@@ -1,0 +1,293 @@
+{
+  "node": "v24.22.3",
+  "playwright": "1.62.1",
+  "engines": {
+    "chromium": {
+      "status": "passed",
+      "version": "158.0.8127.0",
+      "desktop": {
+        "checks": [
+          "final version, citation, local documentation and release asset URL",
+          "system aliases, exact Gaia IDs, five alternative distance disclosures, source permalink",
+          "DR2 mode intervals, excluded counterpart, prior-scale evidence permalink, literature quote, and Gaia figure credits",
+          "separate original flux and adopted-distance references in the derived radio record",
+          "radio frequencies, scopes, status, luminosity separation, publication versus classification, provenance and record links",
+          "X-ray values, limits, route-specific absorption, shared context, record reload and exact desktop exports",
+          "frozen archive, sky map, CMD, and historical website modes"
+        ],
+        "exports": {
+          "systems": [
+            "gaia-dr3:5946454415417964032"
+          ],
+          "empty": [],
+          "radio": [
+            "RAD:R0040",
+            "RAD:R0032",
+            "RAD:R0033",
+            "RAD:R0034",
+            "RAD:R0027",
+            "RAD:R0017",
+            "RAD:R0023",
+            "RAD:R0004",
+            "RAD:R0002",
+            "RAD:R0046",
+            "RAD:R0005",
+            "RAD:R0020",
+            "RAD:R0003",
+            "RAD:R0010",
+            "RAD:R0013",
+            "RAD:R0043",
+            "RAD:R0012",
+            "RAD:R0051",
+            "RAD:R0022",
+            "RAD:R0038",
+            "RAD:R0008",
+            "RAD:R0026",
+            "RAD:R0024",
+            "RAD:M06286",
+            "RAD:R0064",
+            "RAD:R0088",
+            "RAD:R0091",
+            "RAD:R0094",
+            "RAD:R0061",
+            "RAD:R0007",
+            "RAD:R0016",
+            "RAD:R0029",
+            "RAD:R0021",
+            "RAD:R0030",
+            "RAD:R0037",
+            "RAD:R0067",
+            "RAD:R0044",
+            "RAD:R0073",
+            "RAD:R0070",
+            "RAD:R0009",
+            "RAD:R0014"
+          ],
+          "polarization": [
+            "M07201",
+            "M07202",
+            "M07204",
+            "M07205",
+            "M07207",
+            "M07208",
+            "M07210",
+            "M07211",
+            "M07213",
+            "M07214",
+            "M07216",
+            "M07217",
+            "M07219",
+            "M07220",
+            "M07222",
+            "M07223",
+            "M07225",
+            "M07226",
+            "M07228",
+            "M07229",
+            "M07231",
+            "M07232",
+            "M07234",
+            "M07235",
+            "M07237",
+            "M07238",
+            "M07240",
+            "M07241",
+            "M07243",
+            "M07244",
+            "M07246",
+            "M07247",
+            "M07249",
+            "M07250",
+            "M07252",
+            "M07253",
+            "M07255",
+            "M07256"
+          ],
+          "xray": [
+            "M06052",
+            "M06053",
+            "M06054"
+          ],
+          "direct": [
+            "XFLUX:M04778"
+          ]
+        },
+        "viewport": {
+          "width": 1365,
+          "height": 950
+        },
+        "radioLayout": {
+          "table": 1256,
+          "container": 1256,
+          "overflowingHeaders": []
+        }
+      },
+      "narrow": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "dimensions": {
+          "top": true,
+          "width": 390,
+          "page": 390,
+          "container": 358,
+          "table": 1170
+        },
+        "exports": {
+          "narrow": [
+            "RAD:R0088"
+          ]
+        }
+      }
+    },
+    "firefox": {
+      "status": "passed",
+      "version": "153.0",
+      "desktop": {
+        "checks": [
+          "final version, citation, local documentation and release asset URL",
+          "system aliases, exact Gaia IDs, five alternative distance disclosures, source permalink",
+          "DR2 mode intervals, excluded counterpart, prior-scale evidence permalink, literature quote, and Gaia figure credits",
+          "separate original flux and adopted-distance references in the derived radio record",
+          "radio frequencies, scopes, status, luminosity separation, publication versus classification, provenance and record links",
+          "X-ray values, limits, route-specific absorption, shared context, record reload and exact desktop exports",
+          "frozen archive, sky map, CMD, and historical website modes"
+        ],
+        "exports": {
+          "systems": [
+            "gaia-dr3:5946454415417964032"
+          ],
+          "empty": [],
+          "radio": [
+            "RAD:R0040",
+            "RAD:R0032",
+            "RAD:R0033",
+            "RAD:R0034",
+            "RAD:R0027",
+            "RAD:R0017",
+            "RAD:R0023",
+            "RAD:R0004",
+            "RAD:R0002",
+            "RAD:R0046",
+            "RAD:R0005",
+            "RAD:R0020",
+            "RAD:R0003",
+            "RAD:R0010",
+            "RAD:R0013",
+            "RAD:R0043",
+            "RAD:R0012",
+            "RAD:R0051",
+            "RAD:R0022",
+            "RAD:R0038",
+            "RAD:R0008",
+            "RAD:R0026",
+            "RAD:R0024",
+            "RAD:M06286",
+            "RAD:R0064",
+            "RAD:R0088",
+            "RAD:R0091",
+            "RAD:R0094",
+            "RAD:R0061",
+            "RAD:R0007",
+            "RAD:R0016",
+            "RAD:R0029",
+            "RAD:R0021",
+            "RAD:R0030",
+            "RAD:R0037",
+            "RAD:R0067",
+            "RAD:R0044",
+            "RAD:R0073",
+            "RAD:R0070",
+            "RAD:R0009",
+            "RAD:R0014"
+          ],
+          "polarization": [
+            "M07201",
+            "M07202",
+            "M07204",
+            "M07205",
+            "M07207",
+            "M07208",
+            "M07210",
+            "M07211",
+            "M07213",
+            "M07214",
+            "M07216",
+            "M07217",
+            "M07219",
+            "M07220",
+            "M07222",
+            "M07223",
+            "M07225",
+            "M07226",
+            "M07228",
+            "M07229",
+            "M07231",
+            "M07232",
+            "M07234",
+            "M07235",
+            "M07237",
+            "M07238",
+            "M07240",
+            "M07241",
+            "M07243",
+            "M07244",
+            "M07246",
+            "M07247",
+            "M07249",
+            "M07250",
+            "M07252",
+            "M07253",
+            "M07255",
+            "M07256"
+          ],
+          "xray": [
+            "M06052",
+            "M06053",
+            "M06054"
+          ],
+          "direct": [
+            "XFLUX:M04778"
+          ]
+        },
+        "viewport": {
+          "width": 1365,
+          "height": 950
+        },
+        "radioLayout": {
+          "table": 1256,
+          "container": 1256,
+          "overflowingHeaders": []
+        }
+      },
+      "narrow": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "dimensions": {
+          "top": true,
+          "width": 390,
+          "page": 390,
+          "container": 358,
+          "table": 1170
+        },
+        "exports": {
+          "narrow": [
+            "RAD:R0088"
+          ]
+        }
+      }
+    }
+  },
+  "website_source_sha256": {
+    "index.html": "b0a4d713e34cec975c27a790e766070673c2604af6ba419d9ebaaf2bd5d1f322",
+    "assets/app.js": "8951b2e8ddd4b70c2d2f4dfe72ffa9e4d22f09353a32360ae950213c1400c644",
+    "assets/explorer.js": "a6d7571d04a70196aa5a3d58e895e981c4c3790112114c7f48ee02be1a25e2b3",
+    "assets/style.css": "ec587a57d4c0d7238c1671236a592b77b577e5053b533ca182b2568be36bc8c7",
+    "assets/catalog.json": "556fa2b7a86502a90a04dd494effa89569b3a607f0cdd23fcf857848718c3ee4",
+    "assets/reference_links.json": "3b0f2f3b0fe61e99e677e60c9b1617a3f199e5005dafc336863892274c9a5d73",
+    "assets/phase-d-v1/SHA256SUMS.txt": "cce7ba81a755e97e1e8486c0afe793fe75433c953495eaf73ed562077bc7567d"
+  }
+}

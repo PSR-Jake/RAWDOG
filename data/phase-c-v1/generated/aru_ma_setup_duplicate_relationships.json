@@ -1,0 +1,18 @@
+[
+  {
+    "location": "§1.3.2",
+    "measurement_id": "M01440",
+    "rationale": "Same nominal 5.5 GHz program-level description. No distinct observing epoch is established.",
+    "reference_key": "Mason+24_ARUMa",
+    "related_measurement_id": "M01442",
+    "relationship": "identical_metadata_independence_unresolved"
+  },
+  {
+    "location": "§1.3.2",
+    "measurement_id": "M01444",
+    "rationale": "Same nominal 9.0 GHz program-level description. No distinct observing epoch is established.",
+    "reference_key": "Mason+24_ARUMa",
+    "related_measurement_id": "M01446",
+    "relationship": "identical_metadata_independence_unresolved"
+  }
+]

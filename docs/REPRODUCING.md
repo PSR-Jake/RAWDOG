@@ -1,4 +1,6 @@
-# Reproduce RAWDOG
+# Reproduce historical RAWDOG v1.0.4
+
+For v1.1.0 use the [release build and validation procedure](RELEASE_1.1.0.md#build-and-verify).
 
 Run the following commands from the repository root.
 

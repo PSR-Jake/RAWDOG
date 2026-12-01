@@ -1,0 +1,14 @@
+program_id,references,facility,program_context,target_selection,parent_sample_status,location,relationship
+barrett_vla_mcv,Barrett+20,VLA,targeted_survey_and_repeat_observations,Known magnetic CVs prioritized by subtype; includes previously detected systems.,described_in_paper_not_ingested,"§2, §3.1 and Table 1",primary_observing_program
+hewitt_thunderkat,Hewitt+20,MeerKAT,targeted_survey,Nearby nova-like CVs selected by distance and orbital-period criteria.,published_target_sample_not_ingested,§2–3 and Tables 1–3,primary_observing_program
+coppejans_novalikes,Coppejans+15,VLA,targeted_observations,"Four literature-selected nova-like CVs, two epochs each.",published_target_sample,§2–4 and Tables 1–3,primary_observing_program
+coppejans_dwarf_novae,Coppejans+16,VLA,targeted_state_triggered_follow_up,Optically monitored dwarf novae; ToO visits triggered during outburst or superoutburst.,published_target_sample_not_ingested,§2–3 and Tables 1–3,primary_observing_program
+ridder_vlass,Ridder+23,VLA,archival_survey_counterpart_search,CV positions searched in VLASS Quick Look survey images.,literature_sample_defined_not_ingested,§2 and Table 2,primary_archival_measurement_program
+ridder_qs_vir,Ridder+25_QSVir,VLA,targeted_multiwavelength_follow_up,QS Vir follow-up of a VLASS radio detection.,single_system_follow_up,§2 and radio measurement tables,primary_observing_program
+ridder_broadband,Ridder+26_Broadband,VLA,targeted_and_archival,Broadband observations of selected radio-emitting CVs.,published_target_sample_not_ingested,observing log and radio analysis,primary_observing_program
+rose_racs_mid,Rose+26,ASKAP,serendipitous_survey_discovery,Circularly polarized RACS-mid sources without known optical identification at search.,survey_parent_not_ingested,ASKAP Methods and Extended Data Table 1,primary_archival_measurement_program
+deruiter_lofar,deRuiter+25,LOFAR,serendipitous_discovery_and_archival_search,Snapshot variability search followed by archival and targeted investigations of ILT J1101.,survey_parent_not_ingested,Methods and Extended Data Table 1,primary_observing_program
+hurley_walker_uhf_followup,Hurley-Walker+24,MeerKAT,targeted_follow_up,Off-pulse sensitivity at the localized GLEAM-X source.,single_system_follow_up,§2.2,primary_observing_program
+anumar_emu,Anumarlapudi+25,ASKAP,serendipitous_survey_discovery,EMU discovery imaging at the position of J1448.,survey_parent_not_ingested,§2.1 and Table 1,primary_archival_measurement_program
+anumar_burst_study,Anumarlapudi+25,ASKAP; ATCA; MeerKAT,discovery_and_follow_up_pulse_analysis,"Bright, detected bursts in the discovery and follow-up data.",single_system_follow_up,§2.1 and Table B1,primary_observing_program
+mcsweeney_pulses,McSweeney+26_GPMJ0715_data,MWA; MeerKAT,archival_and_targeted_pulse_sampling,Detected pulse sample grouped by receiver reference frequency.,detected_pulses_only,toas.ecsv and discovery paper,primary_observing_program

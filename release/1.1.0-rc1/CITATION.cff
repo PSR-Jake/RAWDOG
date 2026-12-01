@@ -1,0 +1,20 @@
+# UNAPPROVED DRAFT. Keep outside the repository root until explicitly approved.
+# Replace all bracketed placeholders. Verify creator order, types and affiliations.
+# Add verified ORCID, released version/date, license and DOI only after approval.
+cff-version: 1.2.0
+message: "Draft citation metadata for maintainer review. Replace placeholders before publication."
+title: "RAWDOG — RAdio White Dwarf catalOG"
+type: software
+version: 1.1.0-rc1
+repository-code: "https://github.com/PSR-Jake/RAWDOG"
+authors:
+  - family-names: "[APPROVED FAMILY NAME]"
+    given-names: "[APPROVED GIVEN NAMES]"
+    affiliation: "[APPROVED AFFILIATION, IF APPLICABLE]"
+preferred-citation:
+  type: data
+  title: "RAWDOG — RAdio White Dwarf catalOG, version 1.1.0-rc1"
+  authors:
+    - family-names: "[APPROVED DATA CREATOR FAMILY NAME]"
+      given-names: "[APPROVED DATA CREATOR GIVEN NAMES]"
+  url: "https://github.com/PSR-Jake/RAWDOG"

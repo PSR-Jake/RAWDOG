@@ -1,0 +1,345 @@
+{
+  "browser_download_verification": {
+    "chromium": {
+      "direct": {
+        "columns": 28,
+        "rows": 1
+      },
+      "empty": {
+        "columns": 43,
+        "rows": 0
+      },
+      "narrow": {
+        "columns": 110,
+        "rows": 1
+      },
+      "polarization": {
+        "columns": 59,
+        "rows": 38
+      },
+      "radio": {
+        "columns": 110,
+        "rows": 41
+      },
+      "systems": {
+        "columns": 43,
+        "rows": 1
+      },
+      "xray": {
+        "columns": 103,
+        "rows": 3
+      }
+    },
+    "firefox": {
+      "direct": {
+        "columns": 28,
+        "rows": 1
+      },
+      "empty": {
+        "columns": 43,
+        "rows": 0
+      },
+      "narrow": {
+        "columns": 110,
+        "rows": 1
+      },
+      "polarization": {
+        "columns": 59,
+        "rows": 38
+      },
+      "radio": {
+        "columns": 110,
+        "rows": 41
+      },
+      "systems": {
+        "columns": 43,
+        "rows": 1
+      },
+      "xray": {
+        "columns": 103,
+        "rows": 3
+      }
+    }
+  },
+  "engines": {
+    "chromium": {
+      "desktop": {
+        "checks": [
+          "system aliases, exact Gaia IDs, five alternative distance disclosures, source permalink",
+          "radio frequencies, scopes, status, luminosity separation, publication versus classification, provenance and record links",
+          "X-ray values, limits, route-specific absorption, shared context, record reload and exact desktop exports",
+          "frozen archive, sky map, CMD, and historical website modes"
+        ],
+        "exports": {
+          "direct": [
+            "XFLUX:M04778"
+          ],
+          "empty": [],
+          "polarization": [
+            "M07201",
+            "M07202",
+            "M07204",
+            "M07205",
+            "M07207",
+            "M07208",
+            "M07210",
+            "M07211",
+            "M07213",
+            "M07214",
+            "M07216",
+            "M07217",
+            "M07219",
+            "M07220",
+            "M07222",
+            "M07223",
+            "M07225",
+            "M07226",
+            "M07228",
+            "M07229",
+            "M07231",
+            "M07232",
+            "M07234",
+            "M07235",
+            "M07237",
+            "M07238",
+            "M07240",
+            "M07241",
+            "M07243",
+            "M07244",
+            "M07246",
+            "M07247",
+            "M07249",
+            "M07250",
+            "M07252",
+            "M07253",
+            "M07255",
+            "M07256"
+          ],
+          "radio": [
+            "RAD:R0040",
+            "RAD:R0032",
+            "RAD:R0033",
+            "RAD:R0034",
+            "RAD:R0027",
+            "RAD:R0017",
+            "RAD:R0023",
+            "RAD:R0004",
+            "RAD:R0002",
+            "RAD:R0046",
+            "RAD:R0005",
+            "RAD:R0020",
+            "RAD:R0003",
+            "RAD:R0010",
+            "RAD:R0013",
+            "RAD:R0043",
+            "RAD:R0012",
+            "RAD:R0051",
+            "RAD:R0022",
+            "RAD:R0038",
+            "RAD:R0008",
+            "RAD:R0026",
+            "RAD:R0024",
+            "RAD:M06286",
+            "RAD:R0064",
+            "RAD:R0088",
+            "RAD:R0091",
+            "RAD:R0094",
+            "RAD:R0061",
+            "RAD:R0007",
+            "RAD:R0016",
+            "RAD:R0029",
+            "RAD:R0021",
+            "RAD:R0030",
+            "RAD:R0037",
+            "RAD:R0067",
+            "RAD:R0044",
+            "RAD:R0073",
+            "RAD:R0070",
+            "RAD:R0009",
+            "RAD:R0014"
+          ],
+          "systems": [
+            "gaia-dr3:5946454415417964032"
+          ],
+          "xray": [
+            "M06052",
+            "M06053",
+            "M06054"
+          ]
+        },
+        "radioLayout": {
+          "container": 1256,
+          "overflowingHeaders": [],
+          "table": 1256
+        },
+        "viewport": {
+          "height": 950,
+          "width": 1365
+        }
+      },
+      "narrow": {
+        "dimensions": {
+          "container": 358,
+          "page": 390,
+          "table": 1170,
+          "top": true,
+          "width": 390
+        },
+        "exports": {
+          "narrow": [
+            "RAD:R0088"
+          ]
+        },
+        "viewport": {
+          "height": 844,
+          "width": 390
+        }
+      },
+      "status": "passed",
+      "version": "158.0.8127.0"
+    },
+    "firefox": {
+      "desktop": {
+        "checks": [
+          "system aliases, exact Gaia IDs, five alternative distance disclosures, source permalink",
+          "radio frequencies, scopes, status, luminosity separation, publication versus classification, provenance and record links",
+          "X-ray values, limits, route-specific absorption, shared context, record reload and exact desktop exports",
+          "frozen archive, sky map, CMD, and historical website modes"
+        ],
+        "exports": {
+          "direct": [
+            "XFLUX:M04778"
+          ],
+          "empty": [],
+          "polarization": [
+            "M07201",
+            "M07202",
+            "M07204",
+            "M07205",
+            "M07207",
+            "M07208",
+            "M07210",
+            "M07211",
+            "M07213",
+            "M07214",
+            "M07216",
+            "M07217",
+            "M07219",
+            "M07220",
+            "M07222",
+            "M07223",
+            "M07225",
+            "M07226",
+            "M07228",
+            "M07229",
+            "M07231",
+            "M07232",
+            "M07234",
+            "M07235",
+            "M07237",
+            "M07238",
+            "M07240",
+            "M07241",
+            "M07243",
+            "M07244",
+            "M07246",
+            "M07247",
+            "M07249",
+            "M07250",
+            "M07252",
+            "M07253",
+            "M07255",
+            "M07256"
+          ],
+          "radio": [
+            "RAD:R0040",
+            "RAD:R0032",
+            "RAD:R0033",
+            "RAD:R0034",
+            "RAD:R0027",
+            "RAD:R0017",
+            "RAD:R0023",
+            "RAD:R0004",
+            "RAD:R0002",
+            "RAD:R0046",
+            "RAD:R0005",
+            "RAD:R0020",
+            "RAD:R0003",
+            "RAD:R0010",
+            "RAD:R0013",
+            "RAD:R0043",
+            "RAD:R0012",
+            "RAD:R0051",
+            "RAD:R0022",
+            "RAD:R0038",
+            "RAD:R0008",
+            "RAD:R0026",
+            "RAD:R0024",
+            "RAD:M06286",
+            "RAD:R0064",
+            "RAD:R0088",
+            "RAD:R0091",
+            "RAD:R0094",
+            "RAD:R0061",
+            "RAD:R0007",
+            "RAD:R0016",
+            "RAD:R0029",
+            "RAD:R0021",
+            "RAD:R0030",
+            "RAD:R0037",
+            "RAD:R0067",
+            "RAD:R0044",
+            "RAD:R0073",
+            "RAD:R0070",
+            "RAD:R0009",
+            "RAD:R0014"
+          ],
+          "systems": [
+            "gaia-dr3:5946454415417964032"
+          ],
+          "xray": [
+            "M06052",
+            "M06053",
+            "M06054"
+          ]
+        },
+        "radioLayout": {
+          "container": 1256,
+          "overflowingHeaders": [],
+          "table": 1256
+        },
+        "viewport": {
+          "height": 950,
+          "width": 1365
+        }
+      },
+      "narrow": {
+        "dimensions": {
+          "container": 358,
+          "page": 390,
+          "table": 1170,
+          "top": true,
+          "width": 390
+        },
+        "exports": {
+          "narrow": [
+            "RAD:R0088"
+          ]
+        },
+        "viewport": {
+          "height": 844,
+          "width": 390
+        }
+      },
+      "status": "passed",
+      "version": "153.0"
+    },
+    "webkit": {
+      "reason": "WebKit 26.5 installed but unable to launch: host lacks libgtk-4, Graphene, HarfBuzz ICU, libmanette, libhyphen and GLESv2.",
+      "status": "unavailable"
+    }
+  },
+  "node": "v24.22.3",
+  "playwright": "1.62.1",
+  "test_environment": "headless Linux; responsive top-level viewports; no physical mobile devices"
+}

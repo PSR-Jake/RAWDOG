@@ -1,0 +1,10 @@
+{
+  "dataset_url": "https://dc.zah.uni-heidelberg.de/tableinfo/gdr2dist.main",
+  "posterior_mode": [
+    "M00604", "M00716", "M00857", "M00940", "M02229", "M03546", "M03661"
+  ],
+  "prior_scale": "M02230",
+  "literature_quote": "M04047",
+  "literature_location": "Wörpel et al. (2020), Table 1",
+  "literature_url": "https://doi.org/10.1051/0004-6361/202038038"
+}

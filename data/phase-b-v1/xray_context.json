@@ -1,0 +1,72 @@
+{
+  "M00772": {
+    "normalization_value": "3.5e31"
+  },
+  "M02093": {
+    "range_low": "8.0e28",
+    "range_high": "9.5e28"
+  },
+  "M02188": {
+    "normalization_value": "6e30"
+  },
+  "M03725": {
+    "review_note": "The ledger identifies a survey-band flux. Exact band and absorption convention are not stated in this record."
+  },
+  "M04373": {
+    "energy_range_kev": [
+      "0.3",
+      "10"
+    ],
+    "model": "blackbody (kT=0.3 keV) or power law (Gamma=2)",
+    "normalization_upper_range": [
+      "1.0e30",
+      "1.6e30"
+    ],
+    "review_note": "Model-dependent range of upper limits, not a luminosity interval. Swift XRT Methods."
+  },
+  "M04374": {
+    "upper_limit_value": "5e29",
+    "approximate": true,
+    "review_note": "Rodriguez+26 §4.2 value at the paper-adopted SED distance."
+  },
+  "M04492": {
+    "input_distance_id": "M04418",
+    "model": "power law (Gamma=2)",
+    "uncertainty_basis": "distance_only_on_upper_limit"
+  },
+  "M04493": {
+    "input_distance_id": "M04418",
+    "model": "blackbody (kT=0.3 keV)",
+    "uncertainty_basis": "distance_only_on_upper_limit"
+  },
+  "M06052": {
+    "derivation_route": "published_bolometric_model_flux_at_paper_distance",
+    "input_flux_id": "M06051",
+    "model": "three-temperature plasma",
+    "approximate": true
+  },
+  "M06053": {
+    "derivation_route": "existing_rawdog_flux_to_luminosity",
+    "input_distance_id": "M05976",
+    "input_flux_id": "M06051",
+    "model": "three-temperature plasma",
+    "review_note": "Existing flux-based calculation at the adopted Gaia EDR3 geometric distance. The rounded paper luminosity M06052 was not its numerical input."
+  },
+  "M06580": {
+    "energy_range_kev": [
+      "0.3",
+      "10"
+    ],
+    "approximate": true,
+    "review_note": "Explicit Swift/XRT band in Castro Segura+20 §3.5. Integrated system estimate."
+  },
+  "M06586": {
+    "model": "blackbody",
+    "approximate": true,
+    "review_note": "Conditional luminosity of the soft X-ray blackbody component. Band convention is not independently established for this component."
+  },
+  "M07159": {
+    "review_note": "Schwope+23 abstract and Table 1 report the mean 0.2–10 keV estimate in scaled units.",
+    "model": "thermal plasma plus power law"
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "groups": [
+    {
+      "observation_ids": [
+        "R0046",
+        "R0051",
+        "R0052",
+        "R0056",
+        "R0061",
+        "R0066",
+        "R0067",
+        "R0071",
+        "R0072",
+        "R0073"
+      ],
+      "reference_key": "Hewitt+20",
+      "location": "§3, nominal MeerKAT setup and Tables 2–3",
+      "frequency": {
+        "center_ghz": "1.284",
+        "bandwidth_ghz": "0.856"
+      },
+      "rationale": "Use the setup specified for these ThunderKAT observations. Ridder+23 Table 4 lists 0.43–2.1 GHz for some of the same observations. Flagging and effective/usable coverage are not inferred."
+    },
+    {
+      "observation_ids": [
+        "R0049",
+        "R0050",
+        "R0062",
+        "R0063",
+        "R0065",
+        "R0068",
+        "R0069",
+        "R0083"
+      ],
+      "reference_key": "Coppejans+15",
+      "location": "Tables 2–3, including Table 3 footnote d",
+      "observable": "image_peak_brightness",
+      "statistic": "image_peak",
+      "scope": "continuum_image",
+      "frequency": {
+        "low_ghz": "4.226",
+        "high_ghz": "8.096",
+        "bounds_type": "reported_observing_band",
+        "bandwidth_ghz": "4.096"
+      },
+      "rationale": "Table 3 reports per-beam peaks, image RMS and 3-sigma limits. The detected sources are described as consistent with point sources. Preserve the image observable and the qualification.",
+      "uncertainty_basis": "image_rms"
+    },
+    {
+      "observation_ids": [
+        "R0054",
+        "R0055",
+        "R0057",
+        "R0058"
+      ],
+      "reference_key": "Coppejans+16",
+      "location": "Table 2 observing log, full-band setup and start MJD",
+      "frequency": {
+        "low_ghz": "7.976",
+        "high_ghz": "12.022",
+        "bounds_type": "reported_observing_band",
+        "bandwidth_ghz": "4.046"
+      },
+      "rationale": "Use the Table 2 full-band setup and start MJD. The separately tabulated sub-bands describe other measurements. Calendar conversions use UTC for these observing-log MJDs."
+    }
+  ],
+  "observations": {
+    "R0054": {
+      "mjd_utc": "56984.28431",
+      "emission_state": "superoutburst"
+    },
+    "R0055": {
+      "mjd_utc": "56985.22726",
+      "emission_state": "superoutburst"
+    },
+    "R0057": {
+      "mjd_utc": "57029.43229",
+      "emission_state": "superoutburst",
+      "superseded_evidence_ids": [
+        "M06164"
+      ]
+    },
+    "R0058": {
+      "mjd_utc": "57028.06830",
+      "emission_state": "superoutburst",
+      "superseded_evidence_ids": [
+        "M06152",
+        "M06165"
+      ],
+      "compilation": {
+        "reference_key": "Ridder+23",
+        "location": "Table 4 and its Table 3 error-policy note",
+        "floor_fraction": "0.10",
+        "numerical_inflation": "true"
+      }
+    },
+    "R0065": {
+      "publication": {
+        "status": "non_detection",
+        "reference_key": "Coppejans+15",
+        "location": "Tables 2–3, V1084 Her obs. 1"
+      },
+      "limit_sigma": "3",
+      "rms_ujy_per_beam": "3.4",
+      "rms_measurement_id": "M04096",
+      "time_text": "2014-03-22 07:40:37.0 UT"
+    },
+    "R0074": {
+      "frequency": {
+        "reference_ghz": "4.599",
+        "reference_type": "reported_center",
+        "reference_key": "Russell+16",
+        "location": "Table 1"
+      },
+      "uncertainty_basis": "statistical",
+      "systematic_fraction_excluded": "0.01",
+      "compilation": {
+        "reference_key": "Ridder+23",
+        "location": "Table 4 and its Table 3 error-policy note",
+        "floor_fraction": "0.10",
+        "numerical_inflation": "false"
+      }
+    },
+    "R0075": {
+      "frequency": {
+        "reference_ghz": "4.599",
+        "reference_type": "reported_center",
+        "reference_key": "Russell+16",
+        "location": "Table 1"
+      },
+      "uncertainty_basis": "original_statistical_compiled_floor",
+      "systematic_fraction_excluded": "0.01",
+      "compilation": {
+        "reference_key": "Ridder+23",
+        "location": "Table 4 and its Table 3 error-policy note",
+        "floor_fraction": "0.10",
+        "numerical_inflation": "true"
+      }
+    },
+    "R0077": {
+      "reference_key": "Pelisoli+23",
+      "location": "Fig. 1 and Radio observations methods",
+      "observable": "image_peak_brightness",
+      "statistic": "observed_peak_envelope",
+      "scope": "pulse_snapshot",
+      "resolution_s": "2",
+      "approximate": true,
+      "rationale": "The 15 mJy/beam envelope describes detected fast images. It is neither an upper limit from non-detection nor a representative pulse amplitude."
+    },
+    "R0078": {
+      "reference_key": "deRuiter+25",
+      "location": "Fig. 1 and Extended Data Table 1 including footnote",
+      "observable": "image_peak_brightness",
+      "statistic": "pulse_peak_range",
+      "scope": "pulse_snapshot",
+      "resolution_s": "8",
+      "event_count": "7",
+      "rationale": "The published range of detected image peaks is reported separately from the brightest 1-second slice.",
+      "primary_measurement_id": "M04345"
+    },
+    "R0081": {
+      "reference_key": "Rose+26",
+      "location": "Extended Data Table 1, RACS-mid 2020-12-27, and Methods: ASKAP",
+      "observable": "image_peak_brightness",
+      "statistic": "image_peak",
+      "scope": "continuum_image",
+      "frequency": {
+        "center_ghz": "1.365",
+        "bandwidth_ghz": "0.288"
+      },
+      "uncertainty_basis": "quadrature_fit_rms_flux_scale",
+      "systematic_fraction_included": "0.06",
+      "rationale": "M04740 records a time- and frequency-averaged image peak reported in mJy/beam. This row uses the RACS-mid setup rather than a range spanning other telescope observations.",
+      "publication_quantity": {
+        "value": "22.9",
+        "unit": "mJy beam-1",
+        "error_minus": "2.3",
+        "error_plus": "2.3"
+      }
+    },
+    "R0083": {
+      "publication": {
+        "status": "non_detection",
+        "reference_key": "Coppejans+15",
+        "location": "Tables 2–3, V1084 Her obs. 2"
+      },
+      "limit_sigma": "3",
+      "rms_ujy_per_beam": "3.8",
+      "rms_measurement_id": "M04100",
+      "supporting_measurement_ids": [
+        "M04100",
+        "M04023"
+      ],
+      "time_text": "2014-03-31 14:20:34 UT",
+      "rationale": "The 11.4 µJy/beam limit is obs. 2 in Table 3. M04095 describes obs. 1 at 10.2 µJy/beam. The ledger has obs. 2 RMS and non-detection context but no dedicated obs. 2 bound ID."
+    },
+    "R0097": {
+      "reference_key": "Anumarlapudi+25",
+      "location": "§2.1 and Table 1, ASKAP EMU discovery",
+      "observable": "flux_density",
+      "statistic": "time_frequency_average",
+      "scope": "continuum_image",
+      "rationale": "The 0.76 ± 0.04 mJy discovery-image result is a distinct measurement from bright-burst Stokes I and fractional polarization.",
+      "publication_quantity": {
+        "value": "0.76",
+        "unit": "mJy",
+        "error_minus": "0.04",
+        "error_plus": "0.04"
+      }
+    },
+    "R0049": {
+      "time_text": "2014-04-02 00:08:24 UT"
+    },
+    "R0050": {
+      "time_text": "2014-04-02 18:56:25.0 UT"
+    },
+    "R0062": {
+      "time_text": "2014-03-13 08:17:09.0 UT"
+    },
+    "R0063": {
+      "time_text": "2014-03-15 07:57:21.0 UT"
+    },
+    "R0068": {
+      "time_text": "2014-04-07 13:52:33.0 UT"
+    },
+    "R0069": {
+      "time_text": "2014-04-14 14:09:57.0 UT"
+    }
+  },
+  "pulse_data": {
+    "reference_key": "McSweeney+26_GPMJ0715_data",
+    "url": "https://zenodo.org/api/records/21386095/files/toas.ecsv/content",
+    "sha256": "613c58863932d1186c1bba7cd047bf542a0fa74c24ece65dd9d29ae54be29d18",
+    "groups": {
+      "R0098": {
+        "telescope": "MWA",
+        "frequency_mhz": "154.24",
+        "count": 5,
+        "author_value_jy": "1.561216619447534",
+        "author_observation_id": "1426499024",
+        "author_time_mjd": "60754.405851930234"
+      },
+      "R0099": {
+        "telescope": "MWA",
+        "frequency_mhz": "200.32",
+        "count": 179,
+        "author_value_jy": "1.77845107732163",
+        "author_observation_id": "1425559264",
+        "author_time_mjd": "60743.530075270195"
+      },
+      "R0100": {
+        "telescope": "MeerKAT",
+        "frequency_mhz": "812.87890625",
+        "count": 26,
+        "author_value_jy": "0.03300072260663683",
+        "author_observation_id": "1427553404_meerkat",
+        "author_time_mjd": "60766.60909001821"
+      },
+      "R0101": {
+        "telescope": "MeerKAT",
+        "frequency_mhz": "1279.40234375",
+        "count": 17,
+        "author_value_jy": "0.016158328711276797",
+        "author_observation_id": "1429537897_meerkat",
+        "author_time_mjd": "60789.57868699515"
+      }
+    }
+  },
+  "ilt_maximum": {
+    "record_id": "R0078:1s",
+    "measurement_id": "M04345",
+    "value_mjy_per_beam": "431",
+    "reference_key": "deRuiter+25",
+    "location": "Fig. 1b and Extended Data Table 1, asterisk at L801324"
+  },
+  "ilt_pulses": [
+    {
+      "measurement_id": "M04346",
+      "obs_id": "L259781",
+      "value": "68",
+      "error": "12"
+    },
+    {
+      "measurement_id": "M04347",
+      "obs_id": "L801324",
+      "value": "78",
+      "error": "11"
+    },
+    {
+      "measurement_id": "M04347",
+      "obs_id": "L801324",
+      "value": "256",
+      "error": "10"
+    },
+    {
+      "measurement_id": "M04348",
+      "obs_id": "L801338",
+      "value": "46",
+      "error": "14"
+    },
+    {
+      "measurement_id": "M04349",
+      "obs_id": "L801366",
+      "value": "93",
+      "error": "8"
+    },
+    {
+      "measurement_id": "M04350",
+      "obs_id": "L801380",
+      "value": "41",
+      "error": "6"
+    },
+    {
+      "measurement_id": "M04350",
+      "obs_id": "L801380",
+      "value": "",
+      "error": "7",
+      "qualification": "ArXiv Extended Data Table 1 gives 123 ± 7 mJy/beam. The frozen ledger transcribes 13 ± 7. The publisher table could not be independently resolved, so the scalar is withheld."
+    }
+  ]
+}

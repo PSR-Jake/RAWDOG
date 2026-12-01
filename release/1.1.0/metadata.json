@@ -1,0 +1,24 @@
+{
+  "website_revision": "web r27",
+  "status": "prepared for maintainer approval",
+  "evidence_snapshot": "v1.0.4",
+  "frozen_baselines": {
+    "catalog": "89c251b499a5bc1266aacd5d7be92fcfd0fc6669",
+    "website": "db9d84e54ea9144ffc684575b5e8ca42854d1665",
+    "phase_b": "3075bdd5d38f8f511e0cbcb8b20562e77b6bbe20",
+    "phase_c": "b88d1cc571d4dc32ff8c73435bfff96d2b182afe",
+    "phase_d": "970bcecdbafef0a3d08ae902fdbac2ceab4c866e"
+  },
+  "schemas": {
+    "phase_b_normalization": "1.0.0",
+    "phase_c_derived_products": "1.0.0",
+    "phase_d_website_projections": "1.0.0",
+    "release_manifest": "1.1.0"
+  },
+  "catalog_version": "1.1.0",
+  "author": "Jiaqi Zhao",
+  "accepted_candidate_commit": "3b97f3ad392fc87cf8cbf7c845be8c3e78153c50",
+  "license_scope_document": "LICENSING.md",
+  "reviewed_development_commit": "b88b1f80bc24425709c29aaa3d55f99408ff692c",
+  "public_base_commit": "db9d84e54ea9144ffc684575b5e8ca42854d1665"
+}

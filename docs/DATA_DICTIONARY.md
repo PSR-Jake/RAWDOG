@@ -89,3 +89,7 @@ Existing **key** values are preserved. **public_reference_url** selects a reacha
 `sky_plot_input.csv` and `cmd_plot_input.csv` join through exact source_id strings; every member has an inclusion flag and exclusion reason. The CMD table records uncorrected mean photometry, exact evidence IDs, adopted geometric distance, nonlinear magnitude bounds, approximate color uncertainty, method and qualifications. See PLOTTING_METHODS.md.
 
 AR Sco preferred radio-emission-region field is 42.7 ± 0.2 G (MCSE; not a physical confidence interval), distinct from the approximately 15 MG inferred WD polar field. Both are model-derived selections. Original abstract 43 MG and alternative model results remain in the measurement ledger. See RELEASE_NOTES.md and summary_changes.json.
+
+## Phase B development schema
+
+The [Phase B measurement dictionary](PHASE_B_DATA_DICTIONARY.md) describes the additive development products generated from this frozen release.

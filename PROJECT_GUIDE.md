@@ -2,7 +2,7 @@
 
 RAWDOG（RAdio White Dwarf catalOG）汇集白矮星系统及相关候选体的射电观测、物理性质、文献和证据。
 
-当前目录数据版本为 **1.0.4**，网站版本为 **web r26**。目录包含 59 个系统、100 条射电观测、7,219 条证据记录和 672 条参考文献。
+当前目录版本为 **v1.1.0**，网站版本为 **web r27**。历史证据快照是 **v1.0.4**。目录包含 59 个系统、100 条射电观测、7,219 条证据记录和 672 条参考文献。
 
 ## 核心文件
 
@@ -11,7 +11,7 @@ RAWDOG（RAdio White Dwarf catalOG）汇集白矮星系统及相关候选体的�
 | [README.md](README.md) | 项目概览、公开入口和引用方式 |
 | [index.html](index.html) | 网站入口 |
 | [assets/](assets/) | 网页样式、交互、逐源详情和主表坐标 |
-| [data/v1.0.4/](data/v1.0.4/) | 正式目录、射电观测、物理性质、证据、参考文献和校验和 |
+| [data/v1.0.4/](data/v1.0.4/) | 历史系统概览、射电观测、物理性质、证据、参考文献和校验和 |
 | [data/v1.0.4/emission_evidence.json](data/v1.0.4/emission_evidence.json) | 网页使用的射电和 X-ray 证据索引 |
 | [CMD 距离采用记录](docs/CMD_REVISION_WEB_R13.md) | GLEAM-X 的 Gaia CMD 距离采用依据 |
 | [figures/](figures/) | 各版本科学图件及可下载文件 |
@@ -47,7 +47,7 @@ node scripts/check_presentation.js
 
 - 主表 RA、Dec 使用 FK5、分点 J2000，分别显示时分秒和度分秒。Gl、Gb 显示四位小数。坐标输入、历元和个别源的参考系限定见[坐标方法](docs/TABLE_COORDINATES_FK5_J2000.md)。
 - 射电列按原始频段展示观测值。重复观测可以展开，每个数值链接到对应观测和证据。峰值亮度使用 µJy beam⁻¹，上限和边缘信号有明确标签。
-- Gaia CMD 包含 56 个系统，另外两个系统的排除理由见[当前 CMD 方法](docs/CMD_REVISION_WEB_R13.md)。
+- Gaia CMD 包含 56 个系统，另外三个系统的排除理由见[当前 CMD 方法](docs/CMD_REVISION_WEB_R13.md)。
 - 系统分类、host confidence、测量误差、模型假设和待审阅问题均可在逐源详情和证据中查看。
 
 ## 公开入口

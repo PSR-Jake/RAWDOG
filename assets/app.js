@@ -62,7 +62,7 @@ function radioTableCell(x){
    if(kind==='Peak-brightness range'&&present(r.peak_brightness_lower_uJy)&&present(r.peak_brightness_upper_uJy))value=r.peak_brightness_lower_uJy+'–'+r.peak_brightness_upper_uJy;
    if(kind==='Peak-brightness upper envelope')value=value.replace(/ peak brightness$/,'');
    const flux=missing?'No flux listed':value+' '+radioUnit(r);
-   const label=missing?r.radio_evidence_label.split(';')[0]:peak?'Peak brightness':kind==='Fitted pulse peak flux density'?'Pulse peak':r.is_upper_limit==='true'?'Upper limit':'';
+   const label=missing?r.radio_evidence_label.split(';')[0]:peak?(r.is_upper_limit==='true'?'Peak brightness upper limit':'Peak brightness'):kind==='Fitted pulse peak flux density'?'Pulse peak':r.is_upper_limit==='true'?'Upper limit':'';
    const marginal=r.radio_evidence_label==='Marginal reported signal'&&!missing?'Marginal signal':'';
    let epoch='';
    if(records.length>1){
@@ -121,7 +121,8 @@ function render(){
  $('#count').textContent=`${shown.length} / ${systems.length} systems · RAWDOG 1.0.4`;$('#empty').hidden=shown.length!==0;$('#export').disabled=false;updatePlots();
 }
 function updatePlots(){
- const on=$('#plot-filter').checked,allowed=new Set(shown.map(x=>x.token));
+ const on=$('#plot-filter').checked, science = window.phaseD?.systemTokens();
+ const allowed=science ?? new Set(shown.map(x=>x.token));
  for(let id of ['sky','cmd']){
   const obj=$('#'+id),doc=obj.contentDocument;
   if(doc)for(let p of doc.querySelectorAll('[data-token]'))p.style.display=(!on||allowed.has(p.getAttribute('data-token')))?'':'none';
@@ -131,7 +132,8 @@ function updatePlots(){
 }
 function setupPlot(obj){const doc=obj.contentDocument;if(!doc)return;for(let g of doc.querySelectorAll('[data-source]')){g.style.cursor='pointer';g.addEventListener('click',ev=>{ev.preventDefault();openSource(g.getAttribute('data-source'));});g.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();openSource(g.getAttribute('data-source'));}});}updatePlots();}
 for(let obj of document.querySelectorAll('.plot'))obj.addEventListener('load',()=>setupPlot(obj));
-$('#filters').addEventListener('input',render);$('#filters').addEventListener('submit',e=>e.preventDefault());$('#filters').addEventListener('reset',()=>setTimeout(render,0));$('#plot-filter').addEventListener('change',updatePlots);
+window.addEventListener('rawdog-system-filter',updatePlots);
+$('#filters').addEventListener('input',()=>{window.phaseD?.useHistoricalFilters();render();});$('#filters').addEventListener('submit',e=>e.preventDefault());$('#filters').addEventListener('reset',()=>{window.phaseD?.useHistoricalFilters();setTimeout(render,0);});$('#plot-filter').addEventListener('change',updatePlots);
 $('#active-filters').addEventListener('click',ev=>{const b=ev.target.closest('[data-clear-filter]');if(b){const el=$('#'+b.dataset.clearFilter);el.value='';render();el.focus();}});
 $('#systems').addEventListener('click',ev=>{const s=ev.target.closest('[data-source]');if(s)openSource(s.dataset.source,true,s.dataset.section,s.dataset.matchRadio);const b=ev.target.closest('[data-sort]');if(b){sortAsc=sortKey===b.dataset.sort?!sortAsc:true;sortKey=b.dataset.sort;render();$('#systems [data-sort="'+sortKey+'"]').focus();}});
 function exportCSV(){const text=csvText(shown,Object.keys(systems[0].summary));const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='RAWDOG-v1.0.4-filtered-systems.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
@@ -239,7 +241,7 @@ function xrayOverview(x,refs){
  for(const r of e.xray.filter(r=>!r.available))html+='<details class="record"><summary>'+esc(r.measurement_id)+' · recorded luminosity status</summary>'+fields(r,['value_text','method','assumption','reference_key','location'])+'</details>';
  return html;
 }
-function sourceDetail(d,x,radioLabel=''){
+function sourceDetail(d,x,radioLabel='', currentEvidence=false){
  const s=d.summary;
  let html=`<h2>${symbol(x)}${esc(s.source_name)}</h2><h3 id="source-overview" tabindex="-1">Source overview</h3><div class="tags">${tags(s)}</div><p><strong>WD host: ${esc(labels[s.white_dwarf_host_confidence])}.</strong> ${esc(pretty(s.magnetic_subclass_or_status||s.proposed_or_disputed_interpretation||s.published_subclass_labels))}</p>`;
  if(s.gaia_dr3_id)html+=`<p class="source-identity">Gaia DR3 ${gaiaLink(s.gaia_dr3_id)}</p>`;
@@ -264,7 +266,9 @@ function sourceDetail(d,x,radioLabel=''){
  html+='<details class="record"><summary><strong>Plot inputs, coordinate provenance & distance qualifications</strong></summary><h4>Sky coordinates</h4>'+fields(d.sky,Object.keys(d.sky).filter(k=>!['token','display_group','qualified_status'].includes(k)))+'<h4>Main Gaia CMD</h4>'+fields(x.cmd,Object.keys(x.cmd).filter(k=>!['token','display_group','qualified_status'].includes(k)))+'</details>';
  html+='<details class="record"><summary><strong>All measurement evidence & alternatives</strong> · '+d.measurements.length+' records</summary><p class="muted">Original values, components, methods, assumptions and uncertainty conventions retained.</p>';
  const groups={};for(let r of d.measurements)(groups[r.public_property_group]??=[]).push(r);
- for(let [group,records] of Object.entries(groups).sort(([a],[b])=>a.localeCompare(b))){html+=`<details class="record"><summary><strong>${esc(group)}</strong> · ${records.length} records</summary>`;for(let r of records)html+=`<details class="record" id="${esc(r.measurement_id)}"><summary>${esc(r.measurement_id)} · ${esc(pretty(r.parameter))} · ${value(r)}</summary>${fields(r,['component','value_numeric','value_text','unit','error_minus','error_plus','lower_bound','upper_bound','public_limit_label','uncertainty_convention','public_uncertainty_label','method','assumption','epoch_or_state','reference_key','location','evidence_label','is_derived','derived_from','adoption_reason','research_date'])}</details>`;html+='</details>';}
+ for(let [group,records] of Object.entries(groups).sort(([a],[b])=>a.localeCompare(b))){html+=`<details class="record"><summary><strong>${esc(group)}</strong> · ${records.length} records</summary>`;for(let r of records){
+ const correction=currentEvidence && window.phaseD?.evidenceCorrection(r.measurement_id);
+ html+=`<details class="record" id="${esc(r.measurement_id)}"><summary>${esc(r.measurement_id)} · ${correction?'Original v1.0.4 record, interpretation updated':esc(pretty(r.parameter))+' · '+value(r)}</summary>${correction?'<p class="help"><strong>Current interpretation</strong> · '+esc(correction)+'</p><p>Original v1.0.4 metadata</p>':''}${fields(r,['component','value_numeric','value_text','unit','error_minus','error_plus','lower_bound','upper_bound','public_limit_label','uncertainty_convention','public_uncertainty_label','method','assumption','epoch_or_state','reference_key','location','evidence_label','is_derived','derived_from','adoption_reason','research_date'])}</details>`;}html+='</details>';}
  html+='</details><details class="record"><summary><strong>Unresolved issues & review history</strong> · '+d.issues.length+' records</summary>';for(let r of d.issues)html+=`<details class="issue"><summary>${esc(r.issue_id)} · ${esc(r.parameter)} · ${esc(r.issue_state)}</summary>${fields(r,['competing_evidence','references','why_it_matters','needed_action','public_status','research_date'])}</details>`;
  html+='</details><details class="record"><summary><strong>Complete references</strong> · '+d.references.length+'</summary><ul class="refs">'+d.references.map(r=>`<li>${refLink(r)} · ${esc(r.full_citation||r.short_citation)}${referenceStatus(r)?'<span class="subtext">'+esc(referenceStatus(r))+'</span>':''}</li>`).join('')+'</ul></details><p><a download href="assets/sources/'+x.token+'.json">Download catalog 1.0.4 source evidence JSON</a></p>';
  return html;
@@ -278,23 +282,61 @@ function jumpToEvidence(target){
 async function openSource(sid,hash=true,section='',radioLabel=''){
  const x=systems.find(x=>x.summary.source_id===sid);let seq=++detailRequest;
  if(!$('#detail').open)lastFocus=document.activeElement;
- if(hash)history.pushState(null,'','#source='+encodeURIComponent(sid));
+ if(hash){
+  const anchor=section ? '&record='+encodeURIComponent(section) : '';
+  history.pushState(null,'','#source='+encodeURIComponent(sid)+anchor);
+ }
  $('#detail-name').textContent=x?x.summary.source_name:'Source not found';$('.detail-nav').hidden=true;$('#detail-status').hidden=true;
  $('#detail-body').innerHTML='<p role="status">Loading source evidence…</p>';if(!$('#detail').open)$('#detail').showModal();$('#close').focus();
  if(!x){$('#detail-body').innerHTML='<p role="alert">No source in catalog 1.0.4 matches '+esc(sid)+'. Close this view and search the catalog.</p>';return;}
  try{const response=await fetch('assets/sources/'+x.token+'.json?v=1.0.4');if(!response.ok)throw Error('Source evidence unavailable');const d=await response.json();if(seq!==detailRequest)return;
- $('#detail-body').innerHTML=sourceDetail(d,x,radioLabel);$('.detail-nav').hidden=false;$('#detail').scrollTop=0;$('#close').focus();if(section)jumpToEvidence((radioLabel&&$('#detail-body .radio-match'))||$('#'+section));
+ const detail=x.emission?{...d,observations:x.emission.radio}:d;
+ const science=typeof window!=='undefined' && window.phaseD ? await window.phaseD.sourceHTML(sid) : '';
+ if(seq!==detailRequest)return;
+ const historical=sourceDetail(detail,x,radioLabel,Boolean(science));
+ $('#detail-body').innerHTML=science ? science+'<details class="record"><summary>Original v1.0.4 catalog evidence and references</summary>'+historical+'</details>' : historical;
+ if(typeof window!=='undefined' && window.phaseD)window.phaseD.updateSourceNav(Boolean(science));
+ $('.detail-nav').hidden=false;$('#detail').scrollTop=0;$('#close').focus();
+ if(section)jumpToEvidence((radioLabel&&$('#detail-body .radio-match'))||document.getElementById(section));
  }catch(e){if(seq!==detailRequest)return;$('.detail-nav').hidden=true;$('#detail-body').innerHTML='<p role="alert">Source evidence could not be loaded. Try reopening this source or <a download href="data/v1.0.4/rawdog_measurements.csv">download the versioned evidence CSV</a>.</p>';}
 }
-function closeSource(updateHash=true){++detailRequest;$('#detail').close();if(updateHash&&location.hash.startsWith('#source='))history.replaceState(null,'',location.pathname+location.search+'#catalog');if(lastFocus?.isConnected&&lastFocus!==document.body)lastFocus.focus();else $('#search').focus();}
+function closeSource(updateHash=true){++detailRequest;$('#detail').close();if(updateHash&&location.hash.startsWith('#source='))history.replaceState(null,'',location.pathname+location.search+(window.phaseD?.viewHash()||'#catalog'));if(lastFocus?.isConnected&&lastFocus!==document.body)lastFocus.focus();else (document.querySelector('#scientific-search:not([hidden])')||$('#search')).focus();}
 $('#close').addEventListener('click',()=>closeSource());$('#detail').addEventListener('cancel',e=>{e.preventDefault();closeSource();});
-$('.detail-nav').addEventListener('click',ev=>{const b=ev.target.closest('[data-jump]');if(b)jumpToEvidence($('#'+b.dataset.jump));});
+$('.detail-nav').addEventListener('click',ev=>{const b=ev.target.closest('[data-jump]');if(b){
+  const scienceTarget={'radio-observations':'scientific-radio','xray-luminosity':'scientific-xray'};
+  jumpToEvidence(document.getElementById(scienceTarget[b.dataset.jump])||document.getElementById(b.dataset.jump));
+ }});
 $('#detail-body').addEventListener('click',ev=>{
+ const targetLink=ev.target.closest('[data-jump-target]');
+ if(targetLink)jumpToEvidence(document.getElementById(targetLink.dataset.jumpTarget));
  const evidence=ev.target.closest('[data-measurement]');if(evidence){const target=document.getElementById(evidence.dataset.measurement);if(target&&$('#detail-body').contains(target))jumpToEvidence(target);else{$('#detail-status').textContent='Linked measurement unavailable in this source bundle; use the versioned evidence download.';$('#detail-status').hidden=false;}}
  const collapse=ev.target.closest('[data-collapse-observations]');if(collapse){for(const detail of document.querySelectorAll('.observation-table details[open]'))detail.open=false;collapse.focus();}
  if(ev.target.closest('[data-show-all-radio]')){for(const row of document.querySelectorAll('.radio-match')){row.classList.remove('radio-match');row.querySelector('.radio-match-label')?.remove();}$('#radio-match-note').hidden=true;jumpToEvidence($('#radio-observations'));}
 });
-function route(){if(location.hash.startsWith('#source=')){let sid=location.hash.slice(8);try{sid=decodeURIComponent(sid);}catch(e){}openSource(sid,false);}else if($('#detail').open)closeSource(false);}
+function route(){
+ if(location.hash.startsWith('#source=')){
+  const fields = new URLSearchParams(location.hash.slice(1));
+  // Decode with decodeURIComponent so a literal + in a legacy source ID is retained.
+  let sid = location.hash.slice(8).split('&')[0];
+  try {sid = decodeURIComponent(sid);} catch(e) {}
+  openSource(sid,false,fields.get('record')||'');
+ }else if($('#detail').open)closeSource(false);
+}
 window.addEventListener('hashchange',route);window.addEventListener('popstate',route);
+// The Phase B preview and historical evidence use distinct versioned paths.
+const phaseBPath = new URLSearchParams(location.search).get('phase-b') === '1'
+ ? 'data/phase-b-v1/generated/' : '';
+if(phaseBPath){
+ $('.eyebrow').textContent = 'RAWDOG PHASE B DEVELOPMENT PREVIEW · BASELINE 1.0.4';
+ const downloads = {
+  'data/v1.0.4/rawdog_radio_observations.csv':['radio_observations_preview.csv','Phase B radio observation summaries CSV'],
+  'data/v1.0.4/xray_luminosity_input.csv':['xray_measurements.csv','Phase B normalized X-ray luminosities CSV']
+ };
+ for(const [href,[file,label]] of Object.entries(downloads)){
+  const link=$('#downloads a[href="'+href+'"]');
+  link.href=phaseBPath+file;
+  link.textContent=label;
+ }
+}
 const referenceRequest=fetch('assets/reference_links.json?v=web-r25').then(response=>{if(!response.ok)throw Error('Reference links unavailable');return response.json();}).catch(()=>({references:{}}));
-Promise.all(['assets/catalog.json?v=1.0.4','data/v1.0.4/emission_evidence.json','assets/table_coordinates_fk5_j2000.json?v=web-r25'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('Catalog/evidence unavailable');return r.json();})).concat(referenceRequest)).then(([data,evidence,positions,preferredReferences])=>{referenceLinks=preferredReferences.references;const byid=new Map(evidence.systems.map(e=>[e.source_id,e]));const positionById=new Map(positions.systems.map(p=>[p.source_id,p]));systems=data.systems.map(x=>{const position=positionById.get(x.summary.source_id);if(!position||position.gaia_dr3_id!==x.summary.gaia_dr3_id)throw Error('Table coordinate join mismatch');return {...x,position,emission:byid.get(x.summary.source_id)};});render();for(let obj of document.querySelectorAll('.plot'))setupPlot(obj);route();}).catch(e=>{$('#count').textContent=e.message+' — use the versioned CSV downloads.';});
+Promise.all(['assets/catalog.json?v=1.0.4',(phaseBPath||'data/v1.0.4/')+'emission_evidence.json','assets/table_coordinates_fk5_j2000.json?v=web-r25'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('Catalog/evidence unavailable');return r.json();})).concat(referenceRequest)).then(([data,evidence,positions,preferredReferences])=>{referenceLinks=preferredReferences.references;const byid=new Map(evidence.systems.map(e=>[e.source_id,e]));const positionById=new Map(positions.systems.map(p=>[p.source_id,p]));systems=data.systems.map(x=>{const position=positionById.get(x.summary.source_id);if(!position||position.gaia_dr3_id!==x.summary.gaia_dr3_id)throw Error('Table coordinate join mismatch');return {...x,position,emission:byid.get(x.summary.source_id)};});render();for(let obj of document.querySelectorAll('.plot'))setupPlot(obj);route();}).catch(e=>{$('#count').textContent=e.message+' — use the versioned CSV downloads.';});

@@ -1,0 +1,25 @@
+{
+  "distance_square_compatible": [
+    "M00421", "M00571", "M00772", "M01195", "M01524", "M01525", "M02093", "M02188", "M02358",
+    "M02726", "M02727", "M02728", "M03056", "M03061", "M03871", "M04109",
+    "M04373", "M04490", "M04491", "M04495", "M04496", "M04498", "M04499", "M04779", "M05355",
+    "M05581", "M05582", "M05587", "M06052", "M06209", "M06210", "M06332", "M06906", "M06907",
+    "M07053", "M07159"
+  ],
+  "withheld": {
+    "M04374": "Original model/band and its relationship to the de Ruiter XRT models are not established.",
+    "M02733": "Energy-balance model with adopted WD parameters is not a simple flux normalization.",
+    "M06586": "Retain conditional blackbody component; its applicable distance normalization is not established."
+  },
+  "shared_with": {
+    "M04374": "M04373",
+    "M04491": "M04490", "M04492": "M04490", "M04493": "M04490",
+    "M04496": "M04495", "M04499": "M04498", "M06053": "M06052",
+    "M01002": "M01001", "M01525": "M01524",
+    "M02727": "M02726", "M02728": "M02726",
+    "M05356": "M05355", "M06333": "M06332", "M06345": "M06336", "M06586": "M06580"
+  },
+  "existing_flux_inputs": {
+    "M04492": "M04488", "M04493": "M04489", "M06053": "M06051"
+  }
+}

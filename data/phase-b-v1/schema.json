@@ -1,0 +1,1249 @@
+{
+  "schema_version": "1.0.0",
+  "status": "development",
+  "catalog_baseline": "v1.0.4",
+  "csv_encoding": "UTF-8",
+  "csv_null": "",
+  "tables": {
+    "radio_measurements.csv": {
+      "primary_key": [
+        "record_id"
+      ],
+      "columns": [
+        "record_id",
+        "record_origin",
+        "observation_id",
+        "source_id",
+        "source_name",
+        "measurement_ids",
+        "legacy_measurement_ids",
+        "measurement_link_kind",
+        "legacy_row_number",
+        "legacy_ingestion_batch",
+        "observable",
+        "statistic",
+        "scope",
+        "unit",
+        "value",
+        "range_low",
+        "range_high",
+        "limit_value",
+        "censoring",
+        "availability",
+        "missing_reason",
+        "approximate",
+        "time_resolution_s",
+        "event_count",
+        "publication_detection_status",
+        "detection_status",
+        "publication_significance",
+        "publication_significance_qualifier",
+        "publication_significance_definition",
+        "publication_evidence_reference_key",
+        "publication_evidence_location",
+        "rawdog_evidence_class",
+        "rawdog_evidence_rationale",
+        "rawdog_evidence_rationale_status",
+        "flux_to_uncertainty_ratio",
+        "ratio_basis",
+        "uncertainty_representation",
+        "uncertainty_basis",
+        "uncertainty_convention",
+        "standardized_error_minus",
+        "standardized_error_plus",
+        "adopted_error_minus",
+        "adopted_error_plus",
+        "systematic_fraction_included",
+        "systematic_fraction_excluded",
+        "limit_sigma",
+        "image_rms_ujy_per_beam",
+        "image_rms_measurement_id",
+        "compilation_reference_key",
+        "compilation_evidence_location",
+        "compilation_floor_fraction",
+        "compilation_numerical_inflation",
+        "publication_value",
+        "publication_unit",
+        "publication_error_minus",
+        "publication_error_plus",
+        "original_value",
+        "original_unit",
+        "original_error_minus",
+        "original_error_plus",
+        "original_lower_bound",
+        "original_upper_bound",
+        "original_limit_type",
+        "original_text",
+        "original_epoch_or_state",
+        "legacy_reported_flux_text",
+        "legacy_frequency_text",
+        "legacy_epoch_and_method",
+        "reference_keys",
+        "evidence_location",
+        "qualification",
+        "frequency_reference_ghz",
+        "frequency_reference_type",
+        "frequency_nominal_center_ghz",
+        "frequency_nominal_bandwidth_ghz",
+        "frequency_low_ghz",
+        "frequency_high_ghz",
+        "frequency_bounds_type",
+        "frequency_reference_source",
+        "frequency_bounds_source",
+        "frequency_evidence_location",
+        "frequency_original_text",
+        "time_original_text",
+        "time_mjd",
+        "time_mjd_precision_days",
+        "time_iso",
+        "time_scale",
+        "time_precision",
+        "time_role",
+        "time_reference_keys",
+        "time_evidence_location",
+        "emission_state",
+        "frequency_compilation_low_ghz",
+        "frequency_compilation_high_ghz",
+        "frequency_compilation_reference_key",
+        "frequency_compilation_status",
+        "range_low_error",
+        "range_high_error",
+        "measurement_id",
+        "parameter",
+        "component",
+        "original_method",
+        "original_assumption",
+        "original_is_derived",
+        "original_derived_from",
+        "observation_context"
+      ]
+    },
+    "polarization_measurements.csv": {
+      "primary_key": [
+        "record_id"
+      ],
+      "columns": [
+        "source_id",
+        "measurement_id",
+        "parameter",
+        "component",
+        "original_value",
+        "original_unit",
+        "original_error_minus",
+        "original_error_plus",
+        "original_lower_bound",
+        "original_upper_bound",
+        "original_limit_type",
+        "original_text",
+        "uncertainty_convention",
+        "reference_keys",
+        "evidence_location",
+        "original_method",
+        "original_assumption",
+        "original_epoch_or_state",
+        "original_is_derived",
+        "original_derived_from",
+        "frequency_reference_ghz",
+        "frequency_reference_type",
+        "frequency_nominal_center_ghz",
+        "frequency_nominal_bandwidth_ghz",
+        "frequency_low_ghz",
+        "frequency_high_ghz",
+        "frequency_bounds_type",
+        "frequency_reference_source",
+        "frequency_bounds_source",
+        "frequency_evidence_location",
+        "frequency_original_text",
+        "time_original_text",
+        "time_mjd",
+        "time_mjd_precision_days",
+        "time_iso",
+        "time_scale",
+        "time_precision",
+        "time_role",
+        "time_reference_keys",
+        "time_evidence_location",
+        "emission_state",
+        "record_id",
+        "observable",
+        "polarization_component",
+        "stokes_or_correlation",
+        "handedness",
+        "sign_representation",
+        "sign_convention",
+        "unit",
+        "value",
+        "range_low",
+        "range_high",
+        "limit_value",
+        "censoring",
+        "error_minus",
+        "error_plus",
+        "availability",
+        "limit_sigma",
+        "pulse_context"
+      ]
+    },
+    "xray_measurements.csv": {
+      "primary_key": [
+        "measurement_id"
+      ],
+      "columns": [
+        "source_id",
+        "measurement_id",
+        "parameter",
+        "component",
+        "original_value",
+        "original_unit",
+        "original_error_minus",
+        "original_error_plus",
+        "original_lower_bound",
+        "original_upper_bound",
+        "original_limit_type",
+        "original_text",
+        "uncertainty_convention",
+        "reference_keys",
+        "evidence_location",
+        "original_method",
+        "original_assumption",
+        "original_epoch_or_state",
+        "original_is_derived",
+        "original_derived_from",
+        "time_original_text",
+        "time_mjd",
+        "time_mjd_precision_days",
+        "time_iso",
+        "time_scale",
+        "time_precision",
+        "time_role",
+        "time_reference_keys",
+        "time_evidence_location",
+        "emission_state",
+        "record_kind",
+        "availability",
+        "missing_reason",
+        "original_representation",
+        "unit",
+        "value",
+        "range_low",
+        "range_high",
+        "limit_value",
+        "censoring",
+        "error_minus",
+        "error_plus",
+        "uncertainty_representation",
+        "uncertainty_basis",
+        "confidence_percent",
+        "limit_sigma",
+        "approximate",
+        "energy_type",
+        "energy_low_kev",
+        "energy_high_kev",
+        "spectral_model",
+        "absorption_convention",
+        "distance_role",
+        "published_distance_pc",
+        "existing_distance_input_pc",
+        "existing_distance_input_measurement_id",
+        "existing_distance_input_reference_keys",
+        "existing_distance_input_error_minus_pc",
+        "existing_distance_input_error_plus_pc",
+        "normalization_distance_pc",
+        "normalization_exponent",
+        "normalization_value",
+        "normalization_limit_value",
+        "normalization_limit_low",
+        "normalization_limit_high",
+        "derivation_route",
+        "input_flux_measurement_id",
+        "review_note"
+      ]
+    },
+    "coordinates.csv": {
+      "primary_key": [
+        "source_id",
+        "coordinate_product"
+      ],
+      "columns": [
+        "source_id",
+        "source_name",
+        "gaia_dr3_id",
+        "gaia_release",
+        "original_catalog",
+        "pm_ra_cosdec_mas_yr",
+        "pm_ra_error_mas_yr",
+        "pm_dec_mas_yr",
+        "pm_dec_error_mas_yr",
+        "pm_origin",
+        "historical_covariance_status",
+        "input_ra_deg",
+        "input_dec_deg",
+        "input_ra_column",
+        "input_dec_column",
+        "input_coordinate_frame",
+        "input_reference_epoch",
+        "input_equinox",
+        "coordinate_measurement_ids",
+        "coordinate_reference_keys",
+        "input_product",
+        "coordinate_product",
+        "ra_deg",
+        "dec_deg",
+        "galactic_l_deg",
+        "galactic_b_deg",
+        "frame",
+        "equinox",
+        "reference_epoch",
+        "procedure",
+        "proper_motion_application",
+        "qualification"
+      ]
+    },
+    "review_register.csv": {
+      "primary_key": [
+        "issue_id"
+      ],
+      "columns": [
+        "issue_id",
+        "source_id",
+        "source_name",
+        "parameter",
+        "competing_evidence",
+        "references",
+        "why_it_matters",
+        "needed_action",
+        "severity",
+        "research_date",
+        "issue_state",
+        "public_status",
+        "issue_nature",
+        "classification_basis"
+      ]
+    },
+    "correction_register.csv": {
+      "primary_key": [
+        "record_id"
+      ],
+      "columns": [
+        "record_id",
+        "issue_nature",
+        "before",
+        "after",
+        "reference_keys",
+        "evidence_location",
+        "rationale",
+        "products",
+        "regression"
+      ]
+    }
+  },
+  "field_definitions": {
+    "source_id": {
+      "type": "string",
+      "description": "Stable v1.0.4 system identifier. Join to rawdog_source_summary.csv."
+    },
+    "record_id": {
+      "type": "string",
+      "description": "Unique projection key. Existing R/M IDs are retained. A colon suffix identifies one quantity extracted from a compound record."
+    },
+    "observation_id": {
+      "type": "string",
+      "description": "Stable R-series observation ID. In a compound subrecord, the owning summary."
+    },
+    "measurement_id": {
+      "type": "string",
+      "description": "Stable M-series evidence identifier."
+    },
+    "measurement_ids": {
+      "type": "id_list",
+      "description": "Semicolon-delimited measurement IDs in the frozen ledger. Legacy IDs record the original association. Coordinate IDs point to matched evidence when recovered."
+    },
+    "legacy_measurement_ids": {
+      "type": "id_list",
+      "description": "Semicolon-delimited measurement IDs in the frozen ledger. Legacy IDs record the original association. Coordinate IDs point to matched evidence when recovered."
+    },
+    "coordinate_measurement_ids": {
+      "type": "id_list",
+      "description": "Semicolon-delimited measurement IDs in the frozen ledger. Legacy IDs record the original association. Coordinate IDs point to matched evidence when recovered."
+    },
+    "source_name": {
+      "type": "string",
+      "description": "Canonical name in v1.0.4."
+    },
+    "gaia_dr3_id": {
+      "type": "string",
+      "description": "Gaia DR3 source identifier as an exact decimal string."
+    },
+    "parameter": {
+      "type": "string",
+      "description": "Ledger property or emitting component. Retained verbatim."
+    },
+    "component": {
+      "type": "string",
+      "description": "Ledger property or emitting component. Retained verbatim."
+    },
+    "original_value": {
+      "type": "decimal",
+      "description": "Unaltered numeric string from the ledger or, where documented, the source directly. Uses original_unit.",
+      "unit": "original_unit"
+    },
+    "original_error_minus": {
+      "type": "decimal",
+      "description": "Unaltered numeric string from the ledger or, where documented, the source directly. Uses original_unit.",
+      "unit": "original_unit"
+    },
+    "original_error_plus": {
+      "type": "decimal",
+      "description": "Unaltered numeric string from the ledger or, where documented, the source directly. Uses original_unit.",
+      "unit": "original_unit"
+    },
+    "original_lower_bound": {
+      "type": "decimal",
+      "description": "Unaltered numeric string from the ledger or, where documented, the source directly. Uses original_unit.",
+      "unit": "original_unit"
+    },
+    "original_upper_bound": {
+      "type": "decimal",
+      "description": "Unaltered numeric string from the ledger or, where documented, the source directly. Uses original_unit.",
+      "unit": "original_unit"
+    },
+    "original_unit": {
+      "type": "string",
+      "description": "Unit or representation of the original ledger fields. A literature unit conversion already made before v1.0.4 can be documented separately."
+    },
+    "original_text": {
+      "type": "string",
+      "description": "Verbatim ledger text, method, assumption, epoch or state, derivation flag or inputs, or original limit qualifier as named."
+    },
+    "original_method": {
+      "type": "string",
+      "description": "Verbatim ledger text, method, assumption, epoch or state, derivation flag or inputs, or original limit qualifier as named."
+    },
+    "original_assumption": {
+      "type": "string",
+      "description": "Verbatim ledger text, method, assumption, epoch or state, derivation flag or inputs, or original limit qualifier as named."
+    },
+    "original_epoch_or_state": {
+      "type": "string",
+      "description": "Verbatim ledger text, method, assumption, epoch or state, derivation flag or inputs, or original limit qualifier as named."
+    },
+    "original_is_derived": {
+      "type": "string",
+      "description": "Verbatim ledger text, method, assumption, epoch or state, derivation flag or inputs, or original limit qualifier as named."
+    },
+    "original_derived_from": {
+      "type": "string",
+      "description": "Verbatim ledger text, method, assumption, epoch or state, derivation flag or inputs, or original limit qualifier as named."
+    },
+    "original_limit_type": {
+      "type": "string",
+      "description": "Verbatim ledger text, method, assumption, epoch or state, derivation flag or inputs, or original limit qualifier as named."
+    },
+    "reference_keys": {
+      "type": "id_list",
+      "description": "Semicolon-delimited keys in rawdog_references.csv."
+    },
+    "time_reference_keys": {
+      "type": "id_list",
+      "description": "Semicolon-delimited keys in rawdog_references.csv."
+    },
+    "coordinate_reference_keys": {
+      "type": "id_list",
+      "description": "Semicolon-delimited keys in rawdog_references.csv."
+    },
+    "existing_distance_input_reference_keys": {
+      "type": "id_list",
+      "description": "Semicolon-delimited keys in rawdog_references.csv."
+    },
+    "evidence_location": {
+      "type": "string",
+      "description": "Source passage or table identifiers for the associated quantity, frequency, time, publication statistic, or compilation."
+    },
+    "time_evidence_location": {
+      "type": "string",
+      "description": "Source passage or table identifiers for the associated quantity, frequency, time, publication statistic, or compilation."
+    },
+    "frequency_evidence_location": {
+      "type": "string",
+      "description": "Source passage or table identifiers for the associated quantity, frequency, time, publication statistic, or compilation."
+    },
+    "publication_evidence_location": {
+      "type": "string",
+      "description": "Source passage or table identifiers for the associated quantity, frequency, time, publication statistic, or compilation."
+    },
+    "compilation_evidence_location": {
+      "type": "string",
+      "description": "Source passage or table identifiers for the associated quantity, frequency, time, publication statistic, or compilation."
+    },
+    "publication_value": {
+      "type": "decimal",
+      "description": "Original publication or authors’ table quantities transcribed where needed to distinguish them from the ledger rendering.",
+      "unit": "publication_unit"
+    },
+    "publication_error_minus": {
+      "type": "decimal",
+      "description": "Original publication or authors’ table quantities transcribed where needed to distinguish them from the ledger rendering.",
+      "unit": "publication_unit"
+    },
+    "publication_error_plus": {
+      "type": "decimal",
+      "description": "Original publication or authors’ table quantities transcribed where needed to distinguish them from the ledger rendering.",
+      "unit": "publication_unit"
+    },
+    "publication_unit": {
+      "type": "string",
+      "description": "Original unit for explicitly transcribed publication_value and errors."
+    },
+    "legacy_reported_flux_text": {
+      "type": "string",
+      "description": "Original v1.0.4 summary strings retained for reconciling the development representation."
+    },
+    "legacy_frequency_text": {
+      "type": "string",
+      "description": "Original v1.0.4 summary strings retained for reconciling the development representation."
+    },
+    "legacy_epoch_and_method": {
+      "type": "string",
+      "description": "Original v1.0.4 summary strings retained for reconciling the development representation."
+    },
+    "value": {
+      "type": "decimal",
+      "description": "Scalar, range endpoints, or censored threshold. Uses unit. A threshold and detected scalar are mutually exclusive.",
+      "unit": "unit"
+    },
+    "range_low": {
+      "type": "decimal",
+      "description": "Scalar, range endpoints, or censored threshold. Uses unit. A threshold and detected scalar are mutually exclusive.",
+      "unit": "unit"
+    },
+    "range_high": {
+      "type": "decimal",
+      "description": "Scalar, range endpoints, or censored threshold. Uses unit. A threshold and detected scalar are mutually exclusive.",
+      "unit": "unit"
+    },
+    "limit_value": {
+      "type": "decimal",
+      "description": "Scalar, range endpoints, or censored threshold. Uses unit. A threshold and detected scalar are mutually exclusive.",
+      "unit": "unit"
+    },
+    "unit": {
+      "type": "string",
+      "description": "Physical unit of the normalized numeric fields. By table this is uJy, uJy beam-1, uJy s, dimensionless 1, or erg s-1."
+    },
+    "standardized_error_minus": {
+      "type": "decimal",
+      "description": "Original compatible errors converted to unit. An unavailable or mismatched error is blank.",
+      "unit": "unit"
+    },
+    "standardized_error_plus": {
+      "type": "decimal",
+      "description": "Original compatible errors converted to unit. An unavailable or mismatched error is blank.",
+      "unit": "unit"
+    },
+    "adopted_error_minus": {
+      "type": "decimal",
+      "description": "Error magnitudes used in the legacy-compatible summary, including a verified compilation value when applicable.",
+      "unit": "unit"
+    },
+    "adopted_error_plus": {
+      "type": "decimal",
+      "description": "Error magnitudes used in the legacy-compatible summary, including a verified compilation value when applicable.",
+      "unit": "unit"
+    },
+    "error_minus": {
+      "type": "decimal",
+      "description": "Normalized per-side uncertainty magnitudes. Logarithmic inputs are converted by transforming the endpoints.",
+      "unit": "unit"
+    },
+    "error_plus": {
+      "type": "decimal",
+      "description": "Normalized per-side uncertainty magnitudes. Logarithmic inputs are converted by transforming the endpoints.",
+      "unit": "unit"
+    },
+    "range_low_error": {
+      "type": "decimal",
+      "description": "Reported error magnitude for the respective endpoint of an observed range.",
+      "unit": "unit"
+    },
+    "range_high_error": {
+      "type": "decimal",
+      "description": "Reported error magnitude for the respective endpoint of an observed range.",
+      "unit": "unit"
+    },
+    "limit_sigma": {
+      "type": "decimal",
+      "description": "Explicitly reported sigma multiplier of a limit. A sigma multiple does not imply a Gaussian coverage percentage.",
+      "unit": "sigma"
+    },
+    "confidence_percent": {
+      "type": "decimal",
+      "description": "Explicitly recorded confidence or coverage percentage for the supplied uncertainty.",
+      "unit": "percent"
+    },
+    "image_rms_ujy_per_beam": {
+      "type": "decimal",
+      "description": "Image RMS accompanying a per-beam threshold. It is not an uncertainty on the limit value.",
+      "unit": "uJy beam-1"
+    },
+    "image_rms_measurement_id": {
+      "type": "string",
+      "description": "Ledger key of the linked RMS, flux, or distance input as named."
+    },
+    "input_flux_measurement_id": {
+      "type": "string",
+      "description": "Ledger key of the linked RMS, flux, or distance input as named."
+    },
+    "existing_distance_input_measurement_id": {
+      "type": "string",
+      "description": "Ledger key of the linked RMS, flux, or distance input as named."
+    },
+    "systematic_fraction_included": {
+      "type": "decimal",
+      "description": "Documented included or excluded systematic term or compiler floor, in dimensionless fractions.",
+      "unit": "1"
+    },
+    "systematic_fraction_excluded": {
+      "type": "decimal",
+      "description": "Documented included or excluded systematic term or compiler floor, in dimensionless fractions.",
+      "unit": "1"
+    },
+    "compilation_floor_fraction": {
+      "type": "decimal",
+      "description": "Documented included or excluded systematic term or compiler floor, in dimensionless fractions.",
+      "unit": "1"
+    },
+    "approximate": {
+      "type": "boolean",
+      "description": "Explicit approximation flag or evidence that the compiler inflated the numeric error. Blank inflation means undetermined."
+    },
+    "compilation_numerical_inflation": {
+      "type": "boolean",
+      "description": "Explicit approximation flag or evidence that the compiler inflated the numeric error. Blank inflation means undetermined."
+    },
+    "uncertainty_representation": {
+      "type": "string",
+      "description": "Form of the error fields. Includes symmetric/asymmetric error, reported range, reported offsets, converted log offsets, and none."
+    },
+    "uncertainty_basis": {
+      "type": "string",
+      "description": "What the errors describe, plus the source wording or applicable qualification."
+    },
+    "uncertainty_convention": {
+      "type": "string",
+      "description": "What the errors describe, plus the source wording or applicable qualification."
+    },
+    "publication_evidence_reference_key": {
+      "type": "string",
+      "description": "Reference manifest key for the publication evidence, compilation error policy, or secondary frequency metadata."
+    },
+    "compilation_reference_key": {
+      "type": "string",
+      "description": "Reference manifest key for the publication evidence, compilation error policy, or secondary frequency metadata."
+    },
+    "frequency_compilation_reference_key": {
+      "type": "string",
+      "description": "Reference manifest key for the publication evidence, compilation error policy, or secondary frequency metadata."
+    },
+    "frequency_reference_source": {
+      "type": "string",
+      "description": "Reference key or named legacy product supplying this role. A catalog-level legacy source is distinguishable from a publication key."
+    },
+    "frequency_bounds_source": {
+      "type": "string",
+      "description": "Reference key or named legacy product supplying this role. A catalog-level legacy source is distinguishable from a publication key."
+    },
+    "frequency_reference_ghz": {
+      "type": "decimal",
+      "description": "Reference frequency, stated nominal center or bandwidth, or endpoints. The bounds type and source qualify which range is meant.",
+      "unit": "GHz"
+    },
+    "frequency_nominal_center_ghz": {
+      "type": "decimal",
+      "description": "Reference frequency, stated nominal center or bandwidth, or endpoints. The bounds type and source qualify which range is meant.",
+      "unit": "GHz"
+    },
+    "frequency_nominal_bandwidth_ghz": {
+      "type": "decimal",
+      "description": "Reference frequency, stated nominal center or bandwidth, or endpoints. The bounds type and source qualify which range is meant.",
+      "unit": "GHz"
+    },
+    "frequency_low_ghz": {
+      "type": "decimal",
+      "description": "Reference frequency, stated nominal center or bandwidth, or endpoints. The bounds type and source qualify which range is meant.",
+      "unit": "GHz"
+    },
+    "frequency_high_ghz": {
+      "type": "decimal",
+      "description": "Reference frequency, stated nominal center or bandwidth, or endpoints. The bounds type and source qualify which range is meant.",
+      "unit": "GHz"
+    },
+    "frequency_compilation_low_ghz": {
+      "type": "decimal",
+      "description": "Reference frequency, stated nominal center or bandwidth, or endpoints. The bounds type and source qualify which range is meant.",
+      "unit": "GHz"
+    },
+    "frequency_compilation_high_ghz": {
+      "type": "decimal",
+      "description": "Reference frequency, stated nominal center or bandwidth, or endpoints. The bounds type and source qualify which range is meant.",
+      "unit": "GHz"
+    },
+    "frequency_reference_type": {
+      "type": "string",
+      "description": "What the reference frequency represents. Includes reported center, nominal center, authors’ pulse table center and reported compilation reference. Unknown values are blank."
+    },
+    "frequency_bounds_type": {
+      "type": "string",
+      "description": "Role of the endpoints. Separates legacy unverified and explicitly reported range from a derived nominal center ± half-bandwidth. Reported ranges do not imply usable coverage."
+    },
+    "frequency_original_text": {
+      "type": "string",
+      "description": "Legacy observation band text or an explicit frequency interval found in linked evidence."
+    },
+    "frequency_compilation_status": {
+      "type": "string",
+      "description": "Shows when secondary endpoints are reported for the same observation in the compilation."
+    },
+    "time_original_text": {
+      "type": "string",
+      "description": "Timestamp, epoch text, or MJD from the linked source or existing evidence."
+    },
+    "time_mjd": {
+      "type": "decimal",
+      "description": "Modified Julian Date with original decimal digits retained for precision.",
+      "unit": "day"
+    },
+    "time_mjd_precision_days": {
+      "type": "decimal",
+      "description": "One unit of the last reported MJD decimal place. It is not time accuracy.",
+      "unit": "day"
+    },
+    "time_iso": {
+      "type": "string",
+      "description": "Reported ISO-style epoch or converted timestamp. A Z suffix is reserved for explicit UTC conversion."
+    },
+    "time_scale": {
+      "type": "string",
+      "description": "Time standard, stated precision/representation, and event role. Unknown time standards stay blank."
+    },
+    "time_precision": {
+      "type": "string",
+      "description": "Time standard, stated precision/representation, and event role. Unknown time standards stay blank."
+    },
+    "time_role": {
+      "type": "string",
+      "description": "Time standard, stated precision/representation, and event role. Unknown time standards stay blank."
+    },
+    "time_resolution_s": {
+      "type": "decimal",
+      "description": "Image or time-bin resolution stated for the measurement.",
+      "unit": "s"
+    },
+    "event_count": {
+      "type": "integer",
+      "description": "Explicit number of pulses or rows contributing to the reported statistic."
+    },
+    "emission_state": {
+      "type": "string",
+      "description": "Source-backed accretion or emission state. Unparsed context is retained in time_original_text and original_epoch_or_state."
+    },
+    "publication_significance": {
+      "type": "decimal",
+      "description": "Publication statistic stored in its own definition/qualifier, separate from a generic Gaussian significance."
+    },
+    "publication_significance_qualifier": {
+      "type": "string",
+      "description": "Reported qualifier of the publication statistic, e.g. > or =."
+    },
+    "publication_significance_definition": {
+      "type": "string",
+      "description": "Definition of the statistic as reported in the publication."
+    },
+    "rawdog_evidence_class": {
+      "type": "string",
+      "description": "Legacy evidence class, its explicit rationale where known, and whether the historical rationale was recovered."
+    },
+    "rawdog_evidence_rationale": {
+      "type": "string",
+      "description": "Legacy evidence class, its explicit rationale where known, and whether the historical rationale was recovered."
+    },
+    "rawdog_evidence_rationale_status": {
+      "type": "string",
+      "description": "Legacy evidence class, its explicit rationale where known, and whether the historical rationale was recovered."
+    },
+    "flux_to_uncertainty_ratio": {
+      "type": "decimal",
+      "description": "Flux density divided by its matching positive scalar original uncertainty after unit standardization.",
+      "unit": "1"
+    },
+    "ratio_basis": {
+      "type": "string",
+      "description": "Inputs and provenance for the ratio. Blank when no ratio was calculated."
+    },
+    "qualification": {
+      "type": "string",
+      "description": "Scientific qualification, source-specific review note, or reason a numeric value is absent."
+    },
+    "review_note": {
+      "type": "string",
+      "description": "Scientific qualification, source-specific review note, or reason a numeric value is absent."
+    },
+    "missing_reason": {
+      "type": "string",
+      "description": "Scientific qualification, source-specific review note, or reason a numeric value is absent."
+    },
+    "legacy_row_number": {
+      "type": "integer",
+      "description": "Original row ordinal from the ingestion batch. Preserve as provenance."
+    },
+    "legacy_ingestion_batch": {
+      "type": "string",
+      "description": "Batch namespace for legacy_row_number."
+    },
+    "measurement_link_kind": {
+      "type": "string",
+      "description": "Whether evidence is a direct ledger row, linked evidence, or contextual support for a source-transcribed value."
+    },
+    "observation_context": {
+      "type": "string",
+      "description": "Publication identifier of the observation or pulse."
+    },
+    "pulse_context": {
+      "type": "string",
+      "description": "Publication identifier of the observation or pulse."
+    },
+    "handedness": {
+      "type": "string",
+      "description": "Explicit RCP/LCP qualification, independently of the Stokes V sign."
+    },
+    "stokes_or_correlation": {
+      "type": "string",
+      "description": "Reported Stokes parameter or RR/LL correlation label."
+    },
+    "sign_convention": {
+      "type": "string",
+      "description": "Published convention governing the sign, such as IAU, when explicitly documented."
+    },
+    "spectral_model": {
+      "type": "string",
+      "description": "X-ray spectrum or model qualifier where recoverable. Original method and assumptions give more context."
+    },
+    "energy_low_kev": {
+      "type": "decimal",
+      "description": "Finite X-ray energy bounds when confirmed.",
+      "unit": "keV"
+    },
+    "energy_high_kev": {
+      "type": "decimal",
+      "description": "Finite X-ray energy bounds when confirmed.",
+      "unit": "keV"
+    },
+    "published_distance_pc": {
+      "type": "decimal",
+      "description": "Physical paper distance, existing RAWDOG input and uncertainty, or normalization reference distance. Interpret using distance_role.",
+      "unit": "pc"
+    },
+    "existing_distance_input_pc": {
+      "type": "decimal",
+      "description": "Physical paper distance, existing RAWDOG input and uncertainty, or normalization reference distance. Interpret using distance_role.",
+      "unit": "pc"
+    },
+    "existing_distance_input_error_minus_pc": {
+      "type": "decimal",
+      "description": "Physical paper distance, existing RAWDOG input and uncertainty, or normalization reference distance. Interpret using distance_role.",
+      "unit": "pc"
+    },
+    "existing_distance_input_error_plus_pc": {
+      "type": "decimal",
+      "description": "Physical paper distance, existing RAWDOG input and uncertainty, or normalization reference distance. Interpret using distance_role.",
+      "unit": "pc"
+    },
+    "normalization_distance_pc": {
+      "type": "decimal",
+      "description": "Physical paper distance, existing RAWDOG input and uncertainty, or normalization reference distance. Interpret using distance_role.",
+      "unit": "pc"
+    },
+    "normalization_exponent": {
+      "type": "integer",
+      "description": "Power of d/d₀ in a published normalization."
+    },
+    "normalization_value": {
+      "type": "decimal",
+      "description": "Coefficient, upper/lower threshold coefficient, or range of alternative model-limit coefficients at the reference distance d₀. Never an adopted scalar luminosity.",
+      "unit": "erg s-1"
+    },
+    "normalization_limit_value": {
+      "type": "decimal",
+      "description": "Coefficient, upper/lower threshold coefficient, or range of alternative model-limit coefficients at the reference distance d₀. Never an adopted scalar luminosity.",
+      "unit": "erg s-1"
+    },
+    "normalization_limit_low": {
+      "type": "decimal",
+      "description": "Coefficient, upper/lower threshold coefficient, or range of alternative model-limit coefficients at the reference distance d₀. Never an adopted scalar luminosity.",
+      "unit": "erg s-1"
+    },
+    "normalization_limit_high": {
+      "type": "decimal",
+      "description": "Coefficient, upper/lower threshold coefficient, or range of alternative model-limit coefficients at the reference distance d₀. Never an adopted scalar luminosity.",
+      "unit": "erg s-1"
+    },
+    "derivation_route": {
+      "type": "string",
+      "description": "Reported or existing RAWDOG method, including distinct flux-based and paper-distance routes. No new distance rescaling is applied."
+    },
+    "original_catalog": {
+      "type": "string",
+      "description": "Original catalog/publication, Gaia release, or local input product feeding the position."
+    },
+    "gaia_release": {
+      "type": "string",
+      "description": "Original catalog/publication, Gaia release, or local input product feeding the position."
+    },
+    "input_product": {
+      "type": "string",
+      "description": "Original catalog/publication, Gaia release, or local input product feeding the position."
+    },
+    "pm_ra_cosdec_mas_yr": {
+      "type": "decimal",
+      "description": "Gaia DR3 proper motion and errors from the frozen physical table. RA component includes cos Dec.",
+      "unit": "mas yr-1"
+    },
+    "pm_ra_error_mas_yr": {
+      "type": "decimal",
+      "description": "Gaia DR3 proper motion and errors from the frozen physical table. RA component includes cos Dec.",
+      "unit": "mas yr-1"
+    },
+    "pm_dec_mas_yr": {
+      "type": "decimal",
+      "description": "Gaia DR3 proper motion and errors from the frozen physical table. RA component includes cos Dec.",
+      "unit": "mas yr-1"
+    },
+    "pm_dec_error_mas_yr": {
+      "type": "decimal",
+      "description": "Gaia DR3 proper motion and errors from the frozen physical table. RA component includes cos Dec.",
+      "unit": "mas yr-1"
+    },
+    "pm_origin": {
+      "type": "string",
+      "description": "Motion source, whether historical covariance was recovered, and whether the released position inherits propagation."
+    },
+    "historical_covariance_status": {
+      "type": "string",
+      "description": "Motion source, whether historical covariance was recovered, and whether the released position inherits propagation."
+    },
+    "proper_motion_application": {
+      "type": "string",
+      "description": "Motion source, whether historical covariance was recovered, and whether the released position inherits propagation."
+    },
+    "input_ra_deg": {
+      "type": "decimal",
+      "description": "Input or output angular coordinate in degrees.",
+      "unit": "deg"
+    },
+    "input_dec_deg": {
+      "type": "decimal",
+      "description": "Input or output angular coordinate in degrees.",
+      "unit": "deg"
+    },
+    "ra_deg": {
+      "type": "decimal",
+      "description": "Input or output angular coordinate in degrees.",
+      "unit": "deg"
+    },
+    "dec_deg": {
+      "type": "decimal",
+      "description": "Input or output angular coordinate in degrees.",
+      "unit": "deg"
+    },
+    "galactic_l_deg": {
+      "type": "decimal",
+      "description": "Input or output angular coordinate in degrees.",
+      "unit": "deg"
+    },
+    "galactic_b_deg": {
+      "type": "decimal",
+      "description": "Input or output angular coordinate in degrees.",
+      "unit": "deg"
+    },
+    "input_ra_column": {
+      "type": "string",
+      "description": "Original published position columns when established."
+    },
+    "input_dec_column": {
+      "type": "string",
+      "description": "Original published position columns when established."
+    },
+    "frame": {
+      "type": "string",
+      "description": "Reference frame or qualified alignment, distinct from equinox and position epoch."
+    },
+    "input_coordinate_frame": {
+      "type": "string",
+      "description": "Reference frame or qualified alignment, distinct from equinox and position epoch."
+    },
+    "input_reference_epoch": {
+      "type": "string",
+      "description": "Epoch of the input/output position. Blank when unknown."
+    },
+    "reference_epoch": {
+      "type": "string",
+      "description": "Epoch of the input/output position. Blank when unknown."
+    },
+    "input_equinox": {
+      "type": "string",
+      "description": "Equinox where the frame has one. J2000 alone does not identify epoch."
+    },
+    "equinox": {
+      "type": "string",
+      "description": "Equinox where the frame has one. J2000 alone does not identify epoch."
+    },
+    "procedure": {
+      "type": "string",
+      "description": "Position retention or coordinate transform. Historical propagation is inherited where indicated."
+    },
+    "issue_id": {
+      "type": "string",
+      "description": "Existing review ID, or new PB- prefixed key for development review."
+    },
+    "competing_evidence": {
+      "type": "string",
+      "description": "Existing register text, state, date, severity or references. New PB entries record development status."
+    },
+    "why_it_matters": {
+      "type": "string",
+      "description": "Existing register text, state, date, severity or references. New PB entries record development status."
+    },
+    "needed_action": {
+      "type": "string",
+      "description": "Existing register text, state, date, severity or references. New PB entries record development status."
+    },
+    "severity": {
+      "type": "string",
+      "description": "Existing register text, state, date, severity or references. New PB entries record development status."
+    },
+    "research_date": {
+      "type": "string",
+      "description": "Existing register text, state, date, severity or references. New PB entries record development status."
+    },
+    "issue_state": {
+      "type": "string",
+      "description": "Existing register text, state, date, severity or references. New PB entries record development status."
+    },
+    "public_status": {
+      "type": "string",
+      "description": "Existing register text, state, date, severity or references. New PB entries record development status."
+    },
+    "references": {
+      "type": "string",
+      "description": "Existing register text, state, date, severity or references. New PB entries record development status."
+    },
+    "classification_basis": {
+      "type": "string",
+      "description": "Basis of the additive issue-nature classification."
+    },
+    "before": {
+      "type": "json",
+      "description": "Column-level mappings of previous and corrected data representations keyed by record_id."
+    },
+    "after": {
+      "type": "json",
+      "description": "Column-level mappings of previous and corrected data representations keyed by record_id."
+    },
+    "rationale": {
+      "type": "string",
+      "description": "Reason for the source-backed correction, affected products, and validation suite identifier."
+    },
+    "products": {
+      "type": "string",
+      "description": "Reason for the source-backed correction, affected products, and validation suite identifier."
+    },
+    "regression": {
+      "type": "string",
+      "description": "Reason for the source-backed correction, affected products, and validation suite identifier."
+    },
+    "record_origin": {
+      "type": "string",
+      "description": "Origin of the normalized row. Related records may share underlying evidence.",
+      "enum": [
+        "observation_summary",
+        "evidence_ledger",
+        "ledger_text_extraction"
+      ]
+    },
+    "observable": {
+      "type": "string",
+      "description": "Physical quantity represented by the value.",
+      "enum": [
+        "unknown",
+        "image_peak_brightness",
+        "flux_density",
+        "fluence",
+        "polarization_fraction",
+        "stokes_brightness",
+        "stokes_flux_density",
+        "polarized_brightness",
+        "polarized_flux_density",
+        "handedness",
+        "polarization_context"
+      ]
+    },
+    "statistic": {
+      "type": "string",
+      "description": "Distinct from observable and observational scope.",
+      "enum": [
+        "unspecified",
+        "image_peak",
+        "individual_pulse_peak",
+        "maximum_fitted_pulse_peak",
+        "maximum_pulse_peak",
+        "pulse_peak_range",
+        "observed_peak_envelope",
+        "time_frequency_average",
+        "integrated_image_flux",
+        "mean"
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "description": "Context in which the measurement was made.",
+      "enum": [
+        "unspecified",
+        "continuum_image",
+        "image",
+        "pulse_snapshot",
+        "pulse_ensemble",
+        "individual_burst"
+      ]
+    },
+    "censoring": {
+      "type": "string",
+      "description": "Censoring is independent of availability and range semantics.",
+      "enum": [
+        "none",
+        "upper_limit",
+        "lower_limit"
+      ]
+    },
+    "availability": {
+      "type": "string",
+      "description": "Whether the normalized quantity contains a numeric value, range, or bound.",
+      "enum": [
+        "available",
+        "unavailable",
+        "numerical",
+        "text_only"
+      ]
+    },
+    "publication_detection_status": {
+      "type": "string",
+      "description": "Publication statement or an explicit, source-matched limit.",
+      "enum": [
+        "unknown",
+        "detection",
+        "non_detection"
+      ]
+    },
+    "detection_status": {
+      "type": "string",
+      "description": "Catalog record type separate from publication detection status.",
+      "enum": [
+        "value_unavailable",
+        "censored",
+        "marginal_reported_signal",
+        "reported_value"
+      ]
+    },
+    "polarization_component": {
+      "type": "string",
+      "description": "Polarization component as given by the source.",
+      "enum": [
+        "circular",
+        "linear",
+        "unspecified"
+      ]
+    },
+    "sign_representation": {
+      "type": "string",
+      "description": "Representation of the sign as stated. Does not translate handedness into a sign.",
+      "enum": [
+        "signed_as_reported",
+        "unsigned",
+        "unspecified"
+      ]
+    },
+    "record_kind": {
+      "type": "string",
+      "description": "X-ray numeric shape. Distance normalizations may also be censored.",
+      "enum": [
+        "scalar",
+        "interval",
+        "censored",
+        "distance_normalization",
+        "unavailable"
+      ]
+    },
+    "original_representation": {
+      "type": "string",
+      "description": "Space and unit scaling of the original X-ray result.",
+      "enum": [
+        "linear",
+        "scaled_1e30",
+        "log10",
+        "not_reported"
+      ]
+    },
+    "energy_type": {
+      "type": "string",
+      "description": "Band classification of the X-ray record.",
+      "enum": [
+        "band_limited",
+        "bolometric",
+        "unspecified"
+      ]
+    },
+    "absorption_convention": {
+      "type": "string",
+      "description": "Absorption treatment where the source explicitly specifies it.",
+      "enum": [
+        "unabsorbed",
+        "absorbed_observed",
+        "unknown"
+      ]
+    },
+    "distance_role": {
+      "type": "string",
+      "description": "How a distance enters this particular X-ray result.",
+      "enum": [
+        "unspecified",
+        "published_normalization",
+        "existing_rawdog_adopted_input",
+        "existing_rawdog_model_distance_input",
+        "published_assumed_distance",
+        "historical_study_context_only"
+      ]
+    },
+    "coordinate_product": {
+      "type": "string",
+      "description": "Versioned coordinate representation.",
+      "enum": [
+        "sky_map",
+        "website_table",
+        "released_epoch_2000"
+      ]
+    },
+    "issue_nature": {
+      "type": "string",
+      "description": "Additive nature classification. Interpret alongside original severity and status.",
+      "enum": [
+        "confirmed_scientific_or_ingestion_defect",
+        "evidence_or_interpretation",
+        "scientific_judgment",
+        "original_source_access",
+        "additional_data_or_reanalysis",
+        "known_scientific_limitation",
+        "documentation_or_usability",
+        "historical_resolution"
+      ]
+    }
+  },
+  "nullability": "Empty fields are null. Primary-key fields are required. See data dictionary for scientific cross-field constraints."
+}

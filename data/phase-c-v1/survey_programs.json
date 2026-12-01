@@ -1,0 +1,119 @@
+{
+  "barrett_vla_mcv": {
+    "references": "Barrett+20",
+    "facility": "VLA",
+    "program_context": "targeted_survey_and_repeat_observations",
+    "target_selection": "Known magnetic CVs prioritized by subtype; includes previously detected systems.",
+    "parent_sample_status": "described_in_paper_not_ingested",
+    "location": "§2, §3.1 and Table 1",
+    "relationship": "primary_observing_program"
+  },
+  "hewitt_thunderkat": {
+    "references": "Hewitt+20",
+    "facility": "MeerKAT",
+    "program_context": "targeted_survey",
+    "target_selection": "Nearby nova-like CVs selected by distance and orbital-period criteria.",
+    "parent_sample_status": "published_target_sample_not_ingested",
+    "location": "§2–3 and Tables 1–3",
+    "relationship": "primary_observing_program"
+  },
+  "coppejans_novalikes": {
+    "references": "Coppejans+15",
+    "facility": "VLA",
+    "program_context": "targeted_observations",
+    "target_selection": "Four literature-selected nova-like CVs, two epochs each.",
+    "parent_sample_status": "published_target_sample",
+    "location": "§2–4 and Tables 1–3",
+    "relationship": "primary_observing_program"
+  },
+  "coppejans_dwarf_novae": {
+    "references": "Coppejans+16",
+    "facility": "VLA",
+    "program_context": "targeted_state_triggered_follow_up",
+    "target_selection": "Optically monitored dwarf novae; ToO visits triggered during outburst or superoutburst.",
+    "parent_sample_status": "published_target_sample_not_ingested",
+    "location": "§2–3 and Tables 1–3",
+    "relationship": "primary_observing_program"
+  },
+  "ridder_vlass": {
+    "references": "Ridder+23",
+    "facility": "VLA",
+    "program_context": "archival_survey_counterpart_search",
+    "target_selection": "CV positions searched in VLASS Quick Look survey images.",
+    "parent_sample_status": "literature_sample_defined_not_ingested",
+    "location": "§2 and Table 2",
+    "relationship": "primary_archival_measurement_program"
+  },
+  "ridder_qs_vir": {
+    "references": "Ridder+25_QSVir",
+    "facility": "VLA",
+    "program_context": "targeted_multiwavelength_follow_up",
+    "target_selection": "QS Vir follow-up of a VLASS radio detection.",
+    "parent_sample_status": "single_system_follow_up",
+    "location": "§2 and radio measurement tables",
+    "relationship": "primary_observing_program"
+  },
+  "ridder_broadband": {
+    "references": "Ridder+26_Broadband",
+    "facility": "VLA",
+    "program_context": "targeted_and_archival",
+    "target_selection": "Broadband observations of selected radio-emitting CVs.",
+    "parent_sample_status": "published_target_sample_not_ingested",
+    "location": "observing log and radio analysis",
+    "relationship": "primary_observing_program"
+  },
+  "rose_racs_mid": {
+    "references": "Rose+26",
+    "facility": "ASKAP",
+    "program_context": "serendipitous_survey_discovery",
+    "target_selection": "Circularly polarized RACS-mid sources without known optical identification at search.",
+    "parent_sample_status": "survey_parent_not_ingested",
+    "location": "ASKAP Methods and Extended Data Table 1",
+    "relationship": "primary_archival_measurement_program"
+  },
+  "deruiter_lofar": {
+    "references": "deRuiter+25",
+    "facility": "LOFAR",
+    "program_context": "serendipitous_discovery_and_archival_search",
+    "target_selection": "Snapshot variability search followed by archival and targeted investigations of ILT J1101.",
+    "parent_sample_status": "survey_parent_not_ingested",
+    "location": "Methods and Extended Data Table 1",
+    "relationship": "primary_observing_program"
+  },
+  "hurley_walker_uhf_followup": {
+    "references": "Hurley-Walker+24",
+    "facility": "MeerKAT",
+    "program_context": "targeted_follow_up",
+    "target_selection": "Off-pulse sensitivity at the localized GLEAM-X source.",
+    "parent_sample_status": "single_system_follow_up",
+    "location": "§2.2",
+    "relationship": "primary_observing_program"
+  },
+  "anumar_emu": {
+    "references": "Anumarlapudi+25",
+    "facility": "ASKAP",
+    "program_context": "serendipitous_survey_discovery",
+    "target_selection": "EMU discovery imaging at the position of J1448.",
+    "parent_sample_status": "survey_parent_not_ingested",
+    "location": "§2.1 and Table 1",
+    "relationship": "primary_archival_measurement_program"
+  },
+  "anumar_burst_study": {
+    "references": "Anumarlapudi+25",
+    "facility": "ASKAP; ATCA; MeerKAT",
+    "program_context": "discovery_and_follow_up_pulse_analysis",
+    "target_selection": "Bright, detected bursts in the discovery and follow-up data.",
+    "parent_sample_status": "single_system_follow_up",
+    "location": "§2.1 and Table B1",
+    "relationship": "primary_observing_program"
+  },
+  "mcsweeney_pulses": {
+    "references": "McSweeney+26_GPMJ0715_data",
+    "facility": "MWA; MeerKAT",
+    "program_context": "archival_and_targeted_pulse_sampling",
+    "target_selection": "Detected pulse sample grouped by receiver reference frequency.",
+    "parent_sample_status": "detected_pulses_only",
+    "location": "toas.ecsv and discovery paper",
+    "relationship": "primary_observing_program"
+  }
+}

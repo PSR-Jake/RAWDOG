@@ -1,0 +1,1970 @@
+{
+  "schema_version": "1.0.0",
+  "status": "development",
+  "catalog_baseline": "v1.0.4",
+  "phase_b_base": "3075bdd5d38f8f511e0cbcb8b20562e77b6bbe20",
+  "csv_encoding": "UTF-8",
+  "csv_null": "",
+  "csv_boolean": [
+    "False",
+    "True"
+  ],
+  "data_dictionary": "../../docs/PHASE_C_DATA_DICTIONARY.md",
+  "column_notes": {
+    "gaia_dr3_id": "Decimal identifier stored as a string.",
+    "record_id": "Stable Phase B normalized radio record ID or M04481 from the ledger.",
+    "product_id": "Deterministic identifier within the relevant generated product.",
+    "observation_group_id": "Conservative observing-context key. It is not a unique exposure identifier.",
+    "equivalence_group_id": "Shared physical measurement or reused evidence group where established.",
+    "input_id": "A normalized radio record ID except for xray_rescaling, which uses the ledger measurement ID.",
+    "distance_only": "Endpoints transformed at fixed flux or reference luminosity, not joint confidence limits.",
+    "at_1kpc": "Coefficient at a computational reference distance of 1000 pc.",
+    "reported_error_minus": "Original lower uncertainty offset in original_image_unit.",
+    "reported_error_plus": "Original upper uncertainty offset in original_image_unit."
+  },
+  "tables": {
+    "adopted_distances.csv": {
+      "grain": "One row for each catalog member, with preferred-distance decision.",
+      "primary_key": [
+        "source_id"
+      ],
+      "columns": {
+        "source_name": {
+          "type": "string",
+          "nullable": false
+        },
+        "source_id": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "rawdog_systems_core.csv",
+            "source_id"
+          ]
+        },
+        "distance_measurement_id": {
+          "type": "string",
+          "nullable": true,
+          "references": [
+            "distance_evidence.csv",
+            "distance_measurement_id"
+          ]
+        },
+        "distance_pc": {
+          "type": "number",
+          "nullable": true,
+          "unit": "pc"
+        },
+        "distance_lower_pc": {
+          "type": "number",
+          "nullable": true,
+          "unit": "pc"
+        },
+        "distance_upper_pc": {
+          "type": "number",
+          "nullable": true,
+          "unit": "pc"
+        },
+        "distance_uncertainty_representation": {
+          "type": "string",
+          "nullable": true
+        },
+        "distance_uncertainty_convention": {
+          "type": "string",
+          "nullable": true
+        },
+        "distance_kind": {
+          "type": "string",
+          "nullable": true,
+          "values": [
+            "model_dependent",
+            "posterior_inferred"
+          ]
+        },
+        "distance_method": {
+          "type": "string",
+          "nullable": true
+        },
+        "distance_reference_keys": {
+          "type": "string",
+          "nullable": true,
+          "references": [
+            "v1.0.4/rawdog_references.csv",
+            "key",
+            "semicolon-delimited"
+          ]
+        },
+        "distance_assumptions": {
+          "type": "string",
+          "nullable": true
+        },
+        "distance_evidence_location": {
+          "type": "string",
+          "nullable": true
+        },
+        "original_distance_text": {
+          "type": "string",
+          "nullable": true
+        },
+        "original_distance_limit_type": {
+          "type": "string",
+          "nullable": true
+        },
+        "distance_status": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "preferred",
+            "withheld"
+          ]
+        },
+        "adoption_rationale": {
+          "type": "string",
+          "nullable": true
+        },
+        "counterpart_qualification": {
+          "type": "string",
+          "nullable": false
+        },
+        "baseline_distance_pc": {
+          "type": "number",
+          "nullable": true,
+          "unit": "pc"
+        },
+        "baseline_distance_measurement_ids": {
+          "type": "string",
+          "nullable": true,
+          "references": [
+            "v1.0.4/rawdog_measurements.csv",
+            "measurement_id",
+            "semicolon-delimited"
+          ]
+        },
+        "alternative_distance_count": {
+          "type": "integer",
+          "nullable": false
+        },
+        "missing_distance_reason": {
+          "type": "string",
+          "nullable": true
+        },
+        "cmd_distance_pc": {
+          "type": "number",
+          "nullable": true,
+          "unit": "pc"
+        },
+        "cmd_distance_measurement_ids": {
+          "type": "string",
+          "nullable": true,
+          "references": [
+            "v1.0.4/rawdog_measurements.csv",
+            "measurement_id",
+            "semicolon-delimited"
+          ]
+        },
+        "cmd_distance_relationship": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "cmd_excluded",
+            "same_scalar",
+            "separate_cmd_adoption"
+          ]
+        }
+      }
+    },
+    "distance_evidence.csv": {
+      "grain": "One published or derived distance evidence record.",
+      "primary_key": [
+        "distance_measurement_id"
+      ],
+      "columns": {
+        "source_id": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "rawdog_systems_core.csv",
+            "source_id"
+          ]
+        },
+        "distance_measurement_id": {
+          "type": "string",
+          "nullable": false
+        },
+        "distance_pc": {
+          "type": "number",
+          "nullable": true,
+          "unit": "pc"
+        },
+        "distance_lower_pc": {
+          "type": "number",
+          "nullable": true,
+          "unit": "pc"
+        },
+        "distance_upper_pc": {
+          "type": "number",
+          "nullable": true,
+          "unit": "pc"
+        },
+        "distance_uncertainty_representation": {
+          "type": "string",
+          "nullable": false
+        },
+        "distance_uncertainty_convention": {
+          "type": "string",
+          "nullable": true
+        },
+        "distance_kind": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "assumed",
+            "conditional",
+            "literature_quoted",
+            "model_dependent",
+            "posterior_inferred",
+            "see_evidence"
+          ]
+        },
+        "distance_method": {
+          "type": "string",
+          "nullable": true
+        },
+        "distance_reference_keys": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "v1.0.4/rawdog_references.csv",
+            "key",
+            "semicolon-delimited"
+          ]
+        },
+        "distance_assumptions": {
+          "type": "string",
+          "nullable": true
+        },
+        "distance_evidence_location": {
+          "type": "string",
+          "nullable": false
+        },
+        "original_distance_text": {
+          "type": "string",
+          "nullable": true
+        },
+        "original_distance_limit_type": {
+          "type": "string",
+          "nullable": true
+        },
+        "distance_status": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "alternative_evidence",
+            "preferred_input"
+          ]
+        }
+      }
+    },
+    "rawdog_systems_core.csv": {
+      "grain": "One row for each of the 59 catalog members.",
+      "primary_key": [
+        "source_id"
+      ],
+      "columns": {
+        "source_id": {
+          "type": "string",
+          "nullable": false
+        },
+        "source_name": {
+          "type": "string",
+          "nullable": false
+        },
+        "gaia_dr3_id": {
+          "type": "string",
+          "nullable": true
+        },
+        "catalog_class_code": {
+          "type": "string",
+          "nullable": false
+        },
+        "classification_labels": {
+          "type": "string",
+          "nullable": false
+        },
+        "magnetic_subclass_or_status": {
+          "type": "string",
+          "nullable": true
+        },
+        "white_dwarf_host_confidence": {
+          "type": "string",
+          "nullable": false
+        },
+        "ra_deg": {
+          "type": "number",
+          "nullable": false,
+          "unit": "degree"
+        },
+        "dec_deg": {
+          "type": "number",
+          "nullable": false,
+          "unit": "degree"
+        },
+        "coordinate_frame": {
+          "type": "string",
+          "nullable": false
+        },
+        "coordinate_equinox": {
+          "type": "string",
+          "nullable": true
+        },
+        "coordinate_epoch": {
+          "type": "string",
+          "nullable": true
+        },
+        "preferred_distance_pc": {
+          "type": "number",
+          "nullable": true,
+          "unit": "pc"
+        },
+        "distance_lower_pc": {
+          "type": "number",
+          "nullable": true,
+          "unit": "pc"
+        },
+        "distance_upper_pc": {
+          "type": "number",
+          "nullable": true,
+          "unit": "pc"
+        },
+        "distance_status": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "preferred",
+            "withheld"
+          ]
+        },
+        "distance_method": {
+          "type": "string",
+          "nullable": true
+        },
+        "distance_measurement_id": {
+          "type": "string",
+          "nullable": true,
+          "references": [
+            "distance_evidence.csv",
+            "distance_measurement_id"
+          ]
+        },
+        "distance_uncertainty_representation": {
+          "type": "string",
+          "nullable": true
+        },
+        "preferred_orbital_period_h": {
+          "type": "number",
+          "nullable": true,
+          "unit": "h"
+        },
+        "preferred_wd_spin_period_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "s"
+        },
+        "preferred_ip_beat_period_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "s"
+        },
+        "preferred_radio_recurrence_period_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "s"
+        },
+        "preferred_wd_mean_photospheric_field_mg": {
+          "type": "number",
+          "nullable": true,
+          "unit": "MG"
+        },
+        "preferred_wd_polar_field_mg": {
+          "type": "number",
+          "nullable": true,
+          "unit": "MG"
+        },
+        "preferred_wd_local_emission_region_field_mg": {
+          "type": "number",
+          "nullable": true,
+          "unit": "MG"
+        },
+        "preferred_radio_emission_region_field_gauss": {
+          "type": "number",
+          "nullable": true,
+          "unit": "G"
+        },
+        "radio_detection_labels": {
+          "type": "string",
+          "nullable": false
+        },
+        "has_radio_data": {
+          "type": "boolean",
+          "nullable": false
+        },
+        "has_radio_upper_limit": {
+          "type": "boolean",
+          "nullable": false
+        },
+        "has_eligible_radio_upper_limit": {
+          "type": "boolean",
+          "nullable": false
+        },
+        "has_absolute_radio_luminosity": {
+          "type": "boolean",
+          "nullable": false
+        },
+        "has_reference_normalized_radio_luminosity": {
+          "type": "boolean",
+          "nullable": false
+        },
+        "has_xray_data": {
+          "type": "boolean",
+          "nullable": false
+        },
+        "has_xray_luminosity_evidence": {
+          "type": "boolean",
+          "nullable": false
+        },
+        "has_xray_luminosity_at_adopted_distance": {
+          "type": "boolean",
+          "nullable": false
+        },
+        "recorded_radio_observation_count": {
+          "type": "integer",
+          "nullable": false
+        },
+        "eligible_radio_luminosity_record_count": {
+          "type": "integer",
+          "nullable": false
+        },
+        "eligible_radio_group_count": {
+          "type": "integer",
+          "nullable": false
+        },
+        "recommended_radio_representative_count": {
+          "type": "integer",
+          "nullable": false
+        },
+        "available_xray_luminosity_record_count": {
+          "type": "integer",
+          "nullable": false
+        },
+        "polarization_record_count": {
+          "type": "integer",
+          "nullable": false
+        },
+        "ledger_measurement_count": {
+          "type": "integer",
+          "nullable": false
+        }
+      }
+    },
+    "source_aliases.csv": {
+      "grain": "One alias for a member system.",
+      "primary_key": [
+        "source_id",
+        "alias"
+      ],
+      "columns": {
+        "source_id": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "rawdog_systems_core.csv",
+            "source_id"
+          ]
+        },
+        "alias": {
+          "type": "string",
+          "nullable": false
+        },
+        "origin": {
+          "type": "string",
+          "nullable": false
+        }
+      }
+    },
+    "radio_luminosities.csv": {
+      "grain": "One normalized radio representation, including rejected derivations.",
+      "primary_key": [
+        "product_id"
+      ],
+      "columns": {
+        "product_id": {
+          "type": "string",
+          "nullable": false
+        },
+        "record_id": {
+          "type": "string",
+          "nullable": false
+        },
+        "source_id": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "rawdog_systems_core.csv",
+            "source_id"
+          ]
+        },
+        "primary_measurement_id": {
+          "type": "string",
+          "nullable": true,
+          "references": [
+            "v1.0.4/rawdog_measurements.csv",
+            "measurement_id"
+          ]
+        },
+        "equivalence_group_id": {
+          "type": "string",
+          "nullable": false
+        },
+        "observation_group_id": {
+          "type": "string",
+          "nullable": false
+        },
+        "parent_record_id": {
+          "type": "string",
+          "nullable": true,
+          "references": [
+            "radio_measurement_relationships.csv",
+            "record_id"
+          ]
+        },
+        "relationship_role": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "aggregate",
+            "individual_burst",
+            "individual_pulse",
+            "measurement",
+            "repeated_representation",
+            "same_pulse_reimaging",
+            "secondary_representation",
+            "subsample_or_aggregate"
+          ]
+        },
+        "independence_status": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "epoch_unresolved",
+            "independence_unresolved",
+            "nested_in_ensemble",
+            "observation_context_identified",
+            "shared_input",
+            "within_observation"
+          ]
+        },
+        "observation_context": {
+          "type": "string",
+          "nullable": true
+        },
+        "primary_reference_key": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "v1.0.4/rawdog_references.csv",
+            "key"
+          ]
+        },
+        "input_measurement_ids": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "v1.0.4/rawdog_measurements.csv",
+            "measurement_id",
+            "semicolon-delimited"
+          ]
+        },
+        "radio_record_id": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "radio_measurement_relationships.csv",
+            "record_id"
+          ]
+        },
+        "observation_id": {
+          "type": "string",
+          "nullable": true,
+          "references": [
+            "v1.0.4/rawdog_radio_observations.csv",
+            "observation_id"
+          ]
+        },
+        "source_name": {
+          "type": "string",
+          "nullable": false
+        },
+        "eligibility_status": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "eligible",
+            "ineligible",
+            "unavailable",
+            "withheld"
+          ]
+        },
+        "eligibility_reason": {
+          "type": "string",
+          "nullable": true
+        },
+        "observable": {
+          "type": "string",
+          "nullable": false
+        },
+        "statistic": {
+          "type": "string",
+          "nullable": false
+        },
+        "scope": {
+          "type": "string",
+          "nullable": false
+        },
+        "rawdog_evidence_class": {
+          "type": "string",
+          "nullable": true
+        },
+        "publication_detection_status": {
+          "type": "string",
+          "nullable": false
+        },
+        "reference_keys": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "v1.0.4/rawdog_references.csv",
+            "key",
+            "semicolon-delimited"
+          ]
+        },
+        "evidence_location": {
+          "type": "string",
+          "nullable": false
+        },
+        "censoring": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "lower_limit",
+            "none",
+            "upper_limit"
+          ]
+        },
+        "limit_sigma": {
+          "type": "number",
+          "nullable": true
+        },
+        "conditional_limit": {
+          "type": "boolean",
+          "nullable": false
+        },
+        "emission_state": {
+          "type": "string",
+          "nullable": true
+        },
+        "frequency_ghz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "GHz"
+        },
+        "frequency_reference_type": {
+          "type": "string",
+          "nullable": true
+        },
+        "frequency_reference_source": {
+          "type": "string",
+          "nullable": true
+        },
+        "frequency_evidence_location": {
+          "type": "string",
+          "nullable": true
+        },
+        "frequency_low_ghz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "GHz"
+        },
+        "frequency_high_ghz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "GHz"
+        },
+        "frequency_bounds_type": {
+          "type": "string",
+          "nullable": true
+        },
+        "emission_category": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "burst",
+            "continuum",
+            "maximum_pulse",
+            "pulse",
+            "unspecified"
+          ]
+        },
+        "epoch_text": {
+          "type": "string",
+          "nullable": true
+        },
+        "time_iso": {
+          "type": "string",
+          "nullable": true
+        },
+        "time_mjd": {
+          "type": "number",
+          "nullable": true,
+          "unit": "d"
+        },
+        "time_qualification": {
+          "type": "string",
+          "nullable": true,
+          "values": [
+            "reported_calendar_date_conflicts_with_mjd"
+          ]
+        },
+        "time_scale": {
+          "type": "string",
+          "nullable": true
+        },
+        "time_resolution_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "s"
+        },
+        "integration_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "s"
+        },
+        "event_count": {
+          "type": "integer",
+          "nullable": true
+        },
+        "flux_value_ujy": {
+          "type": "number",
+          "nullable": true,
+          "unit": "uJy"
+        },
+        "flux_range_low_ujy": {
+          "type": "number",
+          "nullable": true,
+          "unit": "uJy"
+        },
+        "flux_range_high_ujy": {
+          "type": "number",
+          "nullable": true,
+          "unit": "uJy"
+        },
+        "flux_limit_ujy": {
+          "type": "number",
+          "nullable": true,
+          "unit": "uJy"
+        },
+        "flux_error_minus_ujy": {
+          "type": "number",
+          "nullable": true,
+          "unit": "uJy"
+        },
+        "flux_error_plus_ujy": {
+          "type": "number",
+          "nullable": true,
+          "unit": "uJy"
+        },
+        "reported_offset_minus_ujy": {
+          "type": "number",
+          "nullable": true,
+          "unit": "uJy"
+        },
+        "reported_offset_plus_ujy": {
+          "type": "number",
+          "nullable": true,
+          "unit": "uJy"
+        },
+        "range_low_error_ujy": {
+          "type": "number",
+          "nullable": true,
+          "unit": "uJy"
+        },
+        "range_high_error_ujy": {
+          "type": "number",
+          "nullable": true,
+          "unit": "uJy"
+        },
+        "flux_uncertainty_basis": {
+          "type": "string",
+          "nullable": true
+        },
+        "flux_uncertainty_convention": {
+          "type": "string",
+          "nullable": true
+        },
+        "flux_uncertainty_representation": {
+          "type": "string",
+          "nullable": true
+        },
+        "quality_flags": {
+          "type": "string",
+          "nullable": true
+        },
+        "flux_origin": {
+          "type": "string",
+          "nullable": true,
+          "values": [
+            "image_peak_point_source_interpretation",
+            "standardized_flux_density"
+          ]
+        },
+        "frequency_scaled_status": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "available",
+            "ineligible",
+            "reference_frequency_unavailable"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "nullable": true
+        },
+        "recommended_group_representative": {
+          "type": "boolean",
+          "nullable": false
+        },
+        "distance_role": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "alternative",
+            "not_applicable",
+            "preferred",
+            "reference_normalization_only"
+          ]
+        },
+        "distance_pc": {
+          "type": "number",
+          "nullable": true,
+          "unit": "pc"
+        },
+        "distance_lower_pc": {
+          "type": "number",
+          "nullable": true,
+          "unit": "pc"
+        },
+        "distance_upper_pc": {
+          "type": "number",
+          "nullable": true,
+          "unit": "pc"
+        },
+        "distance_measurement_id": {
+          "type": "string",
+          "nullable": true,
+          "references": [
+            "distance_evidence.csv",
+            "distance_measurement_id"
+          ]
+        },
+        "distance_uncertainty_representation": {
+          "type": "string",
+          "nullable": true
+        },
+        "distance_uncertainty_convention": {
+          "type": "string",
+          "nullable": true
+        },
+        "normalization_distance_pc": {
+          "type": "number",
+          "nullable": true,
+          "unit": "pc"
+        },
+        "uncertainty_status": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "conditional_censored_distance_sensitivity",
+            "incomplete_uncertainty",
+            "normalization_only_flux_offsets_available",
+            "normalization_only_incomplete_uncertainty",
+            "not_evaluated",
+            "reference_normalized_censored",
+            "separate_flux_and_distance_only"
+          ]
+        },
+        "lnu_value_erg_s_hz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1 Hz-1"
+        },
+        "nu_lnu_value_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "lnu_value_distance_only_lower_erg_s_hz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1 Hz-1"
+        },
+        "nu_lnu_value_distance_only_lower_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "lnu_value_distance_only_upper_erg_s_hz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1 Hz-1"
+        },
+        "nu_lnu_value_distance_only_upper_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "lnu_flux_only_error_minus_erg_s_hz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1 Hz-1"
+        },
+        "nu_lnu_flux_only_error_minus_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "lnu_flux_only_error_plus_erg_s_hz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1 Hz-1"
+        },
+        "nu_lnu_flux_only_error_plus_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "lnu_combined_statistical_error_erg_s_hz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1 Hz-1"
+        },
+        "nu_lnu_combined_statistical_error_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "rows_per_observation_group": {
+          "type": "integer",
+          "nullable": false
+        },
+        "lnu_value_at_1kpc_erg_s_hz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1 Hz-1"
+        },
+        "nu_lnu_value_at_1kpc_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "lnu_flux_only_error_minus_at_1kpc_erg_s_hz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1 Hz-1"
+        },
+        "nu_lnu_flux_only_error_minus_at_1kpc_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "lnu_flux_only_error_plus_at_1kpc_erg_s_hz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1 Hz-1"
+        },
+        "nu_lnu_flux_only_error_plus_at_1kpc_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "lnu_limit_at_1kpc_erg_s_hz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1 Hz-1"
+        },
+        "nu_lnu_limit_at_1kpc_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "lnu_limit_erg_s_hz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1 Hz-1"
+        },
+        "nu_lnu_limit_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "lnu_limit_distance_only_lower_erg_s_hz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1 Hz-1"
+        },
+        "nu_lnu_limit_distance_only_lower_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "lnu_limit_distance_only_upper_erg_s_hz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1 Hz-1"
+        },
+        "nu_lnu_limit_distance_only_upper_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "lnu_range_low_erg_s_hz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1 Hz-1"
+        },
+        "nu_lnu_range_low_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "lnu_range_high_erg_s_hz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1 Hz-1"
+        },
+        "nu_lnu_range_high_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "lnu_range_low_distance_only_lower_erg_s_hz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1 Hz-1"
+        },
+        "nu_lnu_range_low_distance_only_lower_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "lnu_range_low_distance_only_upper_erg_s_hz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1 Hz-1"
+        },
+        "nu_lnu_range_low_distance_only_upper_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "lnu_range_high_distance_only_lower_erg_s_hz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1 Hz-1"
+        },
+        "nu_lnu_range_high_distance_only_lower_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "lnu_range_high_distance_only_upper_erg_s_hz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1 Hz-1"
+        },
+        "nu_lnu_range_high_distance_only_upper_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        }
+      }
+    },
+    "radio_analysis_sample.csv": {
+      "grain": "Subset with at most one eligible representative per qualified observing context.",
+      "primary_key": [
+        "product_id"
+      ],
+      "inherits_columns": "radio_luminosities.csv",
+      "primary_key_reference": [
+        "radio_luminosities.csv",
+        "product_id"
+      ]
+    },
+    "radio_alternative_distances.csv": {
+      "grain": "One full radio record evaluated at a documented alternative distance.",
+      "primary_key": [
+        "product_id"
+      ],
+      "inherits_columns": "radio_luminosities.csv",
+      "columns": {
+        "default_product_id": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "radio_luminosities.csv",
+            "product_id"
+          ]
+        }
+      }
+    },
+    "radio_image_brightness.csv": {
+      "grain": "One primary image-brightness case and its eligibility assessment.",
+      "primary_key": [
+        "radio_record_id"
+      ],
+      "columns": {
+        "radio_record_id": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "radio_measurement_relationships.csv",
+            "record_id"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "rawdog_systems_core.csv",
+            "source_id"
+          ]
+        },
+        "observation_id": {
+          "type": "string",
+          "nullable": true,
+          "references": [
+            "v1.0.4/rawdog_radio_observations.csv",
+            "observation_id"
+          ]
+        },
+        "input_measurement_ids": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "v1.0.4/rawdog_measurements.csv",
+            "measurement_id",
+            "semicolon-delimited"
+          ]
+        },
+        "conversion_status": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "eligible",
+            "ineligible",
+            "withheld"
+          ]
+        },
+        "original_image_unit": {
+          "type": "string",
+          "nullable": true
+        },
+        "image_unit": {
+          "type": "string",
+          "nullable": false
+        },
+        "image_value_ujy_beam": {
+          "type": "number",
+          "nullable": true,
+          "unit": "uJy beam-1"
+        },
+        "image_limit_ujy_beam": {
+          "type": "number",
+          "nullable": true,
+          "unit": "uJy beam-1"
+        },
+        "image_range_low_ujy_beam": {
+          "type": "number",
+          "nullable": true,
+          "unit": "uJy beam-1"
+        },
+        "image_range_high_ujy_beam": {
+          "type": "number",
+          "nullable": true,
+          "unit": "uJy beam-1"
+        },
+        "flux_value_ujy": {
+          "type": "number",
+          "nullable": true,
+          "unit": "uJy"
+        },
+        "flux_range_low_ujy": {
+          "type": "number",
+          "nullable": true,
+          "unit": "uJy"
+        },
+        "flux_range_high_ujy": {
+          "type": "number",
+          "nullable": true,
+          "unit": "uJy"
+        },
+        "flux_limit_ujy": {
+          "type": "number",
+          "nullable": true,
+          "unit": "uJy"
+        },
+        "limit_sigma": {
+          "type": "number",
+          "nullable": true
+        },
+        "image_rms_ujy_beam": {
+          "type": "number",
+          "nullable": true,
+          "unit": "uJy beam-1"
+        },
+        "image_rms_origin": {
+          "type": "string",
+          "nullable": true
+        },
+        "source_statistic": {
+          "type": "string",
+          "nullable": false
+        },
+        "source_scope": {
+          "type": "string",
+          "nullable": false
+        },
+        "censoring": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "none",
+            "upper_limit"
+          ]
+        },
+        "integration_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "s"
+        },
+        "time_resolution_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "s"
+        },
+        "reported_error_minus": {
+          "type": "number",
+          "nullable": true
+        },
+        "reported_error_plus": {
+          "type": "number",
+          "nullable": true
+        },
+        "reference_keys": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "v1.0.4/rawdog_references.csv",
+            "key",
+            "semicolon-delimited"
+          ]
+        },
+        "evidence_location": {
+          "type": "string",
+          "nullable": false
+        },
+        "assumption": {
+          "type": "string",
+          "nullable": true
+        },
+        "resolution_note": {
+          "type": "string",
+          "nullable": true
+        },
+        "conversion_method": {
+          "type": "string",
+          "nullable": true
+        },
+        "withheld_reason": {
+          "type": "string",
+          "nullable": true
+        }
+      }
+    },
+    "radio_measurement_relationships.csv": {
+      "grain": "One normalized radio representation with links to related inputs.",
+      "primary_key": [
+        "record_id"
+      ],
+      "columns": {
+        "record_id": {
+          "type": "string",
+          "nullable": false
+        },
+        "source_id": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "rawdog_systems_core.csv",
+            "source_id"
+          ]
+        },
+        "primary_measurement_id": {
+          "type": "string",
+          "nullable": true,
+          "references": [
+            "v1.0.4/rawdog_measurements.csv",
+            "measurement_id"
+          ]
+        },
+        "equivalence_group_id": {
+          "type": "string",
+          "nullable": false
+        },
+        "observation_group_id": {
+          "type": "string",
+          "nullable": false
+        },
+        "parent_record_id": {
+          "type": "string",
+          "nullable": true,
+          "references": [
+            "radio_measurement_relationships.csv",
+            "record_id"
+          ]
+        },
+        "relationship_role": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "aggregate",
+            "individual_burst",
+            "individual_pulse",
+            "measurement",
+            "repeated_representation",
+            "same_pulse_reimaging",
+            "secondary_representation",
+            "subsample_or_aggregate"
+          ]
+        },
+        "independence_status": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "epoch_unresolved",
+            "independence_unresolved",
+            "nested_in_ensemble",
+            "observation_context_identified",
+            "shared_input",
+            "within_observation"
+          ]
+        },
+        "observation_context": {
+          "type": "string",
+          "nullable": true
+        },
+        "primary_reference_key": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "v1.0.4/rawdog_references.csv",
+            "key"
+          ]
+        },
+        "input_measurement_ids": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "v1.0.4/rawdog_measurements.csv",
+            "measurement_id",
+            "semicolon-delimited"
+          ]
+        }
+      }
+    },
+    "xray_measurements.csv": {
+      "grain": "One Phase B standardized X-ray evidence or status record, copied verbatim.",
+      "primary_key": [
+        "measurement_id"
+      ],
+      "inherits_columns": "../phase-b-v1/schema.json#/tables/xray_measurements.csv"
+    },
+    "xray_luminosities.csv": {
+      "grain": "One original X-ray entry including any compatible evaluation at the preferred distance.",
+      "primary_key": [
+        "measurement_id"
+      ],
+      "inherits_columns": "xray_measurements.csv",
+      "primary_key_reference": [
+        "xray_measurements.csv",
+        "measurement_id"
+      ],
+      "columns": {
+        "product_id": {
+          "type": "string",
+          "nullable": false
+        },
+        "observation_group_id": {
+          "type": "string",
+          "nullable": false
+        },
+        "shared_input_parent_measurement_id": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "xray_measurements.csv",
+            "measurement_id"
+          ]
+        },
+        "rescaling_status": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "existing_retained",
+            "rescaled",
+            "unavailable",
+            "withheld"
+          ]
+        },
+        "rescaling_method": {
+          "type": "string",
+          "nullable": true,
+          "values": [
+            "evaluate_published_d_squared_normalization",
+            "existing_rawdog_derivation_at_adopted_distance",
+            "rescale_published_luminosity_d_squared"
+          ]
+        },
+        "withheld_reason": {
+          "type": "string",
+          "nullable": true
+        },
+        "rescaling_factor": {
+          "type": "number",
+          "nullable": true
+        },
+        "preferred_distance_pc": {
+          "type": "number",
+          "nullable": true,
+          "unit": "pc"
+        },
+        "preferred_distance_measurement_id": {
+          "type": "string",
+          "nullable": true,
+          "references": [
+            "distance_evidence.csv",
+            "distance_measurement_id"
+          ]
+        },
+        "distance_lower_pc": {
+          "type": "number",
+          "nullable": true,
+          "unit": "pc"
+        },
+        "distance_upper_pc": {
+          "type": "number",
+          "nullable": true,
+          "unit": "pc"
+        },
+        "distance_uncertainty_representation": {
+          "type": "string",
+          "nullable": true
+        },
+        "distance_uncertainty_convention": {
+          "type": "string",
+          "nullable": true
+        },
+        "original_evaluation_distance_pc": {
+          "type": "number",
+          "nullable": true,
+          "unit": "pc"
+        },
+        "related_flux_measurement_id": {
+          "type": "string",
+          "nullable": true,
+          "references": [
+            "v1.0.4/rawdog_measurements.csv",
+            "measurement_id"
+          ]
+        },
+        "conditional_at_adopted_distance": {
+          "type": "boolean",
+          "nullable": false
+        },
+        "at_adopted_value_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "value_distance_only_lower_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "value_distance_only_upper_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "at_adopted_range_low_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "range_low_distance_only_lower_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "range_low_distance_only_upper_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "at_adopted_range_high_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "range_high_distance_only_lower_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "range_high_distance_only_upper_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "at_adopted_limit_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "limit_distance_only_lower_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "limit_distance_only_upper_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "at_adopted_model_limit_low_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "model_limit_low_distance_only_lower_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "model_limit_low_distance_only_upper_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "at_adopted_model_limit_high_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "model_limit_high_distance_only_lower_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "model_limit_high_distance_only_upper_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "uncertainty_status": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "conditional_censored_distance_only",
+            "existing_errors_preserved",
+            "incomplete_uncertainty",
+            "not_evaluated",
+            "published_error_decomposition_unavailable"
+          ]
+        }
+      }
+    },
+    "xray_direct_flux_routes.csv": {
+      "grain": "One distinct flux-to-luminosity derivation, sharing the context of its associated luminosity record.",
+      "primary_key": [
+        "product_id"
+      ],
+      "columns": {
+        "product_id": {
+          "type": "string",
+          "nullable": false
+        },
+        "source_id": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "rawdog_systems_core.csv",
+            "source_id"
+          ]
+        },
+        "flux_measurement_id": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "v1.0.4/rawdog_measurements.csv",
+            "measurement_id"
+          ]
+        },
+        "related_luminosity_measurement_id": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "xray_measurements.csv",
+            "measurement_id"
+          ]
+        },
+        "observation_group_id": {
+          "type": "string",
+          "nullable": false
+        },
+        "reference_keys": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "v1.0.4/rawdog_references.csv",
+            "key",
+            "semicolon-delimited"
+          ]
+        },
+        "evidence_location": {
+          "type": "string",
+          "nullable": false
+        },
+        "epoch_or_state": {
+          "type": "string",
+          "nullable": false
+        },
+        "energy_low_kev": {
+          "type": "number",
+          "nullable": false,
+          "unit": "keV"
+        },
+        "energy_high_kev": {
+          "type": "number",
+          "nullable": false,
+          "unit": "keV"
+        },
+        "spectral_model": {
+          "type": "string",
+          "nullable": false
+        },
+        "flux_value_erg_cm2_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg cm-2 s-1"
+        },
+        "flux_limit_erg_cm2_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg cm-2 s-1"
+        },
+        "censoring": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "none",
+            "upper_limit"
+          ]
+        },
+        "distance_pc": {
+          "type": "number",
+          "nullable": false,
+          "unit": "pc"
+        },
+        "distance_measurement_id": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "distance_evidence.csv",
+            "distance_measurement_id"
+          ]
+        },
+        "distance_uncertainty_convention": {
+          "type": "string",
+          "nullable": false
+        },
+        "method": {
+          "type": "string",
+          "nullable": false
+        },
+        "value_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "limit_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "flux_uncertainty_convention": {
+          "type": "string",
+          "nullable": true
+        },
+        "uncertainty_status": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "conditional_censored_distance_only",
+            "separate_flux_and_distance_only"
+          ]
+        },
+        "distance_only_lower_erg_s": {
+          "type": "number",
+          "nullable": false,
+          "unit": "erg s-1"
+        },
+        "flux_only_error_minus_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        },
+        "distance_only_upper_erg_s": {
+          "type": "number",
+          "nullable": false,
+          "unit": "erg s-1"
+        },
+        "flux_only_error_plus_erg_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "erg s-1"
+        }
+      }
+    },
+    "observing_programs.csv": {
+      "grain": "One documented primary observing or archival analysis programme.",
+      "primary_key": [
+        "program_id"
+      ],
+      "columns": {
+        "program_id": {
+          "type": "string",
+          "nullable": false
+        },
+        "references": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "v1.0.4/rawdog_references.csv",
+            "key",
+            "semicolon-delimited"
+          ]
+        },
+        "facility": {
+          "type": "string",
+          "nullable": false
+        },
+        "program_context": {
+          "type": "string",
+          "nullable": false
+        },
+        "target_selection": {
+          "type": "string",
+          "nullable": false
+        },
+        "parent_sample_status": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "described_in_paper_not_ingested",
+            "detected_pulses_only",
+            "literature_sample_defined_not_ingested",
+            "published_target_sample",
+            "published_target_sample_not_ingested",
+            "single_system_follow_up",
+            "survey_parent_not_ingested"
+          ]
+        },
+        "location": {
+          "type": "string",
+          "nullable": false
+        },
+        "relationship": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "primary_archival_measurement_program",
+            "primary_observing_program"
+          ]
+        }
+      }
+    },
+    "radio_survey_provenance.csv": {
+      "grain": "One radio representation with programme identification or an explicit unmapped status.",
+      "primary_key": [
+        "radio_record_id"
+      ],
+      "columns": {
+        "radio_record_id": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "radio_measurement_relationships.csv",
+            "record_id"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "rawdog_systems_core.csv",
+            "source_id"
+          ]
+        },
+        "observation_group_id": {
+          "type": "string",
+          "nullable": false
+        },
+        "program_id": {
+          "type": "string",
+          "nullable": true,
+          "references": [
+            "observing_programs.csv",
+            "program_id"
+          ]
+        },
+        "program_link_status": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "established",
+            "unknown_or_unmapped"
+          ]
+        },
+        "provenance_role": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "primary",
+            "primary_with_compilation_citation",
+            "program_unresolved",
+            "secondary_republication"
+          ]
+        },
+        "reference_keys": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "v1.0.4/rawdog_references.csv",
+            "key",
+            "semicolon-delimited"
+          ]
+        },
+        "secondary_compilation_reference_keys": {
+          "type": "string",
+          "nullable": true,
+          "references": [
+            "v1.0.4/rawdog_references.csv",
+            "key",
+            "semicolon-delimited"
+          ]
+        },
+        "publication_detection_status": {
+          "type": "string",
+          "nullable": false
+        },
+        "censoring": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "lower_limit",
+            "none",
+            "upper_limit"
+          ]
+        },
+        "frequency_ghz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "GHz"
+        },
+        "frequency_low_ghz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "GHz"
+        },
+        "frequency_high_ghz": {
+          "type": "number",
+          "nullable": true,
+          "unit": "GHz"
+        },
+        "selection_qualification": {
+          "type": "string",
+          "nullable": true
+        }
+      }
+    },
+    "eligibility_report.csv": {
+      "grain": "One reason an input is unavailable, excluded or withheld in the named scientific domain.",
+      "primary_key": [
+        "domain",
+        "input_id"
+      ],
+      "columns": {
+        "domain": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "radio",
+            "radio_default_analysis",
+            "radio_frequency_scaled",
+            "xray_rescaling"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "nullable": false,
+          "references": [
+            "rawdog_systems_core.csv",
+            "source_id"
+          ]
+        },
+        "input_id": {
+          "type": "string",
+          "nullable": false
+        },
+        "status": {
+          "type": "string",
+          "nullable": false,
+          "values": [
+            "ineligible",
+            "not_selected",
+            "unavailable",
+            "withheld"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "nullable": false
+        }
+      }
+    }
+  },
+  "other_products": {
+    "statistics.json": "Coverage and eligibility counts by grain.",
+    "aru_ma_setup_duplicate_relationships.json": "Unchanged Phase B ambiguous nominal-setup duplicate qualifications.",
+    "SHA256SUMS.txt": "SHA-256 of all other generated products."
+  }
+}

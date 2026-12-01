@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "RAWDOG: RAdio White Dwarf catalOG"
+type: dataset
+version: 1.1.0
+authors:
+  - family-names: Zhao
+    given-names: Jiaqi
+message: "Please cite this catalog and the original scientific publications for the measurements, adopted properties, and inputs you use."
+url: "https://github.com/PSR-Jake/RAWDOG"
+repository-code: "https://github.com/PSR-Jake/RAWDOG"
+preferred-citation:
+  type: data
+  title: "RAWDOG: RAdio White Dwarf catalOG"
+  version: 1.1.0
+  year: 2026
+  authors:
+    - family-names: Zhao
+      given-names: Jiaqi
+  url: "https://github.com/PSR-Jake/RAWDOG"
