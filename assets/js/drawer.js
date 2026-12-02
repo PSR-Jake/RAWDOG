@@ -174,7 +174,6 @@ export function renderRadioTable(records, refLinks, globalRefs, showAll = false)
     const ep = r.time_iso || r.epoch_text || r.original_epoch_or_state || '—';
 
     return `<tr id="science-radio-${esc(r.radio_record_id)}" tabindex="-1">
-      <td class="mono">${esc(r.radio_record_id)}</td>
       <td class="mono">${fStr}</td>
       <td class="mono">${formatRadioFlux(r)}</td>
       <td>${esc(prettyLabel(r.publication_detection_status || 'unknown'))}</td>
@@ -187,7 +186,7 @@ export function renderRadioTable(records, refLinks, globalRefs, showAll = false)
   }).join('');
 
   return `<div class="mini-table-wrap"><table class="mini-table">
-    <thead><tr><th>ID</th><th>Freq</th><th>Flux / Peak</th><th>Publication status</th><th>Catalog evidence</th><th>Bound</th><th>Lν (erg s⁻¹ Hz⁻¹)</th><th>Epoch / State</th><th>Ref</th></tr></thead>
+    <thead><tr><th>Freq</th><th>Flux / Peak</th><th>Publication status</th><th>Catalog evidence</th><th>Bound</th><th>Lν (erg s⁻¹ Hz⁻¹)</th><th>Epoch / State</th><th>Ref</th></tr></thead>
     <tbody>${rows}</tbody>
   </table></div>`;
 }
@@ -208,7 +207,6 @@ function renderPolTable(records, refLinks, globalRefs, record) {
     const fStr = present(r.frequency_reference_ghz) ? `${formatCompactNumber(r.frequency_reference_ghz)} GHz` : '—';
     const refKey = splitList(r.reference_keys)[0];
     return `<tr id="science-pol-${esc(r.record_id)}" tabindex="-1">
-      <td class="mono">${esc(r.record_id)}</td>
       <td>${esc(kind)}</td>
       <td class="mono">${valStr}</td>
       <td class="mono">${fStr}</td>
@@ -218,7 +216,7 @@ function renderPolTable(records, refLinks, globalRefs, record) {
   }).join('');
   const extra = !expanded && valid.length > 25 ? `<p class="muted-sm">Showing 25 of ${valid.length} polarization records. Download full polarization CSV in Data &amp; Guide.</p>` : '';
   return `<div class="mini-table-wrap"><table class="mini-table">
-    <thead><tr><th>ID</th><th>Observable</th><th>Value</th><th>Freq</th><th>Sign / Hand</th><th>Ref</th></tr></thead>
+    <thead><tr><th>Observable</th><th>Value</th><th>Freq</th><th>Sign / Hand</th><th>Ref</th></tr></thead>
     <tbody>${rows}</tbody>
   </table></div>${extra}`;
 }
@@ -233,7 +231,6 @@ function renderXrayTable(records, refLinks, globalRefs, record) {
     const refKey = splitList(r.reference_keys)[0];
     const model = [r.spectral_model, prettyLabel(r.absorption_convention)].filter((x) => x && x !== 'Unknown' && x !== '—').join(' · ') || '—';
     return `<tr id="science-xray-${esc(r.measurement_id)}" tabindex="-1">
-      <td class="mono">${esc(r.measurement_id)}</td>
       <td class="mono">${formatXrayLum(r)}</td>
       <td class="mono">${esc(band)}</td>
       <td>${esc(model)}</td>
@@ -241,7 +238,7 @@ function renderXrayTable(records, refLinks, globalRefs, record) {
     </tr>`;
   }).join('');
   return `<div class="mini-table-wrap"><table class="mini-table">
-    <thead><tr><th>ID</th><th>L_X (erg s⁻¹)</th><th>Band</th><th>Model / Abs.</th><th>Ref</th></tr></thead>
+    <thead><tr><th>L_X (erg s⁻¹)</th><th>Band</th><th>Model / Abs.</th><th>Ref</th></tr></thead>
     <tbody>${rows}</tbody>
   </table></div>`;
 }
