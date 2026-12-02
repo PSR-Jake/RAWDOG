@@ -206,8 +206,8 @@ export function createFiguresController({ systems, onSelectSource }) {
 
   function bindSvgObject(obj) {
     const doc = obj?.contentDocument;
-    if (!doc || doc.documentElement.dataset.rawdogBound) return;
-    doc.documentElement.dataset.rawdogBound = '1';
+    if (!doc || doc.documentElement.dataset.rwdcatBound) return;
+    doc.documentElement.dataset.rwdcatBound = '1';
     for (const el of doc.querySelectorAll('[data-source]')) {
       el.style.cursor = 'pointer';
       el.addEventListener('click', (ev) => {

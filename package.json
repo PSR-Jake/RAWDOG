@@ -1,5 +1,5 @@
 {
-  "name": "rawdog-catalog",
+  "name": "rwdcat",
   "private": true,
   "scripts": {
     "dev": "python3 scripts/serve_preview.py",

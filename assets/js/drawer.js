@@ -393,7 +393,7 @@ export function createDrawer({ globalRefs, onCopy, onClose }) {
             ${ledgerPreview}
             <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
               <button type="button" class="btn btn-secondary btn-sm" id="download-source-json">Download source JSON</button>
-              <a class="quiet-link" style="font-size:.8rem" href="https://github.com/PSR-Jake/RAWDOG/issues/new?template=correction.yml&title=${encodeURIComponent(`Correction: ${sys.source_name}`)}" target="_blank" rel="noopener">Report an issue with this entry ↗</a>
+              <a class="quiet-link" style="font-size:.8rem" href="https://github.com/PSR-Jake/RWDCat/issues/new?template=correction.yml&title=${encodeURIComponent(`Correction: ${sys.source_name}`)}" target="_blank" rel="noopener">Report an issue with this entry ↗</a>
             </div>
           </div>
         </details>
@@ -414,7 +414,7 @@ export function createDrawer({ globalRefs, onCopy, onClose }) {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `RAWDOG-${sys.source_name.replace(/[^a-zA-Z0-9._-]+/g, '_')}.json`;
+        a.download = `RWDCat-${sys.source_name.replace(/[^a-zA-Z0-9._-]+/g, '_')}.json`;
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       });

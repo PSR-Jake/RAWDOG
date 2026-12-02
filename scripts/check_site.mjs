@@ -1,4 +1,4 @@
-// Automated verification for the redesigned RAWDOG web catalog.
+// Automated verification for the RWDCat web catalog.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -86,4 +86,13 @@ for (const ref of refs) {
   assert.ok(fs.existsSync(full), `Broken local asset in index.html: ${ref}`);
 }
 
-console.log(`PASS: coords, cone search, formatting, 59 source bundles, CSV export, and ${refs.filter((r) => !/^https?:/.test(r)).length} local HTML asset links verified.`);
+// 5. Verify RWDCat branding in user-facing text (allow frozen v1.0.x-v1.1.0 filenames & localStorage fallback)
+const visibleText = html
+  .replace(/<script[\s\S]*?<\/script>/g, '')
+  .replace(/\b(?:href|src|data)="[^"]*"/g, '')
+  .replace(/rawdog_systems_core\.csv/g, '');
+assert.equal(/rawdog/i.test(visibleText), false, 'Found stray RAWDOG branding in visible HTML text');
+const cff = fs.readFileSync(path.join(root, 'CITATION.cff'), 'utf8');
+assert.equal(/rawdog/i.test(cff), false, 'Found stray RAWDOG branding in CITATION.cff');
+
+console.log(`PASS: coords, cone search, formatting, 59 source bundles, CSV export, RWDCat branding, and ${refs.filter((r) => !/^https?:/.test(r)).length} local HTML asset links verified.`);

@@ -1,4 +1,4 @@
-// RAWDOG main frontend controller: tabs, smart search + cone search, filters, table, CSV export, drawer & figures.
+// RWDCat main frontend controller: tabs, smart search + cone search, filters, table, CSV export, drawer & figures.
 
 import { loadCatalog } from './data.js';
 import {
@@ -75,7 +75,7 @@ function setupThemeToggle() {
     const next = dark ? 'light' : 'dark';
     if (next === 'dark') document.documentElement.dataset.theme = 'dark';
     else delete document.documentElement.dataset.theme;
-    try { localStorage.setItem('rawdog-theme', next); } catch (_) {}
+    try { localStorage.setItem('rwdcat-theme', next); } catch (_) {}
   });
 }
 
@@ -405,7 +405,7 @@ async function exportFilteredCSV() {
     const url = URL.createObjectURL(new Blob([out], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;
-    a.download = `RAWDOG-v1.1.0-systems-${keys.length}.csv`;
+    a.download = `RWDCat-v1.1.0-systems-${keys.length}.csv`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     showToast(`Exported ${keys.length} systems to CSV`);

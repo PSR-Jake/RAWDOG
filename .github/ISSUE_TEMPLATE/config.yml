@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Browse RAWDOG Catalog
-    url: https://psr-jake.github.io/RAWDOG/
+  - name: Browse RWDCat Catalog
+    url: https://psr-jake.github.io/RWDCat/
     about: Search systems, inspect measurements, and download CSV tables.

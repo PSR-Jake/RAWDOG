@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="RAWDOG (RAdio White Dwarf catalOG): an up-to-date, literature-curated astronomical catalog of radio-emitting white dwarf systems and candidates.">
-  <title>RAWDOG — RAdio White Dwarf catalOG</title>
+  <meta name="description" content="RWDCat (Radio White Dwarf Catalog): an up-to-date, literature-curated astronomical catalog of radio-emitting white dwarf systems and candidates.">
+  <title>RWDCat — Radio White Dwarf Catalog</title>
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <script>
     (() => {
       try {
-        const saved = localStorage.getItem('rawdog-theme');
+        const saved = localStorage.getItem('rwdcat-theme') || localStorage.getItem('rawdog-theme');
         const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
         const theme = saved || (prefersDark ? 'dark' : 'light');
         if (theme === 'dark') document.documentElement.dataset.theme = 'dark';
@@ -24,9 +24,9 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#catalog" data-tab-link="catalog">
-        <img src="assets/logo.svg" width="32" height="32" alt="RAWDOG logo">
+        <img src="assets/logo.svg" width="32" height="32" alt="RWDCat logo">
         <span class="brand-text">
-          <strong>RAWDOG</strong>
+          <strong>RWDCat</strong>
           <span class="version-pill">v1.1.0</span>
         </span>
       </a>
@@ -43,7 +43,7 @@
           <svg class="icon-sun" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M10 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1Zm0 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1Zm7-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1ZM5 10a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1Zm9.95-4.95a1 1 0 0 1 0 1.41l-.71.71a1 1 0 0 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0ZM6.46 13.54a1 1 0 0 1 0 1.41l-.71.71a1 1 0 0 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0Zm8.49 2.12a1 1 0 0 1-1.41 0l-.71-.71a1 1 0 1 1 1.41-1.41l.71.71a1 1 0 0 1 0 1.41ZM6.46 6.46a1 1 0 0 1-1.41 0l-.71-.71a1 1 0 0 1 1.41-1.41l.71.71a1 1 0 0 1 0 1.41Z"/></svg>
           <svg class="icon-moon" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M17.29 13.29A8 8 0 0 1 6.71 2.71a8 8 0 1 0 10.58 10.58Z"/></svg>
         </button>
-        <a class="gh-link" href="https://github.com/PSR-Jake/RAWDOG" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="gh-link" href="https://github.com/PSR-Jake/RWDCat" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
   </header>
@@ -53,13 +53,13 @@
     <section id="view-catalog" class="view-panel" aria-labelledby="catalog-heading">
       <div class="catalog-intro">
         <div class="catalog-intro-main">
-          <h1 id="catalog-heading">RAdio White Dwarf catalOG</h1>
+          <h1 id="catalog-heading">Radio White Dwarf Catalog</h1>
           <p class="subtitle">Literature-curated radio observations, physical properties, and references for white-dwarf systems and candidates.</p>
         </div>
         <div class="catalog-intro-links">
           <a href="#data" data-tab-link="data" class="quiet-link">Full CSVs &amp; Python</a>
           <a href="#data-cite" data-tab-link="data" data-scroll-target="data-cite" class="quiet-link">Cite</a>
-          <a href="https://github.com/PSR-Jake/RAWDOG/issues/new?template=new-system.yml" target="_blank" rel="noopener" class="quiet-link accent-link">+ Suggest system</a>
+          <a href="https://github.com/PSR-Jake/RWDCat/issues/new?template=new-system.yml" target="_blank" rel="noopener" class="quiet-link accent-link">+ Suggest system</a>
         </div>
       </div>
 
@@ -264,10 +264,10 @@
           </div>
           <div class="svg-frame">
             <object id="sky-plot" class="pub-plot" data="figures/v1.0.4-web-r26/rawdog_sky.svg" type="image/svg+xml" aria-label="Interactive equatorial and Galactic Mollweide maps">
-              <img src="figures/v1.0.4-web-r26/rawdog_sky.png" alt="Equatorial and Galactic all-sky maps of 59 RAWDOG systems">
+              <img src="figures/v1.0.4-web-r26/rawdog_sky.png" alt="Equatorial and Galactic all-sky maps of 59 RWDCat systems">
             </object>
           </div>
-          <p class="figure-caption">Equatorial (ICRS J2016.0) and Galactic Mollweide projections of all 59 RAWDOG systems. Literature-selected sample; not uniformly surveyed.</p>
+          <p class="figure-caption">Equatorial (ICRS J2016.0) and Galactic Mollweide projections of all 59 RWDCat systems. Literature-selected sample; not uniformly surveyed.</p>
           <details class="compact-details">
             <summary>Coordinate provenance &amp; credits</summary>
             <p>Native Gaia DR3 ICRS positions at J2016.0 for 58 systems; ASKAP J144834−685644 uses its published MeerKAT localization. Includes ESA Gaia astrometry processed by DPAC. <a href="docs/PLOTTING_METHODS.md">Plotting methods</a> · <a href="LICENSING.md#source-credits">Upstream credits</a>.</p>
@@ -306,9 +306,9 @@
       <div class="view-header">
         <div>
           <h1 id="data-heading">Data, Guide &amp; Community</h1>
-          <p class="subtitle">Download complete machine-readable tables, load RAWDOG in Python, cite the catalog, or submit a newly discovered system.</p>
+          <p class="subtitle">Download complete machine-readable tables, load RWDCat in Python, cite the catalog, or submit a newly discovered system.</p>
         </div>
-        <a class="btn btn-primary" href="https://github.com/PSR-Jake/RAWDOG/releases/tag/v1.1.0" target="_blank" rel="noopener">v1.1.0 Release on GitHub ↗</a>
+        <a class="btn btn-primary" href="https://github.com/PSR-Jake/RWDCat/releases/tag/v1.1.0" target="_blank" rel="noopener">v1.1.0 Release on GitHub ↗</a>
       </div>
 
       <section class="data-section" aria-labelledby="tables-heading">
@@ -382,7 +382,7 @@
             <p>Download the complete release bundle or browse all schemas, build scripts, and checksums directly in the GitHub repository.</p>
             <div class="resource-links">
               <a download href="data/RAWDOG-v1.0.4.zip" class="btn btn-secondary btn-sm">v1.0.4 Evidence ZIP</a>
-              <a href="https://github.com/PSR-Jake/RAWDOG/tree/main/data" target="_blank" rel="noopener" class="quiet-link">Browse all files on GitHub ↗</a>
+              <a href="https://github.com/PSR-Jake/RWDCat/tree/main/data" target="_blank" rel="noopener" class="quiet-link">Browse all files on GitHub ↗</a>
             </div>
           </article>
         </div>
@@ -394,16 +394,16 @@
             <h2>Quickstart in Python</h2>
             <button type="button" class="btn btn-secondary btn-sm copy-code-btn" data-copy-target="python-snippet">Copy snippet</button>
           </div>
-          <p class="muted-sm">Load RAWDOG tables directly from GitHub Pages with <code>pandas</code> or <code>astropy</code> — no manual download needed:</p>
+          <p class="muted-sm">Load RWDCat tables directly from GitHub Pages with <code>pandas</code> or <code>astropy</code> — no manual download needed:</p>
           <pre class="code-block"><code id="python-snippet">import pandas as pd
 from astropy.coordinates import SkyCoord
 import astropy.units as u
 
-BASE = "https://psr-jake.github.io/RAWDOG/data/phase-c-v1/generated"
+BASE = "https://psr-jake.github.io/RWDCat/data/phase-c-v1/generated"
 systems = pd.read_csv(f"{BASE}/rawdog_systems_core.csv")
 radio   = pd.read_csv(f"{BASE}/radio_luminosities.csv")
 
-# Cross-match your targets against RAWDOG
+# Cross-match your targets against RWDCat
 coords = SkyCoord(systems["ra_deg"].values * u.deg,
                   systems["dec_deg"].values * u.deg, frame="icrs")
 print(f"Loaded {len(systems)} systems and {len(radio)} radio rows.")</code></pre>
@@ -411,29 +411,29 @@ print(f"Loaded {len(systems)} systems and {len(radio)} radio rows.")</code></pre
 
         <article class="card" id="data-cite">
           <div class="card-header">
-            <h2>Cite RAWDOG</h2>
+            <h2>Cite RWDCat</h2>
             <button type="button" class="btn btn-secondary btn-sm copy-code-btn" data-copy-target="bibtex-snippet">Copy BibTeX</button>
           </div>
-          <p class="citation-plain">Zhao, J. (2026). <em>RAWDOG: RAdio White Dwarf catalOG (v1.1.0)</em>. <a href="https://github.com/PSR-Jake/RAWDOG" target="_blank" rel="noopener">github.com/PSR-Jake/RAWDOG</a>.</p>
-          <pre class="code-block"><code id="bibtex-snippet">@misc{zhao2026rawdog,
+          <p class="citation-plain">Zhao, J. (2026). <em>RWDCat: Radio White Dwarf Catalog (v1.1.0)</em>. <a href="https://github.com/PSR-Jake/RWDCat" target="_blank" rel="noopener">github.com/PSR-Jake/RWDCat</a>.</p>
+          <pre class="code-block"><code id="bibtex-snippet">@misc{zhao2026rwdcat,
   author       = {Zhao, Jiaqi},
-  title        = {{RAWDOG: RAdio White Dwarf catalOG}},
+  title        = {{RWDCat: Radio White Dwarf Catalog}},
   version      = {1.1.0},
   year         = {2026},
   publisher    = {GitHub},
-  howpublished = {\url{https://github.com/PSR-Jake/RAWDOG}}
+  howpublished = {\url{https://github.com/PSR-Jake/RWDCat}}
 }</code></pre>
-          <p class="muted-sm">RAWDOG is a literature compilation: please also cite the original papers for the measurements and distances you use. Original catalog data are <a href="LICENSE-CC0">CC0 1.0</a>; software is <a href="LICENSE">MIT</a>. <a href="CITATION.cff">CITATION.cff</a> · <a href="LICENSING.md">Source credits</a>.</p>
+          <p class="muted-sm">RWDCat is a literature compilation: please also cite the original papers for the measurements and distances you use. Original catalog data are <a href="LICENSE-CC0">CC0 1.0</a>; software is <a href="LICENSE">MIT</a>. <a href="CITATION.cff">CITATION.cff</a> · <a href="LICENSING.md">Source credits</a>.</p>
         </article>
       </div>
 
       <div class="two-col-grid">
         <article class="card contribute-card">
-          <h2>Keep RAWDOG Up-to-Date</h2>
+          <h2>Keep RWDCat Up-to-Date</h2>
           <p>Found a newly published radio-emitting white dwarf, an updated period/distance, a missing reference, or an error in an entry? Community contributions are very welcome.</p>
           <div class="contribute-actions">
-            <a class="btn btn-primary" href="https://github.com/PSR-Jake/RAWDOG/issues/new?template=new-system.yml" target="_blank" rel="noopener">Suggest a new system ↗</a>
-            <a class="btn btn-secondary" href="https://github.com/PSR-Jake/RAWDOG/issues/new?template=correction.yml" target="_blank" rel="noopener">Report a correction ↗</a>
+            <a class="btn btn-primary" href="https://github.com/PSR-Jake/RWDCat/issues/new?template=new-system.yml" target="_blank" rel="noopener">Suggest a new system ↗</a>
+            <a class="btn btn-secondary" href="https://github.com/PSR-Jake/RWDCat/issues/new?template=correction.yml" target="_blank" rel="noopener">Report a correction ↗</a>
           </div>
           <p class="muted-sm">Submissions open a structured GitHub issue with fields for name, coordinates, radio detection details, and ADS/arXiv link.</p>
         </article>
@@ -473,9 +473,9 @@ print(f"Loaded {len(systems)} systems and {len(radio)} radio rows.")</code></pre
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span><strong>RAWDOG</strong> v1.1.0 · Curated by Jiaqi Zhao</span>
+      <span><strong>RWDCat</strong> v1.1.0 · Curated by Jiaqi Zhao</span>
       <span class="footer-links">
-        <a href="https://github.com/PSR-Jake/RAWDOG" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/PSR-Jake/RWDCat" target="_blank" rel="noopener">GitHub</a>
         <a href="docs/USER_GUIDE.md">User Guide</a>
         <a href="LICENSING.md">Licensing</a>
         <a href="#data-cite" data-tab-link="data" data-scroll-target="data-cite">Cite</a>
@@ -509,7 +509,7 @@ print(f"Loaded {len(systems)} systems and {len(radio)} radio rows.")</code></pre
 
   <noscript>
     <div class="noscript-banner">
-      Interactive catalog search requires JavaScript. You can still download all CSV tables directly from <a href="data/phase-c-v1/generated/rawdog_systems_core.csv">rawdog_systems_core.csv</a> or browse <a href="https://github.com/PSR-Jake/RAWDOG">GitHub</a>.
+      Interactive catalog search requires JavaScript. You can still download all CSV tables directly from <a href="data/phase-c-v1/generated/rawdog_systems_core.csv">rawdog_systems_core.csv</a> or browse <a href="https://github.com/PSR-Jake/RWDCat">GitHub</a>.
     </div>
   </noscript>
 

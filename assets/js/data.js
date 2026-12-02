@@ -1,4 +1,4 @@
-// Loads and joins RAWDOG v1.1.0 static JSON datasets into a single fast in-memory catalog.
+// Loads and joins RWDCat v1.1.0 static JSON datasets into a single fast in-memory catalog.
 
 import { numOrNull, present, splitList, normalizeSearch } from './format.js';
 

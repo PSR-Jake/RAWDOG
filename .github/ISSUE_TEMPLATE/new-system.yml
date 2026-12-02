@@ -1,12 +1,12 @@
 name: Suggest a new radio white-dwarf system
-description: Propose a newly published or missing radio-emitting white dwarf system or candidate for RAWDOG.
+description: Propose a newly published or missing radio-emitting white dwarf system or candidate for RWDCat.
 title: "[New system] "
 labels: ["catalog-addition"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for helping keep **RAWDOG** up-to-date! Please fill in what you have — an ADS/arXiv link and coordinates are the most helpful.
+        Thank you for helping keep **RWDCat** up-to-date! Please fill in what you have — an ADS/arXiv link and coordinates are the most helpful.
   - type: input
     id: name
     attributes:

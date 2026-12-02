@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="assets/logo.svg" width="96" height="96" alt="RAWDOG dog and white-dwarf star logo">
+  <img src="assets/logo.svg" width="96" height="96" alt="RWDCat white-dwarf star and radio waves logo">
 </p>
 
-<h1 align="center">RAWDOG</h1>
+<h1 align="center">RWDCat</h1>
 
 <p align="center">
-  <strong>RAdio White Dwarf catalOG</strong><br>
-  Radio observations and evidence for white-dwarf systems.
+  <strong>Radio White Dwarf Catalog</strong><br>
+  An up-to-date, literature-curated catalog of radio-emitting white dwarf systems and candidates.
 </p>
 
 <p align="center">
-  <a href="https://psr-jake.github.io/RAWDOG/"><strong>Browse the catalog →</strong></a> ·
-  <a href="https://github.com/PSR-Jake/RAWDOG/releases/download/v1.1.0/RAWDOG-v1.1.0.zip">Download v1.1.0</a> ·
+  <a href="https://psr-jake.github.io/RWDCat/"><strong>Browse the catalog →</strong></a> ·
+  <a href="https://github.com/PSR-Jake/RWDCat/releases/tag/v1.1.0">Download v1.1.0</a> ·
   <a href="PROJECT_GUIDE.md">Project guide</a>
 </p>
 
@@ -19,9 +19,9 @@
 | :---: | :---: | :---: | :---: |
 | **59** | **100** | **7,219** | **672** |
 
-**Catalog v1.1.0 · website web r27** · historical evidence snapshot v1.0.4
+**Catalog v1.1.0** · historical evidence snapshot v1.0.4
 
-Search and compare systems, inspect radio and X-ray evidence, and explore the sky map and Gaia color–magnitude diagram. Individual records include their reported bands, uncertainties, limits and references.
+Search by name, alias, Gaia DR3 ID, or sky coordinates (cone search), inspect radio/X-ray/polarization measurements, explore the interactive sky map, Gaia CMD, and scatter plots, and download machine-readable CSV tables.
 
 Literature-selected sample with heterogeneous coverage. Host confidence and classification qualifications are documented per source.
 
@@ -29,27 +29,33 @@ Literature-selected sample with heterogeneous coverage. Host confidence and clas
 
 | Resource | Links |
 | --- | --- |
-| Catalog data | [v1.1.0 release assets](https://github.com/PSR-Jake/RAWDOG/releases/tag/v1.1.0) · [Scientific tables and documentation](docs/RELEASE_1.1.0.md) · [Historical v1.0.4](data/v1.0.4/) |
-| Scientific methods | [Figures](docs/PLOTTING_METHODS.md) · [CMD distance adoption](docs/CMD_REVISION_WEB_R13.md) · [Coordinates](docs/TABLE_COORDINATES_FK5_J2000.md) · [Radio / X-ray](docs/EMISSION_COLUMNS_WEB_R10.md) |
+| Core tables | [Master systems CSV](data/phase-c-v1/generated/rawdog_systems_core.csv) · [Radio luminosities CSV](data/phase-c-v1/generated/radio_luminosities.csv) · [Polarization CSV](data/phase-b-v1/generated/polarization_measurements.csv) · [X-ray luminosities CSV](data/phase-c-v1/generated/xray_luminosities.csv) |
+| Releases & methods | [v1.1.0 release](https://github.com/PSR-Jake/RWDCat/releases/tag/v1.1.0) · [User guide](docs/USER_GUIDE.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [Plotting methods](docs/PLOTTING_METHODS.md) · [Coordinates](docs/TABLE_COORDINATES_FK5_J2000.md) |
 | Development | [Project guide](PROJECT_GUIDE.md) · [Reproduce & validate](docs/REPRODUCING.md) · [Version history](docs/RELEASE_NOTES.md) |
 
-## Local preview
+> *Note:* Frozen `v1.0.x`–`v1.1.0` data files and figure archives retain their original filenames (`rawdog_*`) for reproducibility and checksum stability.
 
-Run from the repository root, then open <http://localhost:8000/>.
+## Local preview & checks
 
 ```sh
-python -m http.server 8000 --bind 127.0.0.1
+npm run dev    # local preview at http://127.0.0.1:8000/
+npm run check  # verify coordinates, cone search, CSV export, and asset links
 ```
 
+## Contributing
+
+Found a newly published radio-emitting white dwarf, an updated measurement, or a correction?
+- [Suggest a new system](https://github.com/PSR-Jake/RWDCat/issues/new?template=new-system.yml)
+- [Report a correction](https://github.com/PSR-Jake/RWDCat/issues/new?template=correction.yml)
 
 ## Citation
 
-Zhao, J. (2026). RAWDOG: RAdio White Dwarf catalOG (v1.1.0). [https://github.com/PSR-Jake/RAWDOG](https://github.com/PSR-Jake/RAWDOG)
+Zhao, J. (2026). *RWDCat: Radio White Dwarf Catalog* (v1.1.0). [https://github.com/PSR-Jake/RWDCat](https://github.com/PSR-Jake/RWDCat)
 
-RAWDOG is a literature-based compilation. Please cite RAWDOG and the original scientific publications for the measurements, adopted properties and derived-quantity inputs you use. The catalog citation does not replace those original citations. Citation is scholarly practice and voluntary for original material under CC0.
+RWDCat is a literature-based compilation. Please cite RWDCat and the original scientific publications for the measurements, adopted properties, and derived-quantity inputs you use. The catalog citation does not replace those original citations. Citation is scholarly practice and voluntary for original material under CC0.
 
-Use the article links in a measurement or source detail, or join the reference keys in the CSVs to the [reference manifest](data/v1.0.4/rawdog_references.csv). For derived quantities, cite the input observations and the adopted distance or model where applicable. [Scientific citation guide](docs/USER_GUIDE.md#citation-and-versions) · [CITATION.cff](CITATION.cff)
+Use the article links in each Source Sheet, or join the reference keys in the CSVs to the [reference manifest](data/v1.0.4/rawdog_references.csv). [Scientific citation guide](docs/USER_GUIDE.md#citation-and-versions) · [CITATION.cff](CITATION.cff)
 
 ## Licensing
 
-Jiaqi Zhao is the sole catalog author and maintainer. Original software is offered under [MIT](LICENSE). RAWDOG's original catalog contributions are offered under [CC0 1.0](LICENSE-CC0). Third-party material has its own terms and provenance. [Scope and source credits](LICENSING.md)
+Jiaqi Zhao is the sole catalog author and maintainer. Original software is offered under [MIT](LICENSE). RWDCat's original catalog contributions are offered under [CC0 1.0](LICENSE-CC0). Third-party material has its own terms and provenance. [Scope and source credits](LICENSING.md)

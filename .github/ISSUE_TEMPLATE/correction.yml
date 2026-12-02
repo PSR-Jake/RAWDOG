@@ -1,5 +1,5 @@
 name: Report a correction or update
-description: Report a typo, updated measurement, broken reference link, or website bug in RAWDOG.
+description: Report a typo, updated measurement, broken reference link, or website bug in RWDCat.
 title: "[Correction] "
 labels: ["catalog-correction"]
 body:

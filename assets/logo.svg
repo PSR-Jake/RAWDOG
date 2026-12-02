@@ -1,10 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
-  <title id="title">RAWDOG: dog and white-dwarf star</title>
+  <title id="title">RWDCat: Radio White Dwarf Catalog</title>
+  <defs>
+    <radialGradient id="wd-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="45%" stop-color="#9ad8f8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#7ac9f2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
   <rect width="128" height="128" rx="26" fill="#11263a"/>
-  <path d="M28 99V65Q25 47 40 35L36 20Q54 21 62 39Q73 40 77 51L96 59Q104 63 97 73L78 82L74 99" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M41 38Q30 50 39 71Q48 80 55 61L57 43" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-  <circle cx="68" cy="53" r="3.5" fill="#fff"/>
-  <path d="M96 59L103 63L98 70" fill="#fff"/>
-  <path d="M99 20V42M88 31H110" stroke="#7ac9f2" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="99" cy="31" r="6" fill="#fff"/>
+  <!-- Subtle dipolar / radio wave arcs -->
+  <path d="M 38 40 A 34 34 0 0 0 38 88" fill="none" stroke="#7ac9f2" stroke-width="4.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 24 28 A 52 52 0 0 0 24 100" fill="none" stroke="#7ac9f2" stroke-width="4" stroke-linecap="round" opacity="0.32"/>
+  <path d="M 90 40 A 34 34 0 0 1 90 88" fill="none" stroke="#7ac9f2" stroke-width="4.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 104 28 A 52 52 0 0 1 104 100" fill="none" stroke="#7ac9f2" stroke-width="4" stroke-linecap="round" opacity="0.32"/>
+  <!-- Soft halo around the white dwarf -->
+  <circle cx="64" cy="64" r="28" fill="url(#wd-glow)"/>
+  <!-- Crisp four-point star diffraction spikes -->
+  <path d="M 64 26 L 67 58 L 96 64 L 67 70 L 64 102 L 61 70 L 32 64 L 61 58 Z" fill="#e6f5fe"/>
+  <!-- Bright white dwarf core -->
+  <circle cx="64" cy="64" r="10.5" fill="#ffffff"/>
 </svg>
