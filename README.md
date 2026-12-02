@@ -9,7 +9,7 @@
 
 <p align="center">
   <strong>Radio White Dwarf Catalog</strong><br>
-  An up-to-date, literature-curated catalog of radio-emitting white dwarf systems and candidates.
+  A literature-curated catalog of radio observations of white dwarf systems and related candidates, including detections, marginal signals, and upper limits.
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 
 Search by name, alias, Gaia DR3 ID, or sky coordinates (cone search), inspect radio/X-ray/polarization measurements, explore the interactive sky map, Gaia CMD, and scatter plots, and download machine-readable CSV tables.
 
-Literature-selected sample with heterogeneous coverage. Host confidence and classification qualifications are documented per source.
+The sample is literature-selected and observing coverage varies, so the catalog detection fraction cannot estimate the intrinsic detection fraction. Host confidence and classification qualifications are documented per source.
 
 ## Data & documentation
 

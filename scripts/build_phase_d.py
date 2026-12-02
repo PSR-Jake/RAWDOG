@@ -141,6 +141,18 @@ def products():
     observations = index(read_csv(b / 'radio_observations_preview.csv'), 'observation_id')
     ledger = index(read_csv(BASELINE / 'rawdog_measurements.csv'), 'measurement_id')
     xray_evidence_source, xray_evidence = askap_j1448_xray(ledger)
+    publication_corrections = group_by(
+        read_json(ROOT / 'data/phase-d-v1/publication_corrections.json'), 'source_id')
+    if publication_corrections.keys() - systems.keys():
+        raise ValueError('A publication correction references a non-member')
+    for sid, entries in publication_corrections.items():
+        for entry in entries:
+            for note in entry['notes']:
+                cited_ids = set(note['record_ids'])
+                if not set(note.get('superseded_record_ids', ())) <= cited_ids:
+                    raise ValueError('Superseded records must be included in the correction note')
+                if any(ledger[mid]['source_id'] != sid for mid in cited_ids):
+                    raise ValueError(f'Cross-source publication correction for {sid}')
     corrections = read_csv(b / 'correction_register.csv')
     dr2_ids = dr2.provenance()
     excluded_members = {row['audit_source_id']: row['related_member_source_id']
@@ -199,6 +211,8 @@ def products():
     for sid, token in tokens.items():
         bundle = {name: groups[sid] for name, groups in grouped.items()}
         bundle['adopted_distance'] = published[sid]
+        if sid in publication_corrections:
+            bundle['publication_corrections'] = publication_corrections[sid]
         if sid == xray_evidence_source:
             bundle['xray_evidence'] = xray_evidence
         bundle['search_alias_provenance'] = [r for r in supplemental_aliases if r['source_id'] == sid]

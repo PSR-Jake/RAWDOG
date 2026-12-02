@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="RWDCat (Radio White Dwarf Catalog): an up-to-date, literature-curated astronomical catalog of radio-emitting white dwarf systems and candidates.">
+  <meta name="description" content="RWDCat catalogs published radio observations of white dwarf systems and related candidates, including detections, marginal signals, and upper limits.">
   <title>RWDCat — Radio White Dwarf Catalog</title>
   <link rel="icon" href="assets/rwdcat-mark.png" type="image/png">
   <script>
@@ -54,7 +54,7 @@
       <div class="catalog-intro">
         <div class="catalog-intro-main">
           <h1 id="catalog-heading">Radio White Dwarf Catalog</h1>
-          <p class="subtitle">Literature-curated radio observations, physical properties, and references for white-dwarf systems and candidates.</p>
+          <p class="subtitle">Radio observations of white dwarf systems and related candidates, including detections, marginal signals, and upper limits. This literature-selected sample has uneven coverage, so its detection fraction cannot estimate the intrinsic fraction.</p>
         </div>
         <div class="catalog-intro-links">
           <a href="#data" data-tab-link="data" class="quiet-link">Full CSVs &amp; Python</a>
@@ -215,7 +215,7 @@
         <div class="card-header">
           <div>
             <h2>Quick Scatter Explorer</h2>
-            <p class="muted-sm">Interactive log-scale view of adopted catalog values. Select a point to inspect its values and measurement sources.</p>
+            <p class="muted-sm">Select a point to inspect its representative values and measurement sources. Radio and X-ray measurements may come from different epochs, states, and bands.</p>
           </div>
           <div class="scatter-controls">
             <label class="inline-select">
@@ -293,10 +293,15 @@
               <img src="figures/v1.0.4-web-r26/rawdog_cmd.png" alt="Observed Gaia BP minus RP and absolute G magnitude for 56 systems">
             </object>
           </div>
-          <p class="figure-caption">Observed unresolved Gaia photometry (not extinction-corrected) over Gaia field-star density. Three systems without Gaia photometry/distance are excluded.</p>
+          <p class="figure-caption">Observed unresolved Gaia photometry (not extinction-corrected) over Gaia field-star density. The notes below explain the three source exclusions.</p>
           <details class="compact-details">
             <summary>Distance adoptions, exclusions &amp; credits</summary>
-            <p>M<sub>G</sub> = G + 5 − 5 log<sub>10</sub>(d / pc) using adopted distances (geometric posteriors or published SED distance). ASKAP J174508.9−505149, ASKAP J144834−685644, and GPM J071507−114153 are excluded. <a href="docs/PLOTTING_METHODS.md">Methods &amp; provenance</a> · <a href="docs/CMD_REVISION_WEB_R13.md">Distance adoption notes</a>.</p>
+            <p>M<sub>G</sub> = G + 5 − 5 log<sub>10</sub>(d / pc) using adopted distances (geometric posteriors or published SED distance). <a href="docs/PLOTTING_METHODS.md">Methods &amp; provenance</a> · <a href="docs/CMD_REVISION_WEB_R13.md">Distance adoption notes</a>.</p>
+            <ul>
+              <li><strong>ASKAP J174508.9−505149</strong> has a model-dependent distance of 322 pc. A neighbor 0.9″ away contaminates the Gaia BP/RP color.</li>
+              <li><strong>ASKAP J144834−685644</strong> lacks a secure Gaia counterpart and an adopted distance.</li>
+              <li><strong>GPM J071507−114153</strong> has Gaia photometry and a position-only astrometric solution. It has no adopted distance.</li>
+            </ul>
           </details>
         </article>
       </div>

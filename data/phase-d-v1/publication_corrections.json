@@ -1,0 +1,28 @@
+[
+  {
+    "source_id": "gaia-dr3:5946454415417964032",
+    "corrects_reference_key": "Rose+26",
+    "citation": "Rose et al. (2026), Author Correction",
+    "date": "2026-11-25",
+    "url": "https://doi.org/10.1038/s41550-026-03027-w",
+    "summary": "Updates the UV extinction treatment and blackbody fit, clarifies radial velocities and spectroscopic phases, and distinguishes the pulse data from the observing log.",
+    "notes": [
+      {
+        "label": "UV photometry and blackbody fit",
+        "text": "The original UV correction applied extinction instead of removing it. Use the erratum’s Table 1 for the corrected photometric analysis and Fig. 1 for the revised blackbody fit. The short-wavelength fit gives 36,460 ± 7,304 K, consistent with the previously cataloged corrected code output. This is a blackbody fit temperature. The catalog distance of 322 pc (261–392 pc) is from the independent Knigge et al. v2 DA-atmosphere plus donor SED model.",
+        "record_ids": ["M04681", "M04682", "M04688", "M04689", "M04690", "M04669"],
+        "superseded_record_ids": ["M04681", "M04682", "M04688"]
+      },
+      {
+        "label": "Spectroscopic orbit",
+        "text": "The current article’s main text gives 1.368 ± 0.053 h, as used by RWDCat. Its Methods give 1.369 ± 0.053 h and retain K = 114.2 ± 7.5 km/s and v₀ = 15.8 ± 5.0 km/s. The erratum’s Tables 2–3 replace the individual velocities in the original Supplementary Tables 3–4 with vacuum-wavelength values. Those velocities have no barycentric correction. The erratum also clarifies phase ordering and the actual spacing of the SOAR exposures.",
+        "record_ids": ["M04713", "M04714", "M04715"]
+      },
+      {
+        "label": "Radio supplemental data",
+        "text": "Supplementary Data 1 contains pulse times, durations, flux densities and polarization measurements. Extended Data Table 1 is the observing log. The erratum corrects the caption’s description of the relationship between these datasets.",
+        "record_ids": []
+      }
+    ]
+  }
+]

@@ -339,6 +339,19 @@ export function createDrawer({ globalRefs, onCopy, onClose }) {
       const xrayRecords = science.xray || [];
       const xrayEvidence = science.xray_evidence || [];
       const refs = evidence.references || [];
+      const publicationCorrections = science.publication_corrections || [];
+      const superseded = new Set(publicationCorrections.flatMap(correction =>
+        correction.notes.flatMap(note => note.superseded_record_ids || [])));
+      const publicationCorrectionsHtml = publicationCorrections.map(correction => `
+        <div class="issue-card">
+          <strong><a href="${esc(correction.url)}" target="_blank" rel="noopener">${esc(correction.citation)} ↗</a></strong>
+          <p>${esc(correction.date)} · ${esc(correction.summary)}</p>
+          <details class="compact-details">
+            <summary>Impact on catalog records</summary>
+            <ul>${correction.notes.map(note =>
+              `<li><b>${esc(note.label)}.</b> ${esc(note.text)}</li>`).join('')}</ul>
+          </details>
+        </div>`).join('');
       const issues = evidence.issues || [];
       const measurements = evidence.measurements || [];
       const altDist = science.alternatives || [];
@@ -368,7 +381,7 @@ export function createDrawer({ globalRefs, onCopy, onClose }) {
               <tbody>${measurements.slice(0, 40).map((m) => `<tr>
                 <td class="mono">${esc(m.measurement_id)}</td>
                 <td>${esc(m.parameter)}</td>
-                <td class="mono">${esc(m.value_numeric || m.value_text || '—')} ${esc(m.unit || '')}</td>
+                <td class="mono">${esc(m.value_numeric || m.value_text || '—')} ${esc(m.unit || '')}${superseded.has(m.measurement_id) ? '<span class="sub-val">Superseded by author correction</span>' : ''}</td>
                 <td>${renderRefLink(m.reference_key, refLinks, globalRefs)}</td>
               </tr>`).join('')}</tbody>
             </table></div>
@@ -405,7 +418,8 @@ export function createDrawer({ globalRefs, onCopy, onClose }) {
         </section>
 
         <section class="drawer-section">
-          <h3>References (${refs.length})</h3>
+          <h3>References (${refs.length + publicationCorrections.length})</h3>
+          ${publicationCorrectionsHtml}
           ${refsHtml}
         </section>
 

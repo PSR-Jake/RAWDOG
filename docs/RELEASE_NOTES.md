@@ -1,3 +1,9 @@
+# RWDCat website · sample and figure notes · 2026-12-02
+
+The catalog description covers detections, marginal signals and upper limits, with the limits of a literature-selected sample stated on the homepage. The Gaia CMD now lists the reason for each exclusion, and the Quick Scatter caption flags differences in epoch, state and band.
+
+The ASKAP J1745−5051 source sheet links the [25 November 2026 Author Correction](https://doi.org/10.1038/s41550-026-03027-w) and identifies the affected historical evidence records. The formal correction confirms the short-wavelength blackbody temperature already recorded from author code (36,460 ± 7,304 K). The source sheet preserves the distinction from the DA-atmosphere SED solution of [Knigge et al. v2](https://arxiv.org/html/2606.28993v2), which supplies the adopted distance of 322 pc. The source sheet documents the main-text and Methods orbital-period values and the frame caveats for the individual radial velocities.
+
 # RWDCat website · ASKAP J144834−685644 · 2026-12-02
 
 The live catalog tags ASKAP J144834−685644 as mCV and LPT. Optical spectroscopy establishes the CV classification and supports a candidate polar interpretation. Source details and a companion CSV expose the Swift XRT and XMM-Newton EPIC-pn count rates, all twelve Table 4 model flux estimates from one XMM spectrum, and the approximate X-ray luminosity normalized to 1 kpc. The flux integration band is unspecified in Table 4. The source has no adopted distance, so its normalized luminosity is excluded from the adopted-distance comparison. [Anumarlapudi et al. (2025), §§2.2.1–2.2.2 and Table 4](https://doi.org/10.1093/mnras/staf1227) · [Mo et al. (2026), §4.1](https://doi.org/10.1093/mnras/stag2088)
