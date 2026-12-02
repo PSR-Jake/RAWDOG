@@ -6,8 +6,8 @@ authors:
   - family-names: Zhao
     given-names: Jiaqi
 message: "Please cite this catalog and the original scientific publications for the measurements, adopted properties, and inputs you use."
-url: "https://github.com/PSR-Jake/RWDCat"
-repository-code: "https://github.com/PSR-Jake/RWDCat"
+url: "https://github.com/PSR-Jake/rwdcat"
+repository-code: "https://github.com/PSR-Jake/rwdcat"
 preferred-citation:
   type: data
   title: "RWDCat: Radio White Dwarf Catalog"
@@ -16,4 +16,4 @@ preferred-citation:
   authors:
     - family-names: Zhao
       given-names: Jiaqi
-  url: "https://github.com/PSR-Jake/RWDCat"
+  url: "https://github.com/PSR-Jake/rwdcat"

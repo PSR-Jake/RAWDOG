@@ -43,7 +43,7 @@
           <svg class="icon-sun" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M10 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1Zm0 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1Zm7-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1ZM5 10a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1Zm9.95-4.95a1 1 0 0 1 0 1.41l-.71.71a1 1 0 0 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0ZM6.46 13.54a1 1 0 0 1 0 1.41l-.71.71a1 1 0 0 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0Zm8.49 2.12a1 1 0 0 1-1.41 0l-.71-.71a1 1 0 1 1 1.41-1.41l.71.71a1 1 0 0 1 0 1.41ZM6.46 6.46a1 1 0 0 1-1.41 0l-.71-.71a1 1 0 0 1 1.41-1.41l.71.71a1 1 0 0 1 0 1.41Z"/></svg>
           <svg class="icon-moon" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M17.29 13.29A8 8 0 0 1 6.71 2.71a8 8 0 1 0 10.58 10.58Z"/></svg>
         </button>
-        <a class="gh-link" href="https://github.com/PSR-Jake/RWDCat" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="gh-link" href="https://github.com/PSR-Jake/rwdcat" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
   </header>
@@ -59,7 +59,7 @@
         <div class="catalog-intro-links">
           <a href="#data" data-tab-link="data" class="quiet-link">Full CSVs &amp; Python</a>
           <a href="#data-cite" data-tab-link="data" data-scroll-target="data-cite" class="quiet-link">Cite</a>
-          <a href="https://github.com/PSR-Jake/RWDCat/issues/new?template=new-system.yml" target="_blank" rel="noopener" class="quiet-link accent-link">+ Suggest system</a>
+          <a href="https://github.com/PSR-Jake/rwdcat/issues/new?template=new-system.yml" target="_blank" rel="noopener" class="quiet-link accent-link">+ Suggest system</a>
         </div>
       </div>
 
@@ -308,7 +308,7 @@
           <h1 id="data-heading">Data, Guide &amp; Community</h1>
           <p class="subtitle">Download complete machine-readable tables, load RWDCat in Python, cite the catalog, or submit a newly discovered system.</p>
         </div>
-        <a class="btn btn-primary" href="https://github.com/PSR-Jake/RWDCat/releases/tag/v1.1.0" target="_blank" rel="noopener">v1.1.0 Release on GitHub ↗</a>
+        <a class="btn btn-primary" href="https://github.com/PSR-Jake/rwdcat/releases/tag/v1.1.0" target="_blank" rel="noopener">v1.1.0 Release on GitHub ↗</a>
       </div>
 
       <section class="data-section" aria-labelledby="tables-heading">
@@ -382,7 +382,7 @@
             <p>Download the complete release bundle or browse all schemas, build scripts, and checksums directly in the GitHub repository.</p>
             <div class="resource-links">
               <a download href="data/RAWDOG-v1.0.4.zip" class="btn btn-secondary btn-sm">v1.0.4 Evidence ZIP</a>
-              <a href="https://github.com/PSR-Jake/RWDCat/tree/main/data" target="_blank" rel="noopener" class="quiet-link">Browse all files on GitHub ↗</a>
+              <a href="https://github.com/PSR-Jake/rwdcat/tree/main/data" target="_blank" rel="noopener" class="quiet-link">Browse all files on GitHub ↗</a>
             </div>
           </article>
         </div>
@@ -399,7 +399,7 @@
 from astropy.coordinates import SkyCoord
 import astropy.units as u
 
-BASE = "https://psr-jake.github.io/RWDCat/data/phase-c-v1/generated"
+BASE = "https://psr-jake.github.io/rwdcat/data/phase-c-v1/generated"
 systems = pd.read_csv(f"{BASE}/rawdog_systems_core.csv")
 radio   = pd.read_csv(f"{BASE}/radio_luminosities.csv")
 
@@ -414,14 +414,14 @@ print(f"Loaded {len(systems)} systems and {len(radio)} radio rows.")</code></pre
             <h2>Cite RWDCat</h2>
             <button type="button" class="btn btn-secondary btn-sm copy-code-btn" data-copy-target="bibtex-snippet">Copy BibTeX</button>
           </div>
-          <p class="citation-plain">Zhao, J. (2026). <em>RWDCat: Radio White Dwarf Catalog (v1.1.0)</em>. <a href="https://github.com/PSR-Jake/RWDCat" target="_blank" rel="noopener">github.com/PSR-Jake/RWDCat</a>.</p>
+          <p class="citation-plain">Zhao, J. (2026). <em>RWDCat: Radio White Dwarf Catalog (v1.1.0)</em>. <a href="https://github.com/PSR-Jake/rwdcat" target="_blank" rel="noopener">github.com/PSR-Jake/rwdcat</a>.</p>
           <pre class="code-block"><code id="bibtex-snippet">@misc{zhao2026rwdcat,
   author       = {Zhao, Jiaqi},
   title        = {{RWDCat: Radio White Dwarf Catalog}},
   version      = {1.1.0},
   year         = {2026},
   publisher    = {GitHub},
-  howpublished = {\url{https://github.com/PSR-Jake/RWDCat}}
+  howpublished = {\url{https://github.com/PSR-Jake/rwdcat}}
 }</code></pre>
           <p class="muted-sm">RWDCat is a literature compilation: please also cite the original papers for the measurements and distances you use. Original catalog data are <a href="LICENSE-CC0">CC0 1.0</a>; software is <a href="LICENSE">MIT</a>. <a href="CITATION.cff">CITATION.cff</a> · <a href="LICENSING.md">Source credits</a>.</p>
         </article>
@@ -432,8 +432,8 @@ print(f"Loaded {len(systems)} systems and {len(radio)} radio rows.")</code></pre
           <h2>Keep RWDCat Up-to-Date</h2>
           <p>Found a newly published radio-emitting white dwarf, an updated period/distance, a missing reference, or an error in an entry? Community contributions are very welcome.</p>
           <div class="contribute-actions">
-            <a class="btn btn-primary" href="https://github.com/PSR-Jake/RWDCat/issues/new?template=new-system.yml" target="_blank" rel="noopener">Suggest a new system ↗</a>
-            <a class="btn btn-secondary" href="https://github.com/PSR-Jake/RWDCat/issues/new?template=correction.yml" target="_blank" rel="noopener">Report a correction ↗</a>
+            <a class="btn btn-primary" href="https://github.com/PSR-Jake/rwdcat/issues/new?template=new-system.yml" target="_blank" rel="noopener">Suggest a new system ↗</a>
+            <a class="btn btn-secondary" href="https://github.com/PSR-Jake/rwdcat/issues/new?template=correction.yml" target="_blank" rel="noopener">Report a correction ↗</a>
           </div>
           <p class="muted-sm">Submissions open a structured GitHub issue with fields for name, coordinates, radio detection details, and ADS/arXiv link.</p>
         </article>
@@ -475,7 +475,7 @@ print(f"Loaded {len(systems)} systems and {len(radio)} radio rows.")</code></pre
     <div class="footer-inner">
       <span><strong>RWDCat</strong> v1.1.0 · Curated by Jiaqi Zhao</span>
       <span class="footer-links">
-        <a href="https://github.com/PSR-Jake/RWDCat" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/PSR-Jake/rwdcat" target="_blank" rel="noopener">GitHub</a>
         <a href="docs/USER_GUIDE.md">User Guide</a>
         <a href="LICENSING.md">Licensing</a>
         <a href="#data-cite" data-tab-link="data" data-scroll-target="data-cite">Cite</a>
@@ -509,7 +509,7 @@ print(f"Loaded {len(systems)} systems and {len(radio)} radio rows.")</code></pre
 
   <noscript>
     <div class="noscript-banner">
-      Interactive catalog search requires JavaScript. You can still download all CSV tables directly from <a href="data/phase-c-v1/generated/rawdog_systems_core.csv">rawdog_systems_core.csv</a> or browse <a href="https://github.com/PSR-Jake/RWDCat">GitHub</a>.
+      Interactive catalog search requires JavaScript. You can still download all CSV tables directly from <a href="data/phase-c-v1/generated/rawdog_systems_core.csv">rawdog_systems_core.csv</a> or browse <a href="https://github.com/PSR-Jake/rwdcat">GitHub</a>.
     </div>
   </noscript>
 

@@ -37,7 +37,7 @@ npm run check  # 检查坐标锥形检索、CSV 导出、逐源 JSON 与页面�
 
 ## 公开入口
 
-- 网站 <https://psr-jake.github.io/RWDCat/>
-- 仓库 <https://github.com/PSR-Jake/RWDCat>
+- 网站 <https://psr-jake.github.io/rwdcat/>
+- 仓库 <https://github.com/PSR-Jake/rwdcat>
 - [版本记录](docs/RELEASE_NOTES.md)
 - [引用信息](README.md#citation)
