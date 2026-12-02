@@ -1,6 +1,8 @@
 # RWDCat website · 2026-12-02 · catalog v1.1.0
 
-Source sheets distinguish publication detection status, catalog evidence and censoring, and display normalized flux ranges and image peaks in their respective units. The Radio detection filter accepts explicit publication detections or catalog detection labels. Reported flux alone is insufficient. Four systems enter because their marginal catalog signals also carry explicit publication detections (Cas 1, FL Cet, HS0922+1333 and Hya 1). The selection increases from 48 to 52 systems; none leave. The Python example preserves Gaia IDs and coordinate epochs. The download card counts systems with adopted distances.
+[Measurement and quickstart revision](https://github.com/PSR-Jake/rwdcat/commit/802b3ca). Source sheets distinguish publication detection status, catalog evidence and censoring, and display normalized flux ranges and image peaks in their respective units. The Radio detection filter accepts explicit publication detections or catalog detection labels. Reported flux alone is insufficient. Four systems enter because their marginal catalog signals also carry explicit publication detections (Cas 1, FL Cet, HS0922+1333 and Hya 1). The selection increases from 48 to 52 systems; none leave. The Python example preserves Gaia IDs and coordinate epochs. The download card counts systems with adopted distances.
+
+The following website revision adds axis-specific upper-limit arrows and source record links to the scatter, restores record navigation, and directs legacy measurement explorer bookmarks to the corresponding downloads. The representative luminosity calculations and frozen v1.1.0 data products are unchanged.
 
 # Website web r26 — 2026-11-26
 

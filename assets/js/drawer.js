@@ -173,7 +173,8 @@ export function renderRadioTable(records, refLinks, globalRefs, showAll = false)
     const refKey = r.primary_reference_key || splitList(r.reference_keys)[0];
     const ep = r.time_iso || r.epoch_text || r.original_epoch_or_state || '—';
 
-    return `<tr>
+    return `<tr id="science-radio-${esc(r.radio_record_id)}" tabindex="-1">
+      <td class="mono">${esc(r.radio_record_id)}</td>
       <td class="mono">${fStr}</td>
       <td class="mono">${formatRadioFlux(r)}</td>
       <td>${esc(prettyLabel(r.publication_detection_status || 'unknown'))}</td>
@@ -186,15 +187,16 @@ export function renderRadioTable(records, refLinks, globalRefs, showAll = false)
   }).join('');
 
   return `<div class="mini-table-wrap"><table class="mini-table">
-    <thead><tr><th>Freq</th><th>Flux / Peak</th><th>Publication status</th><th>Catalog evidence</th><th>Bound</th><th>Lν (erg s⁻¹ Hz⁻¹)</th><th>Epoch / State</th><th>Ref</th></tr></thead>
+    <thead><tr><th>ID</th><th>Freq</th><th>Flux / Peak</th><th>Publication status</th><th>Catalog evidence</th><th>Bound</th><th>Lν (erg s⁻¹ Hz⁻¹)</th><th>Epoch / State</th><th>Ref</th></tr></thead>
     <tbody>${rows}</tbody>
   </table></div>`;
 }
 
-function renderPolTable(records, refLinks, globalRefs) {
+function renderPolTable(records, refLinks, globalRefs, record) {
   const valid = records.filter((r) => r.availability !== 'unavailable');
   if (!valid.length) return '<p class="muted-sm">No radio polarization measurements recorded.</p>';
-  const rows = valid.slice(0, 25).map((r) => {
+  const expanded = valid.slice(25).some(r => record === `science-pol-${r.record_id}`);
+  const rows = (expanded ? valid : valid.slice(0, 25)).map((r) => {
     const prefix = r.censoring === 'upper_limit' ? '&lt; ' : r.censoring === 'lower_limit' ? '&gt; ' : '';
     const v = present(r.limit_value) ? r.limit_value : present(r.value) ? r.value : null;
     const valStr = v !== null
@@ -205,7 +207,8 @@ function renderPolTable(records, refLinks, globalRefs) {
     const kind = [prettyLabel(r.observable), r.polarization_component, r.stokes_or_correlation].filter(Boolean).join(' · ');
     const fStr = present(r.frequency_reference_ghz) ? `${formatCompactNumber(r.frequency_reference_ghz)} GHz` : '—';
     const refKey = splitList(r.reference_keys)[0];
-    return `<tr>
+    return `<tr id="science-pol-${esc(r.record_id)}" tabindex="-1">
+      <td class="mono">${esc(r.record_id)}</td>
       <td>${esc(kind)}</td>
       <td class="mono">${valStr}</td>
       <td class="mono">${fStr}</td>
@@ -213,15 +216,15 @@ function renderPolTable(records, refLinks, globalRefs) {
       <td>${renderRefLink(refKey, refLinks, globalRefs)}</td>
     </tr>`;
   }).join('');
-  const extra = valid.length > 25 ? `<p class="muted-sm">Showing 25 of ${valid.length} polarization records. Download full polarization CSV in Data &amp; Guide.</p>` : '';
+  const extra = !expanded && valid.length > 25 ? `<p class="muted-sm">Showing 25 of ${valid.length} polarization records. Download full polarization CSV in Data &amp; Guide.</p>` : '';
   return `<div class="mini-table-wrap"><table class="mini-table">
-    <thead><tr><th>Observable</th><th>Value</th><th>Freq</th><th>Sign / Hand</th><th>Ref</th></tr></thead>
+    <thead><tr><th>ID</th><th>Observable</th><th>Value</th><th>Freq</th><th>Sign / Hand</th><th>Ref</th></tr></thead>
     <tbody>${rows}</tbody>
   </table></div>${extra}`;
 }
 
-function renderXrayTable(records, refLinks, globalRefs) {
-  const valid = records.filter((r) => r.availability !== 'unavailable');
+function renderXrayTable(records, refLinks, globalRefs, record) {
+  const valid = records.filter((r) => r.availability !== 'unavailable' || record === `science-xray-${r.measurement_id}`);
   if (!valid.length) return '<p class="muted-sm">No X-ray luminosity records available.</p>';
   const rows = valid.map((r) => {
     const band = present(r.energy_low_kev) && present(r.energy_high_kev)
@@ -229,7 +232,8 @@ function renderXrayTable(records, refLinks, globalRefs) {
       : prettyLabel(r.energy_type);
     const refKey = splitList(r.reference_keys)[0];
     const model = [r.spectral_model, prettyLabel(r.absorption_convention)].filter((x) => x && x !== 'Unknown' && x !== '—').join(' · ') || '—';
-    return `<tr>
+    return `<tr id="science-xray-${esc(r.measurement_id)}" tabindex="-1">
+      <td class="mono">${esc(r.measurement_id)}</td>
       <td class="mono">${formatXrayLum(r)}</td>
       <td class="mono">${esc(band)}</td>
       <td>${esc(model)}</td>
@@ -237,7 +241,7 @@ function renderXrayTable(records, refLinks, globalRefs) {
     </tr>`;
   }).join('');
   return `<div class="mini-table-wrap"><table class="mini-table">
-    <thead><tr><th>L_X (erg s⁻¹)</th><th>Band</th><th>Model / Abs.</th><th>Ref</th></tr></thead>
+    <thead><tr><th>ID</th><th>L_X (erg s⁻¹)</th><th>Band</th><th>Model / Abs.</th><th>Ref</th></tr></thead>
     <tbody>${rows}</tbody>
   </table></div>`;
 }
@@ -261,6 +265,7 @@ export function createDrawer({ globalRefs, onCopy, onClose }) {
     drawer.hidden = true;
     backdrop.hidden = true;
     document.body.classList.remove('drawer-open');
+    ++openSeq;
     activeSystem = null;
     if (onClose) onClose();
   }
@@ -269,11 +274,12 @@ export function createDrawer({ globalRefs, onCopy, onClose }) {
   backdrop.addEventListener('click', close);
   shareBtn.addEventListener('click', () => {
     if (!activeSystem) return;
-    const url = `${location.origin}${location.pathname}#source=${encodeURIComponent(activeSystem.source_id)}`;
-    onCopy(url, 'Direct source link copied');
+    const url = new URL(location.href);
+    if (!url.hash.startsWith('#source=')) url.hash = 'source=' + encodeURIComponent(activeSystem.source_id);
+    onCopy(url.href, 'Direct link copied');
   });
 
-  async function open(sys) {
+  async function open(sys, record = null) {
     const seq = ++openSeq;
     activeSystem = sys;
     drawer.hidden = false;
@@ -370,12 +376,12 @@ export function createDrawer({ globalRefs, onCopy, onClose }) {
 
         <section class="drawer-section">
           <h3>X-ray Measurements (${xrayRecords.filter((r) => r.availability !== 'unavailable').length})</h3>
-          ${renderXrayTable(xrayRecords, refLinks, globalRefs)}
+          ${renderXrayTable(xrayRecords, refLinks, globalRefs, record)}
         </section>
 
         <section class="drawer-section">
           <h3>Radio Polarization (${polRecords.filter((r) => r.availability !== 'unavailable').length})</h3>
-          ${renderPolTable(polRecords, refLinks, globalRefs)}
+          ${renderPolTable(polRecords, refLinks, globalRefs, record)}
         </section>
 
         <section class="drawer-section">
@@ -407,6 +413,18 @@ export function createDrawer({ globalRefs, onCopy, onClose }) {
           ? `Show ${consCount} conservative records`
           : `Show all ${radioRecords.length} records (showing ${consCount} conservative)`;
       });
+
+      if (record) {
+        if (!document.getElementById(record) && radioRecords.some(r => record === `science-radio-${r.radio_record_id}`)) toggleRadioBtn?.click();
+        const row = document.getElementById(record);
+        if (row && bodyEl.contains(row) && row.matches('tr[id^="science-"]')) {
+          row.classList.add('record-target');
+          row.focus({ preventScroll: true });
+          row.scrollIntoView({ block: 'center' });
+        } else {
+          bodyEl.insertAdjacentHTML('afterbegin', `<p role="status">Record not found in this source sheet: ${esc(record)}.</p>`);
+        }
+      }
 
       document.getElementById('download-source-json')?.addEventListener('click', () => {
         const blob = new Blob([JSON.stringify({ system: sys, science, evidence }, null, 2)], { type: 'application/json' });

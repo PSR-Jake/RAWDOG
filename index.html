@@ -215,7 +215,7 @@
         <div class="card-header">
           <div>
             <h2>Quick Scatter Explorer</h2>
-            <p class="muted-sm">Interactive log-scale view of adopted catalog values. Downward triangles indicate upper limits.</p>
+            <p class="muted-sm">Interactive log-scale view of adopted catalog values. Select a point to inspect its values and measurement sources.</p>
           </div>
           <div class="scatter-controls">
             <label class="inline-select">
@@ -242,10 +242,11 @@
             <span class="legend-sep">·</span>
             <span>● Established</span>
             <span>○ Inferred/proposed</span>
-            <span>▽ Upper limit</span>
+            <span>← X upper limit · ↓ Y upper limit</span>
           </div>
           <p id="scatter-summary" class="muted-sm"></p>
         </div>
+        <div id="scatter-detail" aria-live="polite" hidden></div>
       </article>
 
       <div class="figures-grid">
@@ -326,7 +327,7 @@
             </div>
           </article>
 
-          <article class="resource-card">
+          <article id="download-radio" class="resource-card">
             <div class="resource-top">
               <h3>Radio Flux &amp; Luminosities</h3>
               <span class="meta-tag">354 rows</span>
@@ -349,7 +350,7 @@
             </div>
           </article>
 
-          <article class="resource-card">
+          <article id="download-xray" class="resource-card">
             <div class="resource-top">
               <h3>X-ray Luminosities</h3>
               <span class="meta-tag">58 rows</span>

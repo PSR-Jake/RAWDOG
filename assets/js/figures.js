@@ -1,8 +1,10 @@
 // Figures view: interactive Quick Scatter Explorer + synced Sky Map & Gaia CMD SVGs.
 
-import { CLASS_META, primaryGroup, formatSciPlain, formatCompactNumber, esc } from './format.js';
+import { CLASS_META, primaryGroup, formatSciPlain, formatCompactNumber, esc, splitList } from './format.js';
 
-const PRESETS = {
+import { loadSourceDetail } from './data.js';
+
+export const PRESETS = {
   'spin-orb': {
     xLabel: 'Orbital period P_orb (h)',
     yLabel: 'WD spin or radio recurrence period (s)',
@@ -11,7 +13,7 @@ const PRESETS = {
       return {
         x: s.porbH,
         y: s.fastPeriod.value,
-        isUL: false,
+        xUL: false, yUL: false,
         xFmt: `${formatCompactNumber(s.porbH)} h`,
         yFmt: `${formatCompactNumber(s.fastPeriod.value)} s (${s.fastPeriod.kind})`,
       };
@@ -27,7 +29,7 @@ const PRESETS = {
       return {
         x: lx,
         y: lnu,
-        isUL: s.radioSummary.repLnuIsUL || s.xraySummary.repLxIsUL,
+        xUL: s.xraySummary.repLxIsUL, yUL: s.radioSummary.repLnuIsUL,
         xFmt: `${s.xraySummary.repLxIsUL ? '< ' : ''}${formatSciPlain(lx)} erg/s`,
         yFmt: `${s.radioSummary.repLnuIsUL ? '< ' : ''}${formatSciPlain(lnu)} erg/s/Hz`,
       };
@@ -41,7 +43,7 @@ const PRESETS = {
       return {
         x: s.distancePc,
         y: s.porbH,
-        isUL: false,
+        xUL: false, yUL: false,
         xFmt: `${formatCompactNumber(s.distancePc)} pc`,
         yFmt: `${formatCompactNumber(s.porbH)} h`,
       };
@@ -56,7 +58,7 @@ const PRESETS = {
       return {
         x: s.distancePc,
         y: lnu,
-        isUL: s.radioSummary.repLnuIsUL,
+        xUL: false, yUL: s.radioSummary.repLnuIsUL,
         xFmt: `${formatCompactNumber(s.distancePc)} pc`,
         yFmt: `${s.radioSummary.repLnuIsUL ? '< ' : ''}${formatSciPlain(lnu)} erg/s/Hz`,
       };
@@ -82,7 +84,32 @@ function expLabel(e) {
   return `10${String(e).replace('-', '−').replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)])}`;
 }
 
-export function createFiguresController({ systems, onSelectSource }) {
+export function limitMarker(xUL, yUL) {
+  if (xUL && yUL) return { axes: 'xy', path: 'M0 0H-11m0 0 4 -3m-4 3 4 3 M0 0V11m0 0 -3 -4m3 4 3 -4' };
+  if (xUL) return { axes: 'x', path: 'M0 0H-11m0 0 4 -3m-4 3 4 3' };
+  if (yUL) return { axes: 'y', path: 'M0 0V11m0 0 -3 -4m3 4 3 -4' };
+  return { axes: '', path: '' };
+}
+
+function measurementNote(sys, kind, science, value, refLinks) {
+  const radio = kind === 'radio';
+  const pick = (radio ? sys.radioSummary : sys.xraySummary).representative;
+  const row = science[kind].find(r => (radio ? r.radio_record_id : r.measurement_id) === pick.id);
+  if (!row) return '<p>Measurement record unavailable.</p>';
+  const band = radio
+    ? (row.frequency_ghz ? row.frequency_ghz + ' GHz' : row.frequency_low_ghz && row.frequency_high_ghz ? row.frequency_low_ghz + '–' + row.frequency_high_ghz + ' GHz' : '')
+    : (row.energy_low_kev && row.energy_high_kev ? row.energy_low_kev + '–' + row.energy_high_kev + ' keV' : row.energy_type);
+  const epoch = row.time_iso || row.epoch_text || row.original_epoch_or_state;
+  const link = '#source=' + encodeURIComponent(sys.source_id) + '&record=' + encodeURIComponent('science-' + kind + '-' + pick.id);
+  const refs = splitList(row.reference_keys || row.primary_reference_key).map(key => {
+    const url = refLinks[key]?.url;
+    return url && /^https?:\/\//i.test(url) ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(key)}</a>` : esc(key);
+  });
+  return `<p><strong>${radio ? 'Radio Lν' : 'X-ray L_X'}</strong> ${esc(value)} · <a href="${link}">${esc(pick.id)}</a><br>
+    ${esc(pick.method)} · ${radio ? 'Frequency' : 'Energy band'}: ${esc(band || 'Not reported')} · Epoch: ${esc(epoch || 'Not reported')} · State: ${esc(row.emission_state || 'Not reported')} · References: ${refs.join(', ') || 'Not reported'}</p>`;
+}
+
+export function createFiguresController({ systems, onSelectSource, onCopy }) {
   const svg = document.getElementById('quick-scatter-svg');
   const tooltip = document.getElementById('scatter-tooltip');
   const summaryEl = document.getElementById('scatter-summary');
@@ -94,6 +121,8 @@ export function createFiguresController({ systems, onSelectSource }) {
   const skyCountEl = document.getElementById('sky-count');
   const cmdCountEl = document.getElementById('cmd-count');
 
+  const detail = document.getElementById('scatter-detail');
+  let detailRequest = 0;
   let filteredTokens = new Set(systems.map((s) => s.token));
 
   function activeSystems() {
@@ -102,6 +131,8 @@ export function createFiguresController({ systems, onSelectSource }) {
   }
 
   function renderScatter() {
+    ++detailRequest;
+    detail.hidden = true;
     const presetKey = presetSelect.value;
     const preset = PRESETS[presetKey] || PRESETS['spin-orb'];
     const pool = activeSystems();
@@ -160,12 +191,11 @@ export function createFiguresController({ systems, onSelectSource }) {
       const established = p.sys.white_dwarf_host_confidence === 'established';
       const fill = established ? color : 'var(--surface)';
 
-      if (p.isUL) {
-        const d = `M ${cx} ${cy + 6} L ${cx - 5.5} ${cy - 4.5} L ${cx + 5.5} ${cy - 4.5} Z`;
-        markup += `<path d="${d}" fill="${fill}" stroke="${color}" stroke-width="2" class="scatter-pt" data-pt="${i}" tabindex="0" role="button" aria-label="${esc(p.sys.source_name)}" style="cursor:pointer"/>`;
-      } else {
-        markup += `<circle cx="${cx}" cy="${cy}" r="5.5" fill="${fill}" stroke="${color}" stroke-width="2" class="scatter-pt" data-pt="${i}" tabindex="0" role="button" aria-label="${esc(p.sys.source_name)}" style="cursor:pointer"/>`;
-      }
+      const marker = limitMarker(p.xUL, p.yUL);
+      markup += `<g transform="translate(${cx} ${cy})" class="scatter-pt" data-limit="${marker.axes}" data-pt="${i}" tabindex="0" role="button" aria-label="${esc(p.sys.source_name)}" style="cursor:pointer">
+        <circle r="5.5" fill="${fill}" stroke="${color}" stroke-width="2"/>
+        ${marker.path ? `<path d="${marker.path}" fill="none" stroke="${color}" stroke-width="2"/>` : ''}
+      </g>`;
     });
 
     svg.innerHTML = markup;
@@ -190,15 +220,33 @@ export function createFiguresController({ systems, onSelectSource }) {
       el.addEventListener('focus', (ev) => showTip(el, ev));
       el.addEventListener('mouseleave', () => { tooltip.hidden = true; });
       el.addEventListener('blur', () => { tooltip.hidden = true; });
-      el.addEventListener('click', () => {
+      async function selectPoint() {
         const p = pts[Number(el.dataset.pt)];
-        if (p) onSelectSource(p.sys.source_id);
-      });
+        const request = ++detailRequest;
+        detail.hidden = false;
+        const source = `<a href="#source=${encodeURIComponent(p.sys.source_id)}">${esc(p.sys.source_name)}</a>`;
+        detail.innerHTML = `<strong>${source}</strong><p>${esc(preset.xLabel)}: ${esc(p.xFmt)} · ${esc(preset.yLabel)}: ${esc(p.yFmt)}</p>`;
+        if (presetKey !== 'lrad-lx' && presetKey !== 'dist-lrad') return;
+        try {
+          const { science, refLinks } = await loadSourceDetail(p.sys);
+          if (request !== detailRequest) return;
+          detail.insertAdjacentHTML('beforeend', measurementNote(p.sys, 'radio', science, p.yFmt, refLinks));
+          if (presetKey === 'lrad-lx') detail.insertAdjacentHTML('beforeend', measurementNote(p.sys, 'xray', science, p.xFmt, refLinks));
+          const copy = document.createElement('button');
+          copy.className = 'btn btn-secondary btn-sm';
+          copy.textContent = 'Copy measurement details';
+          const notes = detail.innerText + '\n' + [...detail.querySelectorAll('a[href*="&record="]')].map(a => a.href).join('\n');
+          copy.addEventListener('click', () => onCopy(notes, 'Measurement details copied'));
+          detail.append(copy);
+        } catch {
+          if (request === detailRequest) detail.insertAdjacentHTML('beforeend', '<p>Could not load measurement provenance.</p>');
+        }
+      }
+      el.addEventListener('click', selectPoint);
       el.addEventListener('keydown', (ev) => {
         if (ev.key === 'Enter' || ev.key === ' ') {
           ev.preventDefault();
-          const p = pts[Number(el.dataset.pt)];
-          if (p) onSelectSource(p.sys.source_id);
+          selectPoint();
         }
       });
     });

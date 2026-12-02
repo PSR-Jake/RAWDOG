@@ -382,10 +382,10 @@ function syncControlsFromState() {
   document.getElementById('filter-ul').value = state.advanced.ul;
 }
 
-function openSourceById(sourceId, { pushHash = true } = {}) {
+function openSourceById(sourceId, { pushHash = true, record = null } = {}) {
   const sys = catalog?.byId.get(sourceId);
   if (!sys) return;
-  drawer.open(sys);
+  drawer.open(sys, record);
   renderTable();
   if (pushHash) {
     const h = `#source=${encodeURIComponent(sys.source_id)}`;
@@ -424,8 +424,8 @@ function handleHashRoute() {
     return;
   }
   if (raw.startsWith('source=')) {
-    const id = decodeURIComponent(raw.slice('source='.length).split('&')[0]);
-    openSourceById(id, { pushHash: false });
+    const params = new URLSearchParams(raw.replaceAll('+', '%2B'));
+    openSourceById(params.get('source'), { pushHash: false, record: params.get('record') });
     return;
   }
   if (raw === 'figures') {
@@ -438,9 +438,10 @@ function handleHashRoute() {
     switchTab('data', { updateHash: false, scrollTarget: raw === 'data-cite' ? 'data-cite' : null });
     return;
   }
-  // Backwards-compatible deep links from old URLs (#radio-explorer, #xray-explorer, #downloads, #cite)
-  if (raw === 'downloads' || raw === 'cite') {
-    switchTab('data', { updateHash: false, scrollTarget: raw === 'cite' ? 'data-cite' : null });
+  const legacy = { downloads: 'tables-heading', cite: 'data-cite', 'radio-explorer': 'download-radio', 'xray-explorer': 'download-xray' };
+  drawer?.close();
+  if (Object.hasOwn(legacy, raw)) {
+    switchTab('data', { updateHash: false, scrollTarget: legacy[raw] });
   } else {
     switchTab('catalog', { updateHash: false });
   }
@@ -636,6 +637,7 @@ async function init() {
 
     figures = createFiguresController({
       systems: catalog.systems,
+      onCopy: copyText,
       onSelectSource: (id) => openSourceById(id),
     });
 

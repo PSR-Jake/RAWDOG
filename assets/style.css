@@ -1501,3 +1501,7 @@ tr:hover .copy-mini, .copy-mini:focus-visible { opacity: 1; }
   .drawer-header, .drawer-body { padding-inline: 0.95rem; }
   .param-grid { grid-template-columns: 1fr 1fr; }
 }
+
+#scatter-detail { margin: 0 1rem 1rem; padding: 1rem; border: 1px solid var(--line); overflow-wrap: anywhere; }
+.record-target { outline: 2px solid currentColor; outline-offset: -2px; }
+#download-radio, #download-xray, #tables-heading { scroll-margin-top: 5rem; }

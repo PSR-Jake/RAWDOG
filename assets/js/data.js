@@ -25,6 +25,7 @@ export function summarizeRadio(records, radioLabels = []) {
   let repLnuIsUL = false;
   let repLnuFreq = null;
   let repNuLnu = null;
+  let representative = null;
 
   // Prefer conservative representatives first, then all records
   const preferred = records.filter((r) => r.recommended_group_representative === 'True');
@@ -66,6 +67,7 @@ export function summarizeRadio(records, radioLabels = []) {
     // Pick median by L_nu so quick comparisons aren't skewed by a single extreme outlier
     const sorted = [...detSource].sort((a, b) => Number(a.lnu_value_erg_s_hz) - Number(b.lnu_value_erg_s_hz));
     const pick = sorted[Math.floor(sorted.length / 2)];
+    representative = { id: pick.radio_record_id, method: "Middle ranked uncensored value (upper middle for even counts)" };
     repLnu = Number(pick.lnu_value_erg_s_hz);
     repLnuFreq = numOrNull(pick.frequency_ghz);
     repNuLnu = numOrNull(pick.nu_lnu_value_erg_s);
@@ -75,6 +77,7 @@ export function summarizeRadio(records, radioLabels = []) {
     const ranges = records.filter((r) => r.censoring === 'none' && numOrNull(r.lnu_range_low_erg_s_hz) !== null && numOrNull(r.lnu_range_high_erg_s_hz) !== null);
     if (ranges.length) {
       const r = ranges[0];
+      representative = { id: r.radio_record_id, method: "Geometric midpoint of the first available range" };
       repLnu = Math.sqrt(Number(r.lnu_range_low_erg_s_hz) * Number(r.lnu_range_high_erg_s_hz));
       repLnuFreq = numOrNull(r.frequency_ghz);
       repLnuIsUL = false;
@@ -82,6 +85,7 @@ export function summarizeRadio(records, radioLabels = []) {
       const uls = records.filter((r) => r.censoring === 'upper_limit' && numOrNull(r.lnu_limit_erg_s_hz) !== null);
       if (uls.length) {
         const sorted = [...uls].sort((a, b) => Number(a.lnu_limit_erg_s_hz) - Number(b.lnu_limit_erg_s_hz));
+        representative = { id: sorted[0].radio_record_id, method: "Tightest upper limit" };
         repLnu = Number(sorted[0].lnu_limit_erg_s_hz);
         repLnuFreq = numOrNull(sorted[0].frequency_ghz);
         repLnuIsUL = true;
@@ -100,6 +104,7 @@ export function summarizeRadio(records, radioLabels = []) {
   }
 
   return {
+    representative,
     recordCount: records.length,
     conservativeCount: preferred.length,
     bandsText,
@@ -116,17 +121,21 @@ export function summarizeRadio(records, radioLabels = []) {
 
 function summarizeXray(records) {
   let repLx = null;
+  let representative = null;
   let repLxIsUL = false;
   const available = records.filter((r) => r.availability !== 'unavailable');
 
   const uncensored = available.filter((r) => r.censoring === 'none' && numOrNull(r.at_adopted_value_erg_s) !== null);
   if (uncensored.length) {
     const sorted = [...uncensored].sort((a, b) => Number(a.at_adopted_value_erg_s) - Number(b.at_adopted_value_erg_s));
-    repLx = Number(sorted[Math.floor(sorted.length / 2)].at_adopted_value_erg_s);
+    const pick = sorted[Math.floor(sorted.length / 2)];
+    representative = { id: pick.measurement_id, method: "Middle ranked uncensored value (upper middle for even counts)" };
+    repLx = Number(pick.at_adopted_value_erg_s);
     repLxIsUL = false;
   } else {
     const ranges = available.filter((r) => r.censoring === 'none' && numOrNull(r.at_adopted_range_low_erg_s) !== null && numOrNull(r.at_adopted_range_high_erg_s) !== null);
     if (ranges.length) {
+      representative = { id: ranges[0].measurement_id, method: "Geometric midpoint of the first available range" };
       repLx = Math.sqrt(Number(ranges[0].at_adopted_range_low_erg_s) * Number(ranges[0].at_adopted_range_high_erg_s));
     } else {
       const uls = available.filter((r) => numOrNull(r.at_adopted_limit_erg_s) !== null || numOrNull(r.at_adopted_model_limit_low_erg_s) !== null);
@@ -134,6 +143,8 @@ function summarizeXray(records) {
         const vals = uls.map((r) => numOrNull(r.at_adopted_limit_erg_s) ?? numOrNull(r.at_adopted_model_limit_low_erg_s)).filter((v) => v !== null);
         if (vals.length) {
           repLx = Math.min(...vals);
+          const pick = uls.find(r => (numOrNull(r.at_adopted_limit_erg_s) ?? numOrNull(r.at_adopted_model_limit_low_erg_s)) === repLx);
+          representative = { id: pick.measurement_id, method: present(pick.at_adopted_limit_erg_s) ? "Tightest upper limit" : "Tightest upper limit (lower model endpoint)" };
           repLxIsUL = true;
         }
       }
@@ -141,6 +152,7 @@ function summarizeXray(records) {
   }
 
   return {
+    representative,
     count: available.length,
     totalRecords: records.length,
     repLx,

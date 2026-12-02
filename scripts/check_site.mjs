@@ -120,3 +120,39 @@ for (const [id, patterns] of [
 }
 assert.equal(summarizeRadio([], ['Reported flux; significance not harmonized']).hasDetection, false);
 assert.equal(summarizeRadio([checkedRows.get('R0002')]).hasDetection, true);
+
+const { limitMarker, PRESETS } = await import('../assets/js/figures.js');
+for (const [x, y, axes] of [[false, false, ''], [true, false, 'x'], [false, true, 'y'], [true, true, 'xy']]) {
+  const marker = limitMarker(x, y);
+  assert.equal(marker.axes, axes);
+  assert.equal(marker.path.includes('H-11'), x);
+  assert.equal(marker.path.includes('V11'), y);
+}
+const luminosityPoint = PRESETS['lrad-lx'].getPoint({
+  radioSummary: {repLnu: 1e19, repLnuIsUL: false},
+  xraySummary: {repLx: 1e30, repLxIsUL: true},
+});
+assert.ok(luminosityPoint.xUL && !luminosityPoint.yUL);
+
+// Check provenance against the full source bundles behind each plotted luminosity.
+const { loadCatalog } = await import('../assets/js/data.js');
+const nativeFetch = globalThis.fetch;
+try {
+  globalThis.fetch = async file => ({ ok: true, json: async () => JSON.parse(fs.readFileSync(path.join(root, file))) });
+  const catalog = await loadCatalog();
+  for (const sys of catalog.systems) {
+    const bundle = JSON.parse(fs.readFileSync(path.join(root, 'assets/phase-d-v1/sources', sys.token + '.json')));
+    for (const [kind, summary, value, field] of [
+      ['radio', sys.radioSummary, sys.radioSummary.repLnu, 'radio_record_id'],
+      ['xray', sys.xraySummary, sys.xraySummary.repLx, 'measurement_id'],
+    ]) {
+      if (value === null) continue;
+      assert.ok(bundle[kind].some(r => r[field] === summary.representative.id), sys.source_name + ' ' + kind);
+    }
+  }
+  const ilt = catalog.systems.find(sys => sys.source_name === 'ILT J1101+5521');
+  const point = PRESETS['lrad-lx'].getPoint(ilt);
+  assert.ok(point.xUL && !point.yUL);
+} finally {
+  globalThis.fetch = nativeFetch;
+}
