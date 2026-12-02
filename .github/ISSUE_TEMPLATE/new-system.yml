@@ -1,0 +1,63 @@
+name: Suggest a new radio white-dwarf system
+description: Propose a newly published or missing radio-emitting white dwarf system or candidate for RAWDOG.
+title: "[New system] "
+labels: ["catalog-addition"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping keep **RAWDOG** up-to-date! Please fill in what you have — an ADS/arXiv link and coordinates are the most helpful.
+  - type: input
+    id: name
+    attributes:
+      label: Source name (and common aliases)
+      placeholder: e.g. AR Sco / Gaia DR3 6050296829033196032
+    validations:
+      required: true
+  - type: input
+    id: coords
+    attributes:
+      label: Coordinates (RA, Dec) and Gaia DR3 ID (if known)
+      placeholder: e.g. 16:21:47.28 -22:53:10.4 (J2000) · Gaia DR3 ...
+    validations:
+      required: true
+  - type: dropdown
+    id: classification
+    attributes:
+      label: System classification
+      multiple: true
+      options:
+        - Magnetic CV (mCV)
+        - Cataclysmic variable (CV)
+        - White-dwarf pulsar
+        - Long-period radio transient (LPT)
+        - Isolated / detached WD candidate
+        - Other / uncertain
+  - type: dropdown
+    id: host_confidence
+    attributes:
+      label: White dwarf host confidence
+      options:
+        - Established (spectroscopic / dynamical / astrometric)
+        - Inferred or proposed
+        - Unresolved / uncertain
+  - type: textarea
+    id: radio
+    attributes:
+      label: Radio observations summary
+      description: Telescope/survey, frequency or band (GHz), flux density or upper limit (µJy / mJy), polarization if reported.
+      placeholder: e.g. MeerKAT 1.28 GHz, peak 1.4 mJy, ~40% circularly polarized pulses
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: Primary publication link (arXiv, ADS, or DOI)
+      placeholder: https://arxiv.org/abs/...
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional physical parameters or notes
+      description: Optional — orbital/spin/recurrence period, distance, X-ray detection, magnetic field, etc.

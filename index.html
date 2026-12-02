@@ -1,49 +1,518 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="RAWDOG — RAdio White Dwarf catalOG: a literature-curated scientific catalog of radio observations of white-dwarf systems and related candidates."><title>RAWDOG · v1.1.0</title><link rel="stylesheet" href="assets/style.css?v=web-r27"><link rel="icon" href="assets/logo.svg" type="image/svg+xml"></head>
-<body><a class="skip" href="#catalog">Skip to catalog</a>
-<header><div class="brand"><img src="assets/logo.svg" width="52" height="52" alt="Dog and white-dwarf star logo">RAWDOG</div><nav aria-label="Main"><a href="#catalog">Catalog</a><a href="#radio-explorer" data-explorer-nav>Radio</a><a href="#xray-explorer" data-explorer-nav>X-ray</a><a href="#figures">Figures</a><a href="#downloads">Data & methods</a><a href="https://github.com/PSR-Jake/RAWDOG">GitHub ↗</a></nav></header>
-<main>
-<section class="intro"><div><p class="eyebrow">v1.1.0 · website web r27</p><h1>RAWDOG — RAdio White Dwarf catalOG</h1><p>A literature-curated catalog of radio observations and reported emission from white-dwarf systems and related candidates. Search systems, inspect radio and X-ray measurements, and download scientifically qualified subsets.</p><p id="version-provenance" class="muted">Scientific schemas 1.0.0 (radio/X-ray normalization and derived products) · original evidence v1.0.4.</p><p class="muted">Membership includes reported detections, marginal signals and explicit upper limits. The sample is neither complete nor uniformly surveyed; overlapping classes do not establish a shared evolutionary sequence.</p><p class="figure-links"><a href="#downloads">Download data</a><a href="#cite">Cite RAWDOG</a><a href="docs/USER_GUIDE.md">User guide</a></p></div><div class="stats"><strong>59 <span>systems</span></strong><strong>100 <span>observation rows</span></strong><strong>7,219 <span>provenance records</span></strong><strong>672 <span>references</span></strong></div></section>
-<section id="catalog" class="scientific-explorer" aria-labelledby="explorer-title">
-  <div class="section-heading explorer-heading">
-    <h2 id="explorer-title">System Explorer</h2>
-    <button type="button" id="scientific-export" disabled>Download filtered systems CSV</button>
-  </div>
-  <nav class="explorer-nav" aria-label="Catalog views">
-    <a href="#catalog" data-explorer-mode="systems" aria-current="page">Systems</a>
-    <a href="#radio-explorer" data-explorer-mode="radio">Radio measurements</a>
-    <a href="#xray-explorer" data-explorer-mode="xray">X-ray measurements</a>
-  </nav>
-  <div id="radio-explorer" class="explorer-anchor"></div><div id="xray-explorer" class="explorer-anchor"></div>
-  <form id="scientific-filters" role="search" aria-label="Scientific catalog filters"></form>
-  <div class="catalog-toolbar scientific-toolbar"><p id="scientific-count" role="status">Loading scientific catalog…</p><a href="docs/USER_GUIDE.md">How to use these data</a></div>
-  <p id="scientific-notes" class="help" hidden></p>
-  <details id="selection-qualifiers" class="help" hidden><summary>Conservative selection: coverage and limitations</summary>
-    <p>Of 141 records, 67 have unspecified emission, 85 have unknown publication detection status, 19 are upper limits, 4 are marginal reported signals, 53 lack a numerical reference frequency and 10 supply only 1 kpc coefficients. Categories overlap. Confirm physical exposures and detection criteria for any population analysis.</p></details>
-  <div class="table-scroll" role="region" aria-label="Scientific results, scroll horizontally for additional columns" tabindex="0">
-    <table id="scientific-table"><caption class="sr-only">Scientific catalog results</caption><thead></thead><tbody></tbody></table>
-  </div>
-  <p id="scientific-empty" hidden>No matching records. Change or reset the filters.</p>
-</section>
-<section id="historical-catalog">
-<details id="historical-table"><summary>Historical 1.0.4 system explorer · legacy fields and export</summary>
-<div class="section-heading"><h2>System parameters</h2><button id="export" disabled>Download filtered systems CSV</button></div>
-<form id="filters" role="search"><label class="search">Search name, alias, Gaia ID or reference<input id="search" type="search" placeholder="e.g. AR Sco or 6050296829033196032" autocomplete="off"></label><label>Overlapping classification<select id="classification"><option value="">All classifications</option><option value="magnetic_cv">Magnetic-CV tag</option><option value="cataclysmic_variable">Cataclysmic variable</option><option value="white_dwarf_pulsar">White-dwarf pulsar</option><option value="long_period_radio_transient">Long-period radio transient</option></select></label><label>WD-host confidence<select id="host"><option value="">All host confidence</option><option value="established">Established</option><option value="inferred_or_proposed">Inferred or proposed</option><option value="unresolved">Unresolved</option></select></label><label>Radio evidence<select id="radio"><option value="">All evidence</option><option>Secure reported detection</option><option>Marginal reported signal</option><option>Upper limit</option><option>Reported detection; significance not harmonized</option><option>Reported flux; significance not harmonized</option></select></label><button type="reset">Clear all</button></form>
-<div class="catalog-toolbar"><p id="count" role="status" aria-live="polite">Loading 1.0.4 catalog…</p><p id="sort-state" class="table-note"></p></div>
-<div id="active-filters" class="active-filters" aria-label="Active filters"></div>
-<p id="radio-filter-note" class="help" hidden>Radio filtering selects systems with at least one matching observation. Use a system’s matching-observations action to locate those records; all observations remain available.</p>
-<p class="table-note">Select a radio value for its observation and evidence. Gaia IDs open VizieR. Select a system for its properties and references. — means no selected value.</p>
-<p class="table-note">* FK5/J2000 alignment is assumed for ASKAP J144834−685644’s published J2000 radio localization.</p>
-<details class="help"><summary>Table guide &amp; classification key</summary><p>All 11 columns are always in this table. Distance and periods are displayed to two decimal places; sorting uses stored values, with missing values last in either direction. Orbital period and WD spin are distinct clocks; blank spin values are not filled with recurrence or beat periods. The Radio measurements column lists individual records by their reported bands. Expand band groups to see repeated measurements. Upper limits, marginal signals and peak brightness carry separate labels. Radio recurrence periods and observation counts are available in source details. Filtered systems CSV exports all 210 source-summary fields at stored precision, in the current sort order.</p><p>CV = cataclysmic variable; mCV = magnetic-CV catalog tag, including proposed or disputed subclasses; LPT = long-period radio transient. mCV is a CV subtype, so the redundant parent CV label is omitted in the display; both machine-readable tags and CV filtering are retained. Other classes overlap. Filled symbols indicate an established white dwarf host. Open symbols indicate an inferred, proposed, or unresolved host. Select a system for exact classifications, host confidence and evidence. Radio-evidence filters retain published wording without a uniform detection threshold.</p><p>WD photospheric temperatures, masses, companion types and component-specific fields are in source details with methods, uncertainties and references. Radio and X-ray measurements are listed there by observation or luminosity record with their bands, epochs, states, limits and model assumptions; the catalog does not select a single comparable radio flux or X-ray luminosity.</p></details>
-<details id="coordinate-note" class="help"><summary>Coordinate frame, epoch &amp; full precision</summary><p>RA uses hours, minutes and seconds (hh:mm:ss.sss); Dec uses signed degrees, arcminutes and arcseconds (±dd:mm:ss.ss). The equatorial table frame is FK5, equinox J2000. Gl and Gb are Galactic longitude and latitude in decimal degrees, displayed to four decimal places and computed from the same table position. Sorting uses the full-precision table values; display decimals do not specify astrometric uncertainty.</p><p>For 57 Gaia counterparts, the table uses the released epoch-2000 coordinate fields. The 56 ICRS inputs are transformed to FK5/J2000; U Gem’s input already declares FK5/J2000 and is retained without a second frame conversion. GPM J071507−114153 has a Gaia position-only solution. Its ICRS position is transformed to FK5/J2000 at its native J2016.0 epoch. ASKAP J144834−685644 retains its published J2000 radio localization, with an explicitly assumed FK5 alignment; its exact reference frame and astrometric reference epoch remain unspecified.</p><p><a download href="assets/table_coordinates_fk5_j2000.csv">Full-precision FK5/J2000 table coordinates CSV</a> · <a href="docs/TABLE_COORDINATES_FK5_J2000.md">Table-coordinate methods &amp; provenance</a>. The published sky map retains its native Gaia ICRS/J2016.0 positions and qualified radio fallback: <a download href="data/v1.0.4/sky_plot_input.csv">original sky-map inputs CSV</a>. Filtered systems CSV retains the original 210-field source-summary schema.</p></details>
-<p class="mobile-table-hint">Scroll across to view all parameters; system names stay visible.</p>
-<div class="table-scroll" role="region" aria-label="System parameters; scroll horizontally on small screens" tabindex="0"><table id="systems"><caption class="sr-only">RAWDOG 1.0.4 selected system parameters</caption><thead></thead><tbody></tbody></table></div><p id="empty" hidden>No matching systems. Reset filters or try another name.</p>
-</details></section>
-<section id="figures"><div class="section-heading"><h2>Scientific figures</h2><label class="plot-toggle"><input type="checkbox" id="plot-filter"> Apply system filters to interactive points</label></div><p class="muted">Hover over or select a foreground symbol to inspect its source. Published downloads always show the complete versioned figure; interactive filters affect only foreground symbols.</p><div class="figure-grid">
-<figure class="sky-figure"><div class="figure-heading"><h3>01 · Celestial distribution</h3><p id="sky-count">59 plotted / 59 eligible</p></div><object id="sky" class="plot" data="figures/v1.0.4-web-r26/rawdog_sky.svg" type="image/svg+xml" aria-label="Interactive equatorial and Galactic Mollweide maps"><img src="figures/v1.0.4-web-r26/rawdog_sky.png" alt="Equatorial and Galactic all-sky maps of 59 RAWDOG systems"></object><figcaption>One point per system in each panel. Native Gaia DR3 ICRS positions at J2016.0 for 58 systems; ASKAP J144834−685644 uses its MeerKAT localization, with a stated frame approximation. Longitude increases leftward and wraps at ±180°. Galactic coordinates derive from the same selected positions. This literature-selected sample is not a complete or uniformly surveyed population. No declination selection is shaded. <a href="docs/PLOTTING_METHODS.md">Coordinate provenance and methods</a>.</figcaption><p class="muted">Sky inputs include ESA Gaia astrometry processed by DPAC and the cited radio localization. <a href="LICENSING.md#source-credits">Upstream credits and terms</a>.</p><p class="figure-links"><a download href="figures/v1.0.4-web-r26/rawdog_sky.pdf">PDF</a><a download href="figures/v1.0.4-web-r26/rawdog_sky.svg">SVG</a><a download href="figures/v1.0.4-web-r26/rawdog_sky.png">350-dpi PNG</a><a download href="data/v1.0.4/sky_plot_input.csv">Coordinate input CSV</a></p></figure>
-<figure class="cmd-figure"><div class="figure-heading"><h3>02 · Gaia color–magnitude diagram</h3><p id="cmd-count">56 plotted / 56 eligible · 3 excluded</p></div><object id="cmd" class="plot" data="figures/v1.0.4-web-r26/rawdog_cmd.svg" type="image/svg+xml" aria-label="Interactive observed Gaia color magnitude diagram"><img src="figures/v1.0.4-web-r26/rawdog_cmd.png" alt="Observed Gaia BP minus RP and absolute G magnitude for 56 systems"></object><figcaption><strong>Observed Gaia CMD with source-specific distance adoptions.</strong> Unresolved system photometry, <strong>not extinction corrected</strong>; these are not intrinsic WD colors or component magnitudes. M<sub>G</sub> = G + 5 − 5 log<sub>10</sub>(d / pc); brighter objects are above. Vertical segments transform recorded distance endpoints nonlinearly at fixed G; horizontal segments use approximate independent BP/RP errors where supplied. G errors remain separate in the input table. Most distances are geometric posteriors; one published spectrum/SED distance is adopted for this figure. Model assumptions and retained alternatives are documented in the source details and input table. Grey background: cached Gaia field-star density under explicit quality cuts. ASKAP J174508.9-505149, ASKAP J144834−685644 and GPM J071507−114153 are excluded, with reasons in the input table. <a href="docs/PLOTTING_METHODS.md">Distances, bounds and background provenance</a>.</figcaption><p class="muted">CMD and background inputs include ESA Gaia photometry processed by DPAC and the credited distance products. <a href="LICENSING.md#source-credits">Upstream credits and terms</a>.</p><p class="figure-links"><a download href="figures/v1.0.4-web-r26/rawdog_cmd.pdf">PDF</a><a download href="figures/v1.0.4-web-r26/rawdog_cmd.svg">SVG</a><a download href="figures/v1.0.4-web-r26/rawdog_cmd.png">350-dpi PNG</a><a download href="data/v1.0.4/cmd_plot_input.csv">CMD input CSV</a></p></figure>
-</div></section>
-<section id="downloads"><h2>Versioned data & documentation</h2><p><strong>Historical evidence snapshot v1.0.4.</strong> Prepared 26 November 2026. The historical website revision is web r26.</p><div id="scientific-downloads"></div><p class="figure-links"><a download href="data/v1.0.4/rawdog_source_summary.csv">System summary CSV</a><a download href="data/v1.0.4/rawdog_radio_observations.csv">Radio observations CSV</a><a download class="archive" href="data/RAWDOG-v1.0.4.zip">Frozen v1.0.4 archive</a><a href="docs/DATA_DICTIONARY.md">Historical data dictionary</a><a href="docs/PLOTTING_METHODS.md">Plotting methods</a><a download href="data/v1.0.4/xray_luminosity_input.csv">X-ray luminosity evidence CSV</a><a href="docs/EMISSION_COLUMNS_WEB_R10.md">Historical web r10 emission methods</a></p><details class="record" id="additional-downloads"><summary>Additional evidence tables &amp; audit documentation</summary><p>Historical v1.0.4 added GPM J071507−114153. It contains 7,145 member evidence records and 74 rejected-counterpart audit records.</p><div class="download-grid"><div><h3>Additional evidence tables</h3><ul id="download-list"></ul></div><div><h3>Methods & provenance</h3><ul><li><a href="docs/RELEASE_NOTES.md">Release decisions & summary changes</a></li><li><a href="docs/REFERENCE_LINKS_WEB_R23.md">Preferred reference links & audit</a></li><li><a href="docs/CMD_REVISION_WEB_R13.md">CMD distance adoption history</a></li><li><a href="docs/CMD_AUDIT_WEB_R1.md">Historical CMD audit & LPT comparison</a></li><li><a href="data/v1.0.0-web-r1/SHA256SUMS.txt">Web r1 figure/comparison checksums</a></li><li><a href="docs/VALIDATION_REPORT.md">Publication validation</a></li><li><a href="docs/VERIFICATION.md">Browser & deployment checks</a></li><li><a href="data/v1.0.4/public_sanitization.csv">Public-reference sanitization log</a></li><li><a href="data/v1.0.4/cmd_background_provenance.json">Gaia background provenance</a></li><li><a href="data/v1.0.4/cmd_background_density.csv">Reproducible background grid</a></li><li><a href="data/v1.0.4/SHA256SUMS.txt">Data and figure checksums</a></li></ul></div></div></details><details class="record"><summary>Supplementary LPT distance comparison — downloads &amp; audit</summary><p>Historical web-r1 comparison of Gaia geometric and published model-dependent SED placements of two existing systems. The current CMD uses the source-specific adoption documented in its input table.</p><p class="figure-links"><a download href="figures/v1.0.2/rawdog_cmd.pdf">Original 1.0.2 CMD PDF</a><a download href="data/v1.0.2/cmd_plot_input.csv">Original 1.0.2 CMD input</a><a download href="figures/v1.0.0-web-r1/rawdog_lpt_comparison.pdf">Comparison PDF</a><a download href="figures/v1.0.0-web-r1/rawdog_lpt_comparison.svg">Comparison SVG</a><a download href="figures/v1.0.0-web-r1/rawdog_lpt_comparison.png">Comparison PNG</a><a download href="data/v1.0.0-web-r1/lpt_cmd_comparison.csv">Comparison input CSV</a><a href="docs/CMD_AUDIT_WEB_R1.md">CMD audit</a></p></details><details class="record"><summary>Historical data and publication figures</summary><p class="figure-links"><a download href="data/RAWDOG-v1.0.0.zip">1.0.0 archive</a><a download href="data/RAWDOG-v1.0.1.zip">1.0.1 archive</a><a download href="data/RAWDOG-v1.0.2.zip">1.0.2 archive</a><a download href="data/RAWDOG-v1.0.3.zip">1.0.3 archive</a><a href="figures/v1.0.0/rawdog_sky.pdf">Original sky PDF</a><a href="figures/v1.0.0/rawdog_cmd.pdf">Original CMD PDF</a><a href="https://github.com/PSR-Jake/RAWDOG/tree/v1.0.0/figures/v1.0.0">All original formats</a></p></details><div class="citation" id="cite"><h3>Citation</h3><p>Zhao, J. (2026). RAWDOG: RAdio White Dwarf catalOG (v1.1.0). <a href="https://github.com/PSR-Jake/RAWDOG">github.com/PSR-Jake/RAWDOG</a>.</p><p>RAWDOG is a literature-based compilation. Please cite RAWDOG and the original publications for the measurements, adopted properties and derived-quantity inputs you use. The catalog citation does not replace those original citations. A radio luminosity uses both a flux measurement and a distance where available. Open the record to find both sets of references.</p><p>Citation is scholarly practice and voluntary for original material under CC0. <a href="docs/USER_GUIDE.md#citation-and-versions">Citation and provenance guide</a> · <a href="CITATION.cff">Citation file</a> · <a href="LICENSING.md">Licensing and source credits</a>.</p></div></section>
-</main><footer><span id="footer-version">RAWDOG v1.1.0 · website web r27</span> · <a href="docs/RELEASE_1.1.0.md">Release documentation</a>. <a href="https://github.com/PSR-Jake/RAWDOG">Repository</a></footer>
-<dialog id="detail" aria-labelledby="detail-name"><div class="detail-toolbar"><div class="detail-bar"><div><strong id="detail-name">Source evidence</strong><span class="detail-version">v1.1.0 · web r27 · evidence v1.0.4</span></div><button id="close" aria-label="Close source detail">Close ×</button></div><nav class="detail-nav" aria-label="Source sections" hidden><button type="button" data-jump="scientific-source">Science</button><button type="button" data-jump="source-overview">Evidence overview</button><button type="button" data-jump="selected-properties">Properties &amp; periods</button><button type="button" data-jump="cmd-placement">CMD</button><button type="button" data-jump="radio-observations">Radio</button><button type="button" data-jump="xray-luminosity">X-ray</button><button type="button" data-jump="source-evidence">Evidence</button></nav><p id="detail-status" role="status" hidden></p></div><div id="detail-body"></div></dialog><noscript><p>Interactive exploration requires JavaScript. All versioned CSV tables, documentation and figure downloads are available above.</p></noscript><script src="assets/explorer.js?v=web-r27" defer></script><script src="assets/app.js?v=web-r27" defer></script></body></html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RAWDOG (RAdio White Dwarf catalOG): an up-to-date, literature-curated astronomical catalog of radio-emitting white dwarf systems and candidates.">
+  <title>RAWDOG — RAdio White Dwarf catalOG</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('rawdog-theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved || (prefersDark ? 'dark' : 'light');
+        if (theme === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to catalog</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#catalog" data-tab-link="catalog">
+        <img src="assets/logo.svg" width="32" height="32" alt="RAWDOG logo">
+        <span class="brand-text">
+          <strong>RAWDOG</strong>
+          <span class="version-pill">v1.1.0</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Main sections">
+        <a href="#catalog" class="nav-tab" data-tab="catalog" aria-current="page">Catalog</a>
+        <a href="#figures" class="nav-tab" data-tab="figures">Figures</a>
+        <a href="#data" class="nav-tab" data-tab="data">Data &amp; Guide</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="stat-pill" id="header-stat" title="Total curated white-dwarf systems">59 systems</span>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M10 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1Zm0 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1Zm7-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1ZM5 10a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1Zm9.95-4.95a1 1 0 0 1 0 1.41l-.71.71a1 1 0 0 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0ZM6.46 13.54a1 1 0 0 1 0 1.41l-.71.71a1 1 0 0 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0Zm8.49 2.12a1 1 0 0 1-1.41 0l-.71-.71a1 1 0 1 1 1.41-1.41l.71.71a1 1 0 0 1 0 1.41ZM6.46 6.46a1 1 0 0 1-1.41 0l-.71-.71a1 1 0 0 1 1.41-1.41l.71.71a1 1 0 0 1 0 1.41Z"/></svg>
+          <svg class="icon-moon" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M17.29 13.29A8 8 0 0 1 6.71 2.71a8 8 0 1 0 10.58 10.58Z"/></svg>
+        </button>
+        <a class="gh-link" href="https://github.com/PSR-Jake/RAWDOG" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- ==================== VIEW 1: CATALOG ==================== -->
+    <section id="view-catalog" class="view-panel" aria-labelledby="catalog-heading">
+      <div class="catalog-intro">
+        <div class="catalog-intro-main">
+          <h1 id="catalog-heading">RAdio White Dwarf catalOG</h1>
+          <p class="subtitle">Literature-curated radio observations, physical properties, and references for white-dwarf systems and candidates.</p>
+        </div>
+        <div class="catalog-intro-links">
+          <a href="#data" data-tab-link="data" class="quiet-link">Full CSVs &amp; Python</a>
+          <a href="#data-cite" data-tab-link="data" data-scroll-target="data-cite" class="quiet-link">Cite</a>
+          <a href="https://github.com/PSR-Jake/RAWDOG/issues/new?template=new-system.yml" target="_blank" rel="noopener" class="quiet-link accent-link">+ Suggest system</a>
+        </div>
+      </div>
+
+      <div class="search-panel" role="search" aria-label="Search and filter catalog">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8.5 3a5.5 5.5 0 1 0 3.47 9.77l4.13 4.13a.75.75 0 1 0 1.06-1.06l-4.13-4.13A5.5 5.5 0 0 0 8.5 3ZM4.5 8.5a4 4 0 1 1 8 0 4 4 0 0 1-8 0Z"/></svg>
+            <input id="search-input" type="search" placeholder="Search name, alias, Gaia DR3 ID, ref — or paste RA Dec (e.g. 16:21:47 -22:53:11) for cone search" autocomplete="off" spellcheck="false" aria-label="Search systems or coordinates">
+            <kbd class="shortcut-hint" aria-hidden="true">/</kbd>
+            <button type="button" id="search-clear" class="search-clear" aria-label="Clear search" hidden>×</button>
+          </div>
+          <div class="search-actions">
+            <button type="button" id="more-filters-btn" class="btn btn-secondary" aria-expanded="false" aria-controls="advanced-filters">
+              Filters <span id="advanced-badge" class="badge-count" hidden>0</span>
+            </button>
+            <div class="columns-wrap">
+              <button type="button" id="columns-btn" class="btn btn-secondary" aria-expanded="false" aria-controls="columns-menu">Columns</button>
+              <div id="columns-menu" class="popover-menu" hidden>
+                <p class="popover-title">Optional columns</p>
+                <div id="columns-list" class="columns-list"></div>
+                <button type="button" id="columns-reset" class="link-btn">Reset to default</button>
+              </div>
+            </div>
+            <button type="button" id="export-csv-btn" class="btn btn-primary" disabled>Export CSV</button>
+          </div>
+        </div>
+
+        <div id="cone-bar" class="cone-bar" hidden>
+          <span class="cone-badge">Cone search</span>
+          <span id="cone-parsed" class="mono"></span>
+          <label class="cone-radius-label">
+            Radius
+            <select id="cone-radius">
+              <option value="0.5">30″</option>
+              <option value="2">2′</option>
+              <option value="5" selected>5′</option>
+              <option value="15">15′</option>
+              <option value="60">1°</option>
+              <option value="300">5°</option>
+              <option value="1800">30°</option>
+            </select>
+          </label>
+          <span class="cone-hint">Sorted by angular separation</span>
+        </div>
+
+        <div class="pill-bar" aria-label="Quick filters">
+          <div class="pill-group" role="group" aria-label="System class">
+            <button type="button" class="pill is-active" data-class-filter="">All</button>
+            <button type="button" class="pill" data-class-filter="magnetic_cv"><span class="dot dot-mcv"></span>mCV</button>
+            <button type="button" class="pill" data-class-filter="cataclysmic_variable"><span class="dot dot-cv"></span>CV</button>
+            <button type="button" class="pill" data-class-filter="white_dwarf_pulsar"><span class="dot dot-wdp"></span>WD Pulsar</button>
+            <button type="button" class="pill" data-class-filter="long_period_radio_transient"><span class="dot dot-lpt"></span>LPT</button>
+          </div>
+          <span class="pill-sep" aria-hidden="true"></span>
+          <div class="pill-group" role="group" aria-label="Host and data flags">
+            <button type="button" class="pill" data-toggle-filter="established">Established WD</button>
+            <button type="button" class="pill" data-toggle-filter="radioDet">Radio detection</button>
+            <button type="button" class="pill" data-toggle-filter="xray">X-ray</button>
+            <button type="button" class="pill" data-toggle-filter="pol">Polarization</button>
+          </div>
+        </div>
+
+        <div id="advanced-filters" class="advanced-filters" hidden>
+          <div class="advanced-grid">
+            <label>
+              WD host confidence
+              <select id="filter-host">
+                <option value="">Any</option>
+                <option value="established">Established</option>
+                <option value="inferred_or_proposed">Inferred / proposed</option>
+              </select>
+            </label>
+            <label>
+              Distance min (pc)
+              <input id="filter-dmin" type="number" min="0" step="any" placeholder="e.g. 50" inputmode="decimal">
+            </label>
+            <label>
+              Distance max (pc)
+              <input id="filter-dmax" type="number" min="0" step="any" placeholder="e.g. 500" inputmode="decimal">
+            </label>
+            <label>
+              Period available
+              <select id="filter-period">
+                <option value="">Any</option>
+                <option value="orbital">Orbital period</option>
+                <option value="spin">WD spin period</option>
+                <option value="recurrence">Radio recurrence</option>
+                <option value="beat">Spin–orbit beat</option>
+              </select>
+            </label>
+            <label>
+              Magnetic field
+              <select id="filter-bfield">
+                <option value="">Any</option>
+                <option value="yes">Has reported B-field</option>
+                <option value="no">No reported B-field</option>
+              </select>
+            </label>
+            <label>
+              Radio upper limits
+              <select id="filter-ul">
+                <option value="">Any</option>
+                <option value="only">Upper limits only</option>
+                <option value="has">Has upper limit record</option>
+                <option value="none">No upper limits</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-meta">
+        <div class="table-meta-left">
+          <p id="result-count" class="result-count" role="status" aria-live="polite">Loading catalog…</p>
+          <div id="active-chips" class="active-chips" aria-label="Active filters"></div>
+        </div>
+        <div class="table-legend" aria-label="Symbol key">
+          <span><strong>●</strong> Established WD</span>
+          <span><strong>○</strong> Inferred / proposed</span>
+          <span class="legend-sep">·</span>
+          <span>Click any row for measurements &amp; links</span>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll" role="region" aria-label="Master catalog table" tabindex="0">
+          <table id="catalog-table">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="empty-state" class="empty-state" hidden>
+          <p id="empty-title">No systems match your current search or filters.</p>
+          <button type="button" id="reset-all-btn" class="btn btn-secondary">Reset all filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: FIGURES ==================== -->
+    <section id="view-figures" class="view-panel" aria-labelledby="figures-heading" hidden>
+      <div class="view-header">
+        <div>
+          <h1 id="figures-heading">Figures &amp; Visual Exploration</h1>
+          <p class="subtitle">Click any point to open its Source Sheet. Download publication-ready PDF, SVG, PNG, or input CSV files.</p>
+        </div>
+        <label class="sync-toggle">
+          <input type="checkbox" id="figure-sync-filter">
+          <span>Sync with catalog filters (<span id="figure-sync-count">59/59</span>)</span>
+        </label>
+      </div>
+
+      <article class="card scatter-card">
+        <div class="card-header">
+          <div>
+            <h2>Quick Scatter Explorer</h2>
+            <p class="muted-sm">Interactive log-scale view of adopted catalog values. Downward triangles indicate upper limits.</p>
+          </div>
+          <div class="scatter-controls">
+            <label class="inline-select">
+              Preset
+              <select id="scatter-preset">
+                <option value="spin-orb">P_spin / P_rec vs P_orb</option>
+                <option value="lrad-lx">Radio Lν vs X-ray L_X</option>
+                <option value="dist-orb">Distance vs P_orb</option>
+                <option value="dist-lrad">Distance vs Radio Lν</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="scatter-stage">
+          <svg id="quick-scatter-svg" class="scatter-svg" viewBox="0 0 820 400" role="img" aria-label="Interactive catalog scatter plot"></svg>
+          <div id="scatter-tooltip" class="scatter-tooltip" hidden></div>
+        </div>
+        <div class="scatter-footer">
+          <div class="scatter-legend">
+            <span><i class="swatch dot-mcv"></i>mCV</span>
+            <span><i class="swatch dot-cv"></i>CV</span>
+            <span><i class="swatch dot-wdp"></i>WD Pulsar</span>
+            <span><i class="swatch dot-lpt"></i>LPT</span>
+            <span class="legend-sep">·</span>
+            <span>● Established</span>
+            <span>○ Inferred/proposed</span>
+            <span>▽ Upper limit</span>
+          </div>
+          <p id="scatter-summary" class="muted-sm"></p>
+        </div>
+      </article>
+
+      <div class="figures-grid">
+        <article class="card figure-card">
+          <div class="card-header">
+            <div>
+              <h2>01 · All-Sky Distribution</h2>
+              <p id="sky-count" class="muted-sm">59 plotted / 59 eligible</p>
+            </div>
+            <div class="download-pills">
+              <a download href="figures/v1.0.4-web-r26/rawdog_sky.pdf">PDF</a>
+              <a download href="figures/v1.0.4-web-r26/rawdog_sky.svg">SVG</a>
+              <a download href="figures/v1.0.4-web-r26/rawdog_sky.png">PNG</a>
+              <a download href="data/v1.0.4/sky_plot_input.csv">CSV</a>
+            </div>
+          </div>
+          <div class="svg-frame">
+            <object id="sky-plot" class="pub-plot" data="figures/v1.0.4-web-r26/rawdog_sky.svg" type="image/svg+xml" aria-label="Interactive equatorial and Galactic Mollweide maps">
+              <img src="figures/v1.0.4-web-r26/rawdog_sky.png" alt="Equatorial and Galactic all-sky maps of 59 RAWDOG systems">
+            </object>
+          </div>
+          <p class="figure-caption">Equatorial (ICRS J2016.0) and Galactic Mollweide projections of all 59 RAWDOG systems. Literature-selected sample; not uniformly surveyed.</p>
+          <details class="compact-details">
+            <summary>Coordinate provenance &amp; credits</summary>
+            <p>Native Gaia DR3 ICRS positions at J2016.0 for 58 systems; ASKAP J144834−685644 uses its published MeerKAT localization. Includes ESA Gaia astrometry processed by DPAC. <a href="docs/PLOTTING_METHODS.md">Plotting methods</a> · <a href="LICENSING.md#source-credits">Upstream credits</a>.</p>
+          </details>
+        </article>
+
+        <article class="card figure-card">
+          <div class="card-header">
+            <div>
+              <h2>02 · Gaia Color–Magnitude Diagram</h2>
+              <p id="cmd-count" class="muted-sm">56 plotted / 56 eligible · 3 excluded</p>
+            </div>
+            <div class="download-pills">
+              <a download href="figures/v1.0.4-web-r26/rawdog_cmd.pdf">PDF</a>
+              <a download href="figures/v1.0.4-web-r26/rawdog_cmd.svg">SVG</a>
+              <a download href="figures/v1.0.4-web-r26/rawdog_cmd.png">PNG</a>
+              <a download href="data/v1.0.4/cmd_plot_input.csv">CSV</a>
+            </div>
+          </div>
+          <div class="svg-frame svg-frame-cmd">
+            <object id="cmd-plot" class="pub-plot" data="figures/v1.0.4-web-r26/rawdog_cmd.svg" type="image/svg+xml" aria-label="Interactive observed Gaia color magnitude diagram">
+              <img src="figures/v1.0.4-web-r26/rawdog_cmd.png" alt="Observed Gaia BP minus RP and absolute G magnitude for 56 systems">
+            </object>
+          </div>
+          <p class="figure-caption">Observed unresolved Gaia photometry (not extinction-corrected) over Gaia field-star density. Three systems without Gaia photometry/distance are excluded.</p>
+          <details class="compact-details">
+            <summary>Distance adoptions, exclusions &amp; credits</summary>
+            <p>M<sub>G</sub> = G + 5 − 5 log<sub>10</sub>(d / pc) using adopted distances (geometric posteriors or published SED distance). ASKAP J174508.9−505149, ASKAP J144834−685644, and GPM J071507−114153 are excluded. <a href="docs/PLOTTING_METHODS.md">Methods &amp; provenance</a> · <a href="docs/CMD_REVISION_WEB_R13.md">Distance adoption notes</a>.</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: DATA & GUIDE ==================== -->
+    <section id="view-data" class="view-panel" aria-labelledby="data-heading" hidden>
+      <div class="view-header">
+        <div>
+          <h1 id="data-heading">Data, Guide &amp; Community</h1>
+          <p class="subtitle">Download complete machine-readable tables, load RAWDOG in Python, cite the catalog, or submit a newly discovered system.</p>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/PSR-Jake/RAWDOG/releases/tag/v1.1.0" target="_blank" rel="noopener">v1.1.0 Release on GitHub ↗</a>
+      </div>
+
+      <section class="data-section" aria-labelledby="tables-heading">
+        <h2 id="tables-heading">Core Downloadable Tables</h2>
+        <div class="resource-grid">
+          <article class="resource-card">
+            <div class="resource-top">
+              <h3>Master Systems Table</h3>
+              <span class="meta-tag">59 rows · 43 cols</span>
+            </div>
+            <p>One row per system with coordinates, adopted distances, orbital/spin/recurrence periods, magnetic fields, and multi-wavelength flags.</p>
+            <div class="resource-links">
+              <a download href="data/phase-c-v1/generated/rawdog_systems_core.csv" class="btn btn-secondary btn-sm">Download CSV</a>
+              <a download href="assets/table_coordinates_fk5_j2000.csv" class="quiet-link">FK5/J2000 coords CSV</a>
+            </div>
+          </article>
+
+          <article class="resource-card">
+            <div class="resource-top">
+              <h3>Radio Flux &amp; Luminosities</h3>
+              <span class="meta-tag">354 rows</span>
+            </div>
+            <p>Normalized radio measurements across frequencies with fluxes, upper limits, Lν, νLν, 1 kpc coefficients, and conservative-sample flags.</p>
+            <div class="resource-links">
+              <a download href="data/phase-c-v1/generated/radio_luminosities.csv" class="btn btn-secondary btn-sm">Download CSV</a>
+              <a download href="data/phase-c-v1/generated/radio_analysis_sample.csv" class="quiet-link">Analysis sample CSV</a>
+            </div>
+          </article>
+
+          <article class="resource-card">
+            <div class="resource-top">
+              <h3>Radio Polarization</h3>
+              <span class="meta-tag">628 rows</span>
+            </div>
+            <p>Circular and linear polarization measurements, fractions, handedness/sign conventions, and upper limits linked to radio records.</p>
+            <div class="resource-links">
+              <a download href="data/phase-b-v1/generated/polarization_measurements.csv" class="btn btn-secondary btn-sm">Download CSV</a>
+            </div>
+          </article>
+
+          <article class="resource-card">
+            <div class="resource-top">
+              <h3>X-ray Luminosities</h3>
+              <span class="meta-tag">58 rows</span>
+            </div>
+            <p>Published X-ray luminosities rescaled to adopted distances, energy bands, absorption conventions, spectral models, and direct flux routes.</p>
+            <div class="resource-links">
+              <a download href="data/phase-c-v1/generated/xray_luminosities.csv" class="btn btn-secondary btn-sm">Download CSV</a>
+              <a download href="assets/phase-d-v1/xray_direct_flux_view.csv" class="quiet-link">Direct flux routes CSV</a>
+            </div>
+          </article>
+
+          <article class="resource-card">
+            <div class="resource-top">
+              <h3>Adopted Distances &amp; Evidence</h3>
+              <span class="meta-tag">59 adopted · 672 refs</span>
+            </div>
+            <p>Adopted distance table, full evidence ledger (7,219 records), source aliases, and verified arXiv/ADS/DOI reference manifest.</p>
+            <div class="resource-links">
+              <a download href="data/phase-c-v1/generated/adopted_distances.csv" class="btn btn-secondary btn-sm">Distances CSV</a>
+              <a download href="data/v1.0.4/rawdog_references.csv" class="quiet-link">References CSV</a>
+              <a download href="data/v1.0.4/rawdog_measurements.csv" class="quiet-link">Full ledger CSV</a>
+            </div>
+          </article>
+
+          <article class="resource-card resource-card-accent">
+            <div class="resource-top">
+              <h3>Complete Versioned Archives</h3>
+              <span class="meta-tag">Frozen snapshots</span>
+            </div>
+            <p>Download the complete release bundle or browse all schemas, build scripts, and checksums directly in the GitHub repository.</p>
+            <div class="resource-links">
+              <a download href="data/RAWDOG-v1.0.4.zip" class="btn btn-secondary btn-sm">v1.0.4 Evidence ZIP</a>
+              <a href="https://github.com/PSR-Jake/RAWDOG/tree/main/data" target="_blank" rel="noopener" class="quiet-link">Browse all files on GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="two-col-grid">
+        <article class="card">
+          <div class="card-header">
+            <h2>Quickstart in Python</h2>
+            <button type="button" class="btn btn-secondary btn-sm copy-code-btn" data-copy-target="python-snippet">Copy snippet</button>
+          </div>
+          <p class="muted-sm">Load RAWDOG tables directly from GitHub Pages with <code>pandas</code> or <code>astropy</code> — no manual download needed:</p>
+          <pre class="code-block"><code id="python-snippet">import pandas as pd
+from astropy.coordinates import SkyCoord
+import astropy.units as u
+
+BASE = "https://psr-jake.github.io/RAWDOG/data/phase-c-v1/generated"
+systems = pd.read_csv(f"{BASE}/rawdog_systems_core.csv")
+radio   = pd.read_csv(f"{BASE}/radio_luminosities.csv")
+
+# Cross-match your targets against RAWDOG
+coords = SkyCoord(systems["ra_deg"].values * u.deg,
+                  systems["dec_deg"].values * u.deg, frame="icrs")
+print(f"Loaded {len(systems)} systems and {len(radio)} radio rows.")</code></pre>
+        </article>
+
+        <article class="card" id="data-cite">
+          <div class="card-header">
+            <h2>Cite RAWDOG</h2>
+            <button type="button" class="btn btn-secondary btn-sm copy-code-btn" data-copy-target="bibtex-snippet">Copy BibTeX</button>
+          </div>
+          <p class="citation-plain">Zhao, J. (2026). <em>RAWDOG: RAdio White Dwarf catalOG (v1.1.0)</em>. <a href="https://github.com/PSR-Jake/RAWDOG" target="_blank" rel="noopener">github.com/PSR-Jake/RAWDOG</a>.</p>
+          <pre class="code-block"><code id="bibtex-snippet">@misc{zhao2026rawdog,
+  author       = {Zhao, Jiaqi},
+  title        = {{RAWDOG: RAdio White Dwarf catalOG}},
+  version      = {1.1.0},
+  year         = {2026},
+  publisher    = {GitHub},
+  howpublished = {\url{https://github.com/PSR-Jake/RAWDOG}}
+}</code></pre>
+          <p class="muted-sm">RAWDOG is a literature compilation: please also cite the original papers for the measurements and distances you use. Original catalog data are <a href="LICENSE-CC0">CC0 1.0</a>; software is <a href="LICENSE">MIT</a>. <a href="CITATION.cff">CITATION.cff</a> · <a href="LICENSING.md">Source credits</a>.</p>
+        </article>
+      </div>
+
+      <div class="two-col-grid">
+        <article class="card contribute-card">
+          <h2>Keep RAWDOG Up-to-Date</h2>
+          <p>Found a newly published radio-emitting white dwarf, an updated period/distance, a missing reference, or an error in an entry? Community contributions are very welcome.</p>
+          <div class="contribute-actions">
+            <a class="btn btn-primary" href="https://github.com/PSR-Jake/RAWDOG/issues/new?template=new-system.yml" target="_blank" rel="noopener">Suggest a new system ↗</a>
+            <a class="btn btn-secondary" href="https://github.com/PSR-Jake/RAWDOG/issues/new?template=correction.yml" target="_blank" rel="noopener">Report a correction ↗</a>
+          </div>
+          <p class="muted-sm">Submissions open a structured GitHub issue with fields for name, coordinates, radio detection details, and ADS/arXiv link.</p>
+        </article>
+
+        <article class="card">
+          <h2>Quick Guide &amp; Key Conventions</h2>
+          <ul class="guide-list">
+            <li><strong>Literature-selected sample:</strong> Includes detections, marginal signals, and explicit upper limits; coverage is non-uniform.</li>
+            <li><strong>Overlapping classes:</strong> <code>mCV</code> is a subset of <code>CV</code>; other tags (<code>WD Pulsar</code>, <code>LPT</code>) can overlap without implying a single evolutionary track.</li>
+            <li><strong>Host confidence:</strong> Filled markers (<strong>●</strong>) indicate an established WD host; open markers (<strong>○</strong>) mark inferred or proposed hosts.</li>
+            <li><strong>Distinct clocks:</strong> Orbital (<code>P_orb</code>), WD spin (<code>P_spin</code>), radio recurrence (<code>P_rec</code>), and beat periods are stored separately and never conflated.</li>
+            <li><strong>Coordinates:</strong> Table displays FK5/J2000 sexagesimal for observing convenience; ICRS J2016.0 Gaia positions are retained in the core CSV and sky map.</li>
+          </ul>
+          <div class="doc-links">
+            <a href="docs/USER_GUIDE.md">User Guide</a>
+            <a href="docs/DATA_DICTIONARY.md">Data Dictionary</a>
+            <a href="docs/PLOTTING_METHODS.md">Plotting Methods</a>
+            <a href="docs/TABLE_COORDINATES_FK5_J2000.md">Coordinates</a>
+            <a href="docs/RELEASE_1.1.0.md">Release 1.1.0 Notes</a>
+          </div>
+          <details class="compact-details">
+            <summary>Historical releases &amp; verification archives (v1.0.0 – v1.0.4)</summary>
+            <p class="archive-links">
+              <a download href="data/RAWDOG-v1.0.0.zip">v1.0.0 ZIP</a> ·
+              <a download href="data/RAWDOG-v1.0.1.zip">v1.0.1 ZIP</a> ·
+              <a download href="data/RAWDOG-v1.0.2.zip">v1.0.2 ZIP</a> ·
+              <a download href="data/RAWDOG-v1.0.3.zip">v1.0.3 ZIP</a> ·
+              <a download href="data/RAWDOG-v1.0.4.zip">v1.0.4 ZIP</a> ·
+              <a href="docs/RELEASE_NOTES.md">Full Changelog</a> ·
+              <a href="docs/REPRODUCING.md">Reproducibility</a>
+            </p>
+          </details>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><strong>RAWDOG</strong> v1.1.0 · Curated by Jiaqi Zhao</span>
+      <span class="footer-links">
+        <a href="https://github.com/PSR-Jake/RAWDOG" target="_blank" rel="noopener">GitHub</a>
+        <a href="docs/USER_GUIDE.md">User Guide</a>
+        <a href="LICENSING.md">Licensing</a>
+        <a href="#data-cite" data-tab-link="data" data-scroll-target="data-cite">Cite</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OVER SOURCE SHEET ==================== -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="source-drawer" class="source-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-header">
+      <div class="drawer-header-top">
+        <div class="drawer-title-wrap">
+          <h2 id="drawer-title">Source details</h2>
+          <div id="drawer-badges" class="drawer-badges"></div>
+        </div>
+        <div class="drawer-header-actions">
+          <button type="button" id="drawer-share-btn" class="icon-btn" title="Copy direct link to this source" aria-label="Copy link to source">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12.59 4.59a3 3 0 0 1 4.24 4.24l-2.5 2.5a3 3 0 0 1-4.24 0 .75.75 0 0 1 1.06-1.06 1.5 1.5 0 0 0 2.12 0l2.5-2.5a1.5 1.5 0 0 0-2.12-2.12l-1.1 1.1a.75.75 0 0 1-1.06-1.06l1.1-1.1Zm-5.18 10.82a3 3 0 0 1-4.24-4.24l2.5-2.5a3 3 0 0 1 4.24 0 .75.75 0 0 1-1.06 1.06 1.5 1.5 0 0 0-2.12 0l-2.5 2.5a1.5 1.5 0 1 0 2.12 2.12l1.1-1.1a.75.75 0 0 1 1.06 1.06l-1.1 1.1Z"/></svg>
+          </button>
+          <button type="button" id="drawer-close-btn" class="icon-btn" aria-label="Close source sheet" title="Close (Esc)">×</button>
+        </div>
+      </div>
+      <div id="drawer-coords-bar" class="drawer-coords-bar"></div>
+      <div id="drawer-external-links" class="external-links"></div>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript>
+    <div class="noscript-banner">
+      Interactive catalog search requires JavaScript. You can still download all CSV tables directly from <a href="data/phase-c-v1/generated/rawdog_systems_core.csv">rawdog_systems_core.csv</a> or browse <a href="https://github.com/PSR-Jake/RAWDOG">GitHub</a>.
+    </div>
+  </noscript>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

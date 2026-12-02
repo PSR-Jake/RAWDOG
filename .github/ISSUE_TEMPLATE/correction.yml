@@ -1,0 +1,34 @@
+name: Report a correction or update
+description: Report a typo, updated measurement, broken reference link, or website bug in RAWDOG.
+title: "[Correction] "
+labels: ["catalog-correction"]
+body:
+  - type: input
+    id: system
+    attributes:
+      label: Affected system or page
+      placeholder: e.g. AE Aqr (or Figures / Data & Guide)
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type of issue
+      options:
+        - Updated measurement (period, distance, flux, B-field, etc.)
+        - Classification or host-confidence update
+        - Missing or broken reference link
+        - Typo or unit error
+        - Website UI / bug
+  - type: textarea
+    id: details
+    attributes:
+      label: What should be updated?
+      placeholder: Describe the current value/behavior and the suggested correction.
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: Supporting reference (arXiv / ADS / DOI)
+      placeholder: https://arxiv.org/abs/...

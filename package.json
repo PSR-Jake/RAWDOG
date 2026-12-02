@@ -2,6 +2,7 @@
   "name": "rawdog-catalog",
   "private": true,
   "scripts": {
-    "dev": "python3 scripts/serve_preview.py"
+    "dev": "python3 scripts/serve_preview.py",
+    "check": "node scripts/check_site.mjs"
   }
 }
