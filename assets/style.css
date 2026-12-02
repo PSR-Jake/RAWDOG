@@ -164,7 +164,7 @@ button, input, select {
   flex-shrink: 0;
 }
 .brand:hover { text-decoration: none; opacity: 0.95; }
-.brand img { border-radius: 7px; display: block; }
+.brand img { border-radius: 7px; display: block; object-fit: contain; background: #f2f7fb; }
 .brand-text {
   display: inline-flex;
   align-items: center;
