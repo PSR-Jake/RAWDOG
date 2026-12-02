@@ -64,6 +64,27 @@ class PhaseD(unittest.TestCase):
                 totals[name] += len(data[name])
         self.assertEqual([totals[k] for k in ('radio', 'polarization', 'coordinates', 'xray')], [354, 628, 175, 58])
 
+    def test_askap_j1448_xray_evidence_and_classification(self):
+        sid = 'name:askap-j144834-685644'
+        sys = index(read_json(OUTPUT / 'index.json')['systems'], 'source_id')[sid]
+        self.assertIn('magnetic_cv', ids(sys['classification_labels']))
+        self.assertIn('long_period_radio_transient', ids(sys['classification_labels']))
+        self.assertNotIn('preferred_distance_pc', sys)
+        self.assertEqual(sys['has_xray_data'], 'True')
+        bundle = read_json(OUTPUT / 'sources' / (sys['token'] + '.json'))
+        self.assertFalse(bundle['xray'])
+        evidence = index(bundle['xray_evidence'], 'measurement_id')
+        self.assertEqual(evidence['swift-xrt-16696']['energy_band'], '0.2–10 keV')
+        self.assertEqual(evidence['M07258']['value'], '0.011')
+        fluxes = [row for row in evidence.values() if row['quantity'] == 'Model flux']
+        self.assertEqual(len(fluxes), 12)
+        self.assertEqual({r['observation_id'] for r in fluxes}, {'0953011101'})
+        self.assertEqual({r['energy_band'] for r in fluxes}, {'Unspecified'})
+        self.assertEqual(Counter(r['absorption'] for r in fluxes), {'absorbed': 6, 'unabsorbed': 6})
+        self.assertEqual(evidence['mo26-xray-1kpc']['normalization_distance_pc'], '1000')
+        download = index(read_csv(OUTPUT / 'askap_j1448_xray_measurements.csv'), 'measurement_id')
+        self.assertEqual({mid: {k: v for k, v in r.items() if v} for mid, r in download.items()}, evidence)
+
     def test_conservative_and_coefficient_invariants(self):
         rows = read_json(OUTPUT / 'radio.json')
         selection = [r for r in rows if r.get('recommended_group_representative') == 'True']

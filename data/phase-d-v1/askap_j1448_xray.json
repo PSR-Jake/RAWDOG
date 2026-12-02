@@ -1,0 +1,48 @@
+{
+  "source_id": "name:askap-j144834-685644",
+  "published_count_rates": [
+    {
+      "measurement_id": "swift-xrt-16696",
+      "quantity": "Count rate",
+      "value": "0.0015",
+      "error_minus": "0.0006",
+      "error_plus": "0.0006",
+      "unit": "count s⁻¹",
+      "instrument": "Swift XRT",
+      "epoch": "2024-07-09 to 2024-07-11",
+      "observation_id": "Swift target 16696",
+      "energy_band": "0.2–10 keV",
+      "context": "3σ detection; 12 counts in 8 ks",
+      "reference_key": "Anumarlapudi+25",
+      "evidence_location": "§2.2.1 and Appendix A.2"
+    },
+    {
+      "measurement_id": "M07258",
+      "quantity": "Count rate",
+      "instrument": "XMM-Newton EPIC-pn",
+      "epoch": "2024-07-31",
+      "observation_id": "0953011101",
+      "energy_band": "0.2–12 keV",
+      "context": "98 ± 13 counts; 9.7 ks net pn exposure",
+      "evidence_location": "§2.2.2 and Appendix A.3"
+    }
+  ],
+  "model_flux_measurement_ids": [
+    "M07259", "M07260", "M07261", "M07262", "M07263", "M07264",
+    "M07265", "M07266", "M07267", "M07268", "M07269", "M07270"
+  ],
+  "published_normalization": {
+    "measurement_id": "mo26-xray-1kpc",
+    "quantity": "Luminosity at 1 kpc",
+    "value": "3e30",
+    "unit": "erg s⁻¹",
+    "instrument": "XMM-Newton EPIC-pn",
+    "epoch": "2024-07-31",
+    "observation_id": "0953011101",
+    "energy_band": "Unspecified",
+    "context": "Approximate isotropic-equivalent luminosity from the same unabsorbed XMM-Newton fluxes, scaled as (d / 1 kpc)²",
+    "reference_key": "Mo+26_ASKAPJ1448",
+    "evidence_location": "§4.1",
+    "normalization_distance_pc": "1000"
+  }
+}

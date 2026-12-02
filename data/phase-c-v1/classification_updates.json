@@ -1,0 +1,8 @@
+{
+  "name:askap-j144834-685644": {
+    "catalog_class_code": "magnetic_cv",
+    "classification_labels": "cataclysmic_variable; magnetic_cv; long_period_transient; long_period_radio_transient",
+    "magnetic_subclass_or_status": "Confirmed CV; magnetic interpretation favored; candidate polar; possible period bouncer",
+    "reference_keys": ["Anumarlapudi+25", "Mo+26_ASKAPJ1448"]
+  }
+}

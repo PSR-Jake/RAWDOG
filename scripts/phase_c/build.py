@@ -78,6 +78,10 @@ def products():
     radio_rows, alternatives, images, relationships = radio.products(
         radio_b, measurements, preferred, evidence, read_json(PHASE_C / 'image_policy.json'))
     xray_rows = xray.products(xray_b, preferred, measurements, read_json(PHASE_C / 'xray_policy.json'))
+    for sid, update in read_json(PHASE_C / 'classification_updates.json').items():
+        source = next(row for row in sources if row['source_id'] == sid)
+        for field in ('catalog_class_code', 'classification_labels', 'magnetic_subclass_or_status'):
+            source[field] = update[field]
     systems, aliases = core.products(sources, preferred, coordinates, radio_rows, xray_rows, pol, ledger)
     programs, links = surveys.products(radio_rows, index(radio_rows, 'radio_record_id'),
                                        measurements, read_json(PHASE_C / 'survey_programs.json'))

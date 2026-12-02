@@ -1,3 +1,7 @@
+# RWDCat website · ASKAP J144834−685644 · 2026-12-02
+
+The live catalog tags ASKAP J144834−685644 as mCV and LPT. Optical spectroscopy establishes the CV classification and supports a candidate polar interpretation. Source details and a companion CSV expose the Swift XRT and XMM-Newton EPIC-pn count rates, all twelve Table 4 model flux estimates from one XMM spectrum, and the approximate X-ray luminosity normalized to 1 kpc. The flux integration band is unspecified in Table 4. The source has no adopted distance, so its normalized luminosity is excluded from the adopted-distance comparison. [Anumarlapudi et al. (2025), §§2.2.1–2.2.2 and Table 4](https://doi.org/10.1093/mnras/staf1227) · [Mo et al. (2026), §4.1](https://doi.org/10.1093/mnras/stag2088)
+
 # RWDCat website · 2026-12-02 · catalog v1.1.0
 
 [Measurement and quickstart revision](https://github.com/PSR-Jake/rwdcat/commit/802b3ca). Source sheets distinguish publication detection status, catalog evidence and censoring, and display normalized flux ranges and image peaks in their respective units. The Radio detection filter accepts explicit publication detections or catalog detection labels. Reported flux alone is insufficient. Four systems enter because their marginal catalog signals also carry explicit publication detections (Cas 1, FL Cet, HS0922+1333 and Hya 1). The selection increases from 48 to 52 systems; none leave. The Python example preserves Gaia IDs and coordinate epochs. The download card counts systems with adopted distances.

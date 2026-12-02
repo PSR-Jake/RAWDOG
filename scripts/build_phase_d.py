@@ -86,6 +86,32 @@ def direct_route(row):
             'absorption_evidence': row['evidence_location'] if unabsorbed else ''}
 
 
+def askap_j1448_xray(ledger):
+    review = read_json(ROOT / 'data/phase-d-v1/askap_j1448_xray.json')
+    source_id = review['source_id']
+
+    def ledger_values(measurement_id, parameter):
+        row = ledger[measurement_id]
+        if row['source_id'] != source_id or row['parameter'] != parameter:
+            raise ValueError(f'Unexpected evidence row {measurement_id}')
+        return {**project(row, 'measurement_id error_minus error_plus reference_key'),
+                'value': row['value_numeric']}
+
+    swift, xmm = review['published_count_rates']
+    rows = [swift, {**xmm, **ledger_values(xmm['measurement_id'], 'xray_count_rate'), 'unit': 'count s⁻¹'}]
+    for measurement_id in review['model_flux_measurement_ids']:
+        model, absorption = ledger[measurement_id]['method'].rsplit(' ', 1)
+        rows.append({
+            **ledger_values(measurement_id, 'xray_model_flux'),
+            'quantity': 'Model flux', 'unit': 'erg cm⁻² s⁻¹', 'instrument': xmm['instrument'],
+            'epoch': xmm['epoch'], 'observation_id': xmm['observation_id'],
+            'energy_band': 'Unspecified', 'context': model.removeprefix('XSPEC '),
+            'absorption': absorption, 'evidence_location': 'Table 4',
+        })
+    rows.append(review['published_normalization'])
+    return source_id, [{'source_id': source_id, **row} for row in rows]
+
+
 def products():
     b = PHASE / 'generated'
     c = PHASE_C / 'generated'
@@ -114,6 +140,7 @@ def products():
     }
     observations = index(read_csv(b / 'radio_observations_preview.csv'), 'observation_id')
     ledger = index(read_csv(BASELINE / 'rawdog_measurements.csv'), 'measurement_id')
+    xray_evidence_source, xray_evidence = askap_j1448_xray(ledger)
     corrections = read_csv(b / 'correction_register.csv')
     dr2_ids = dr2.provenance()
     excluded_members = {row['audit_source_id']: row['related_member_source_id']
@@ -162,6 +189,7 @@ def products():
         'xray.json': json_bytes([{**project(row, XRAY_FIELDS), **quantities(row, ('at_adopted_',))} for row in xray]),
         'xray-direct.json': json_bytes([project(row, DIRECT_FIELDS) for row in direct]),
         'xray_direct_flux_view.csv': csv_bytes(direct),
+        'askap_j1448_xray_measurements.csv': csv_bytes(xray_evidence),
     }
     grouped = {name: group_by(rows, 'source_id') for name, rows in {
         'radio': radio, 'polarization': pol, 'xray': xray, 'direct': direct,
@@ -171,6 +199,8 @@ def products():
     for sid, token in tokens.items():
         bundle = {name: groups[sid] for name, groups in grouped.items()}
         bundle['adopted_distance'] = published[sid]
+        if sid == xray_evidence_source:
+            bundle['xray_evidence'] = xray_evidence
         bundle['search_alias_provenance'] = [r for r in supplemental_aliases if r['source_id'] == sid]
         bundle['distance_evidence'] = distance[sid]
         bundle['radio_normalized'] = {r['radio_record_id']: normalized[r['radio_record_id']] for r in bundle['radio']

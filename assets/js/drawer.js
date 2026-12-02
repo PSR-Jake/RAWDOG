@@ -243,6 +243,26 @@ function renderXrayTable(records, refLinks, globalRefs, record) {
   </table></div>`;
 }
 
+function renderXrayEvidence(records, refLinks, globalRefs) {
+  const rows = records.map(r => {
+    const errors = !present(r.error_minus) || !present(r.error_plus) ? ''
+      : r.error_minus === r.error_plus ? ` ± ${formatSci(r.error_plus)}`
+        : ` <span>+${formatSci(r.error_plus)} / −${formatSci(r.error_minus)}</span>`;
+    return `<tr id="science-xray-${esc(r.measurement_id)}" tabindex="-1">
+      <td>${esc(r.quantity)}<span class="sub-val">${esc(r.instrument)} · ${esc(r.epoch)}</span></td>
+      <td class="mono">${r.normalization_distance_pc ? '≈ ' : ''}${formatSci(r.value)}${errors}<span class="sub-val">${esc(r.unit)}</span></td>
+      <td>${esc(r.energy_band)}</td>
+      <td>${esc([r.context, r.absorption].filter(Boolean).join(' · '))}</td>
+      <td>${renderRefLink(r.reference_key, refLinks, globalRefs)}<span class="sub-val">${esc(r.evidence_location)}</span></td>
+    </tr>`;
+  }).join('');
+  return `<p class="muted-sm">The XMM-Newton model fluxes fit one spectrum. The paper does not specify their integration band. The 1 kpc luminosity is a published normalization.</p>
+    <div class="mini-table-wrap"><table class="mini-table">
+      <thead><tr><th>Measurement</th><th>Value</th><th>Band</th><th>Context</th><th>Ref</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>`;
+}
+
 export function createDrawer({ globalRefs, onCopy, onClose }) {
   const backdrop = document.getElementById('drawer-backdrop');
   const drawer = document.getElementById('source-drawer');
@@ -317,6 +337,7 @@ export function createDrawer({ globalRefs, onCopy, onClose }) {
       const hasExtraRadio = consCount > 0 && consCount < radioRecords.length;
       const polRecords = science.polarization || [];
       const xrayRecords = science.xray || [];
+      const xrayEvidence = science.xray_evidence || [];
       const refs = evidence.references || [];
       const issues = evidence.issues || [];
       const measurements = evidence.measurements || [];
@@ -360,6 +381,7 @@ export function createDrawer({ globalRefs, onCopy, onClose }) {
 
         <section class="drawer-section">
           <h3>Key Physical Parameters</h3>
+          ${sys.magnetic_subclass_or_status ? `<p class="muted-sm">${esc(sys.magnetic_subclass_or_status)}</p>` : ''}
           ${buildPhysicalParams(sys, evidence.summary || {})}
         </section>
 
@@ -372,8 +394,9 @@ export function createDrawer({ globalRefs, onCopy, onClose }) {
         </section>
 
         <section class="drawer-section">
-          <h3>X-ray Measurements (${xrayRecords.filter((r) => r.availability !== 'unavailable').length})</h3>
-          ${renderXrayTable(xrayRecords, refLinks, globalRefs, record)}
+          <h3>X-ray Measurements (${xrayRecords.filter((r) => r.availability !== 'unavailable').length + xrayEvidence.length})</h3>
+          ${xrayEvidence.length ? renderXrayEvidence(xrayEvidence, refLinks, globalRefs) : ''}
+          ${xrayEvidence.length && !xrayRecords.length ? '' : renderXrayTable(xrayRecords, refLinks, globalRefs, record)}
         </section>
 
         <section class="drawer-section">
