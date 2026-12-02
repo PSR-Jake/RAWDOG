@@ -159,7 +159,7 @@ function buildPhysicalParams(sys, summary = {}) {
   return items.length ? `<div class="param-grid">${items.join('')}</div>` : '<p class="muted-sm">No adopted physical parameters listed.</p>';
 }
 
-function renderRadioTable(records, refLinks, globalRefs, showAll = false) {
+export function renderRadioTable(records, refLinks, globalRefs, showAll = false) {
   if (!records.length) return '<p class="muted-sm">No normalized radio records available.</p>';
   const cons = records.filter((r) => r.recommended_group_representative === 'True');
   const shown = showAll || !cons.length ? records : cons;
@@ -170,20 +170,15 @@ function renderRadioTable(records, refLinks, globalRefs, showAll = false) {
       : present(r.frequency_low_ghz) && present(r.frequency_high_ghz)
         ? `${formatCompactNumber(r.frequency_low_ghz)}–${formatCompactNumber(r.frequency_high_ghz)} GHz`
         : '—';
-    const isUL = r.censoring === 'upper_limit';
-    const evClass = (r.rawdog_evidence_class || '').toLowerCase();
-    const statusPill = isUL
-      ? '<span class="mini-pill pill-ul">Upper limit</span>'
-      : evClass.includes('marginal')
-        ? '<span class="mini-pill pill-ul">Marginal</span>'
-        : '<span class="mini-pill pill-det">Detection</span>';
     const refKey = r.primary_reference_key || splitList(r.reference_keys)[0];
     const ep = r.time_iso || r.epoch_text || r.original_epoch_or_state || '—';
 
     return `<tr>
       <td class="mono">${fStr}</td>
       <td class="mono">${formatRadioFlux(r)}</td>
-      <td>${statusPill}</td>
+      <td>${esc(prettyLabel(r.publication_detection_status || 'unknown'))}</td>
+      <td>${esc(r.rawdog_evidence_class || 'Unclassified')}</td>
+      <td>${esc(prettyLabel(r.censoring || 'unknown'))}</td>
       <td class="mono">${formatRadioLnu(r)}</td>
       <td>${esc(ep.length > 42 ? ep.slice(0, 41) + '…' : ep)}</td>
       <td>${renderRefLink(refKey, refLinks, globalRefs)}</td>
@@ -191,7 +186,7 @@ function renderRadioTable(records, refLinks, globalRefs, showAll = false) {
   }).join('');
 
   return `<div class="mini-table-wrap"><table class="mini-table">
-    <thead><tr><th>Freq</th><th>Flux / Peak</th><th>Status</th><th>Lν (erg s⁻¹ Hz⁻¹)</th><th>Epoch / State</th><th>Ref</th></tr></thead>
+    <thead><tr><th>Freq</th><th>Flux / Peak</th><th>Publication status</th><th>Catalog evidence</th><th>Bound</th><th>Lν (erg s⁻¹ Hz⁻¹)</th><th>Epoch / State</th><th>Ref</th></tr></thead>
     <tbody>${rows}</tbody>
   </table></div>`;
 }
@@ -310,7 +305,11 @@ export function createDrawer({ globalRefs, onCopy, onClose }) {
       if (seq !== openSeq) return;
 
       const aliases = (sys.aliases || []).filter((a) => a && a !== sys.source_name);
-      const radioRecords = science.radio || [];
+      const radioRecords = (science.radio || []).map((row) => ({
+        ...science.radio_normalized?.[row.radio_record_id],
+        ...row,
+        image: science.image?.[row.radio_record_id],
+      }));
       const consCount = radioRecords.filter((r) => r.recommended_group_representative === 'True').length;
       const hasExtraRadio = consCount > 0 && consCount < radioRecords.length;
       const polRecords = science.polarization || [];

@@ -12,7 +12,11 @@ let catalogPromise = null;
 let refLinksPromise = null;
 const detailCache = new Map();
 
-function summarizeRadio(records, radioLabels = []) {
+function catalogDetection(label) {
+  return ['reported detection; significance not harmonized', 'secure reported detection'].includes(label);
+}
+
+export function summarizeRadio(records, radioLabels = []) {
   const freqs = [];
   let hasDetection = false;
   let hasUpperLimit = false;
@@ -39,7 +43,8 @@ function summarizeRadio(records, radioLabels = []) {
       hasUpperLimit = true;
     } else if (ev.includes('marginal')) {
       hasMarginal = true;
-    } else if (r.publication_detection_status === 'detection' || ev.includes('detection') || ev.includes('flux')) {
+    }
+    if (r.publication_detection_status === 'detection' || catalogDetection(ev)) {
       hasDetection = true;
     }
   }
@@ -49,7 +54,7 @@ function summarizeRadio(records, radioLabels = []) {
     const l = lbl.toLowerCase();
     if (l.includes('upper limit')) hasUpperLimit = true;
     else if (l.includes('marginal')) hasMarginal = true;
-    else if (l.includes('detection') || l.includes('flux')) hasDetection = true;
+    else if (catalogDetection(l)) hasDetection = true;
   }
 
   // Pick a representative uncensored L_nu (preferring highest-confidence / middle-band / max uncensored)

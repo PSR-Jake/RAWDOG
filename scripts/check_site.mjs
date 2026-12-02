@@ -96,3 +96,27 @@ const cff = fs.readFileSync(path.join(root, 'CITATION.cff'), 'utf8');
 assert.equal(/rawdog/i.test(cff), false, 'Found stray RAWDOG branding in CITATION.cff');
 
 console.log(`PASS: coords, cone search, formatting, 59 source bundles, CSV export, RWDCat branding, and ${refs.filter((r) => !/^https?:/.test(r)).length} local HTML asset links verified.`);
+
+// Exercise the same normalized records used by the source drawer.
+const { renderRadioTable } = await import('../assets/js/drawer.js');
+const { summarizeRadio } = await import('../assets/js/data.js');
+const checkedRows = new Map();
+for (const sys of index.systems) {
+  const bundle = JSON.parse(fs.readFileSync(path.join(root, 'assets/phase-d-v1/sources', sys.token + '.json')));
+  for (const row of bundle.radio) {
+    const id = row.radio_record_id;
+    checkedRows.set(id, { ...bundle.radio_normalized[id], ...row, image: bundle.image[id] });
+  }
+}
+for (const [id, patterns] of [
+  ['M03003', [/3,000–5,000 µJy/, /Unknown/, /Unclassified/, /Uncensored/]],
+  ['M06850', [/&gt; 1,100 µJy/, /Lower limit/]],
+  ['M04481', [/&lt; 30.00 µJy beam⁻¹/, /Upper limit/]],
+  ['R0002', [/Marginal reported signal/, /Detection/]],
+  ['R0044', [/Secure reported detection/, /Detection/]],
+]) {
+  const html = renderRadioTable([checkedRows.get(id)], {}, {});
+  for (const pattern of patterns) assert.match(html, pattern);
+}
+assert.equal(summarizeRadio([], ['Reported flux; significance not harmonized']).hasDetection, false);
+assert.equal(summarizeRadio([checkedRows.get('R0002')]).hasDetection, true);

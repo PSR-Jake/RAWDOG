@@ -116,7 +116,7 @@
           <span class="pill-sep" aria-hidden="true"></span>
           <div class="pill-group" role="group" aria-label="Host and data flags">
             <button type="button" class="pill" data-toggle-filter="established">Established WD</button>
-            <button type="button" class="pill" data-toggle-filter="radioDet">Radio detection</button>
+            <button type="button" class="pill" title="Requires an explicit published detection or a secure/reported catalog detection. Reported flux alone does not qualify." data-toggle-filter="radioDet">Radio detection</button>
             <button type="button" class="pill" data-toggle-filter="xray">X-ray</button>
             <button type="button" class="pill" data-toggle-filter="pol">Polarization</button>
           </div>
@@ -364,7 +364,7 @@
           <article class="resource-card">
             <div class="resource-top">
               <h3>Adopted Distances &amp; Evidence</h3>
-              <span class="meta-tag">59 adopted · 672 refs</span>
+              <span class="meta-tag"><span id="distance-count">59 systems · 51 adopted distances</span></span>
             </div>
             <p>Adopted distance table, full evidence ledger (7,219 records), source aliases, and verified arXiv/ADS/DOI reference manifest.</p>
             <div class="resource-links">
@@ -400,12 +400,15 @@ from astropy.coordinates import SkyCoord
 import astropy.units as u
 
 BASE = "https://psr-jake.github.io/rwdcat/data/phase-c-v1/generated"
-systems = pd.read_csv(f"{BASE}/rawdog_systems_core.csv")
+systems = pd.read_csv(f"{BASE}/rawdog_systems_core.csv", dtype={"gaia_dr3_id": "string"})
 radio   = pd.read_csv(f"{BASE}/radio_luminosities.csv")
 
 # Cross-match your targets against RWDCat
-coords = SkyCoord(systems["ra_deg"].values * u.deg,
-                  systems["dec_deg"].values * u.deg, frame="icrs")
+# Inspect the coordinate provenance separately for sources with other frames.
+icrs = systems.loc[systems["coordinate_frame"].eq("ICRS")]
+from astropy.time import Time
+coords = SkyCoord(icrs["ra_deg"].values * u.deg, icrs["dec_deg"].values * u.deg,
+                  frame="icrs", obstime=Time(icrs["coordinate_epoch"].tolist(), format="jyear_str"))
 print(f"Loaded {len(systems)} systems and {len(radio)} radio rows.")</code></pre>
         </article>
 

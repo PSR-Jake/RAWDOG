@@ -620,6 +620,9 @@ async function init() {
     catalog = await loadCatalog();
     document.getElementById('header-stat').textContent = `${catalog.systems.length} systems`;
 
+    const withDistance = catalog.systems.filter((s) => s.distancePc !== null).length;
+    document.getElementById('distance-count').textContent = `${catalog.systems.length} systems · ${withDistance} adopted distances`;
+
     drawer = createDrawer({
       globalRefs: catalog.references,
       onCopy: copyText,

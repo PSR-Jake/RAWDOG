@@ -1,3 +1,7 @@
+# RWDCat website · 2026-12-02 · catalog v1.1.0
+
+Source sheets distinguish publication detection status, catalog evidence and censoring, and display normalized flux ranges and image peaks in their respective units. The Radio detection filter accepts explicit publication detections or catalog detection labels. Reported flux alone is insufficient. Four systems enter because their marginal catalog signals also carry explicit publication detections (Cas 1, FL Cet, HS0922+1333 and Hya 1). The selection increases from 48 to 52 systems; none leave. The Python example preserves Gaia IDs and coordinate epochs. The download card counts systems with adopted distances.
+
 # Website web r26 — 2026-11-26
 
 Symbol fill now tracks white dwarf host confidence across the catalogue table, sky map, and Gaia CMD. ASKAP J144834−685644 and ASKAP J174508.9−505149 have filled triangles because their hosts are established. GLEAM-X J0704−37 and ILT J1101+5521 have open triangles because their hosts are inferred. Subclass qualifications remain in source details. This is a presentation revision of catalog v1.0.4.
