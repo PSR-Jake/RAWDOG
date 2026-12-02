@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" width="96" height="96" alt="RWDCat white-dwarf star and radio waves logo">
+  <img src="assets/logo.svg" width="96" height="96" alt="RWDCat: playful cat batting a radio-emitting white dwarf">
 </p>
 
 <h1 align="center">RWDCat</h1>

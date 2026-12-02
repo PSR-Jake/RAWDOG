@@ -1,22 +1,62 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
-  <title id="title">RWDCat: Radio White Dwarf Catalog</title>
+  <title id="title">RWDCat: playful cat batting a radio-emitting white dwarf</title>
   <defs>
     <radialGradient id="wd-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="45%" stop-color="#9ad8f8" stop-opacity="0.55"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#7ac9f2" stop-opacity="0.58"/>
       <stop offset="100%" stop-color="#7ac9f2" stop-opacity="0"/>
     </radialGradient>
   </defs>
+
+  <!-- Midnight-navy badge -->
   <rect width="128" height="128" rx="26" fill="#11263a"/>
-  <!-- Subtle dipolar / radio wave arcs -->
-  <path d="M 38 40 A 34 34 0 0 0 38 88" fill="none" stroke="#7ac9f2" stroke-width="4.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 24 28 A 52 52 0 0 0 24 100" fill="none" stroke="#7ac9f2" stroke-width="4" stroke-linecap="round" opacity="0.32"/>
-  <path d="M 90 40 A 34 34 0 0 1 90 88" fill="none" stroke="#7ac9f2" stroke-width="4.5" stroke-linecap="round" opacity="0.55"/>
-  <path d="M 104 28 A 52 52 0 0 1 104 100" fill="none" stroke="#7ac9f2" stroke-width="4" stroke-linecap="round" opacity="0.32"/>
-  <!-- Soft halo around the white dwarf -->
-  <circle cx="64" cy="64" r="28" fill="url(#wd-glow)"/>
-  <!-- Crisp four-point star diffraction spikes -->
-  <path d="M 64 26 L 67 58 L 96 64 L 67 70 L 64 102 L 61 70 L 32 64 L 61 58 Z" fill="#e6f5fe"/>
-  <!-- Bright white dwarf core -->
-  <circle cx="64" cy="64" r="10.5" fill="#ffffff"/>
+
+  <!-- Concentric icy-cyan radio waves radiating from the white dwarf -->
+  <path d="M 81 20 A 19 19 0 0 1 112 45" fill="none" stroke="#7ac9f2" stroke-width="3.4" stroke-linecap="round" opacity="0.78"/>
+  <path d="M 77 14 A 26.5 26.5 0 0 1 118 49" fill="none" stroke="#7ac9f2" stroke-width="2.8" stroke-linecap="round" opacity="0.42"/>
+
+  <!-- Glowing radio-emitting white dwarf -->
+  <circle cx="94" cy="38" r="22" fill="url(#wd-glow)"/>
+  <path d="M 94 23 L 96.4 35.6 L 109 38 L 96.4 40.4 L 94 53 L 91.6 40.4 L 79 38 L 91.6 35.6 Z" fill="#eaf7ff"/>
+  <circle cx="94" cy="38" r="6.2" fill="#ffffff"/>
+
+  <!-- Playful curled cat tail on the left -->
+  <path d="M 38 98 C 19 96, 15 76, 22 63 C 26 56, 33 56, 32 63" fill="none" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/>
+
+  <!-- Graceful sitting cat silhouette leaning playfully toward the white dwarf -->
+  <path d="
+    M 39 105
+    C 29 96, 29 75, 39 60
+    C 43 54, 50 52, 57 54
+    C 64 56, 67 64, 67 74
+    C 67 84, 67 94, 71 101
+    C 72.5 104, 70.5 106, 66 106
+    L 44 106
+    C 41 106, 40 106, 39 105 Z
+  " fill="#ffffff"/>
+
+  <!-- Cat head tilted slightly upward with soft-tipped pointed ears -->
+  <path d="
+    M 41 53
+    C 38 45, 39 37, 42 31
+    Q 43 22, 46 24
+    L 52 30
+    C 55 29, 58 29, 61 30
+    L 67 24
+    Q 70 22, 70 32
+    C 74 37, 74 45, 70 51
+    C 67 56, 61 59, 54 59
+    C 48 59, 43 57, 41 53 Z
+  " fill="#ffffff"/>
+
+  <!-- Subtle dark inner-ear notch + eye looking up at the star -->
+  <circle cx="62.5" cy="42.5" r="2.6" fill="#11263a"/>
+  <circle cx="63.3" cy="41.7" r="0.85" fill="#7ac9f2"/>
+
+  <!-- Raised right paw playfully batting right at the white dwarf -->
+  <path d="M 61 65 C 71 62, 78 56, 82 48" fill="none" stroke="#ffffff" stroke-width="8.5" stroke-linecap="round"/>
+
+  <!-- Front-left paw bracing playfully forward on the ground -->
+  <path d="M 64 78 C 72 82, 76 92, 76 102" fill="none" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/>
+  <ellipse cx="77.5" cy="103" rx="5.5" ry="3.3" fill="#ffffff"/>
 </svg>
