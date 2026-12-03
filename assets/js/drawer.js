@@ -5,6 +5,7 @@ import { formatRA, formatDec, formatCoordPairAscii } from './coords.js';
 import {
   esc, present, numOrNull, splitList, formatSci, formatCompactNumber,
   formatUnit, prettyLabel, symbolMarkup, classTagsHtml,
+  formatSubclassStatus, formatSpectralModel,
 } from './format.js';
 
 const COPY_SVG = `<svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M6 3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1v-1.5H6a.5.5 0 0 1-.5-.5V5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 .5.5v1H13V5a2 2 0 0 0-2-2H6Zm3 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h5a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H9Zm-.5 2a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-.5.5H9a.5.5 0 0 1-.5-.5V9Z"/></svg>`;
@@ -60,7 +61,17 @@ function formatRadioLnu(r) {
   return '—';
 }
 
-function formatXrayLum(r) {
+function pubSubLabel(r) {
+  const dist = present(r.published_distance_pc)
+    ? `at ${formatCompactNumber(r.published_distance_pc)} pc (published)`
+    : 'published';
+  if (r.original_representation === 'log10' && present(r.original_value)) {
+    return `${dist} · log₁₀ ${r.original_value}`;
+  }
+  return dist;
+}
+
+export function formatXrayLum(r) {
   if (r.availability === 'unavailable') return 'Unavailable';
   const prefix = r.censoring === 'upper_limit' ? '&lt; ' : r.censoring === 'lower_limit' ? '&gt; ' : '';
   if (present(r.at_adopted_value_erg_s)) return `${prefix}${formatSci(r.at_adopted_value_erg_s)}`;
@@ -74,8 +85,19 @@ function formatXrayLum(r) {
       .map((v) => `&lt; ${formatSci(v)}`)
       .join(' / ');
   }
+  const sub = pubSubLabel(r);
+  if (present(r.value)) {
+    return `${prefix}${formatSci(r.value)}<span class="sub-val">${esc(sub)}</span>`;
+  }
+  if (present(r.limit_value)) {
+    return `&lt; ${formatSci(r.limit_value)}<span class="sub-val">${esc(sub)}</span>`;
+  }
+  if (present(r.range_low) && present(r.range_high)) {
+    return `${formatSci(r.range_low)}–${formatSci(r.range_high)}<span class="sub-val">${esc(sub)}</span>`;
+  }
   if (present(r.original_value)) {
-    return `${prefix}${formatSci(r.original_value)}<span class="sub-val">${esc(r.published_distance_pc ? `at ${r.published_distance_pc} pc` : 'published')}</span>`;
+    const unit = present(r.original_unit) ? ` ${esc(formatUnit(r.original_unit))}` : '';
+    return `${prefix}${esc(r.original_value)}${unit}<span class="sub-val">${esc(sub)}</span>`;
   }
   return esc(r.original_text || '—');
 }
@@ -139,9 +161,22 @@ function buildPhysicalParams(sys, summary = {}) {
     add('Adopted distance', `${formatCompactNumber(sys.distancePc)} pc`, note);
   }
 
-  if (sys.porbH !== null) add('Orbital period (P_orb)', `${formatCompactNumber(sys.porbH)} h`, `${(sys.porbH * 60).toFixed(1)} min`);
-  if (sys.pspinS !== null) add('WD spin period (P_spin)', `${formatCompactNumber(sys.pspinS)} s`, sys.pspinS >= 120 ? `${(sys.pspinS / 60).toFixed(2)} min` : '');
-  if (sys.precS !== null) add('Radio recurrence (P_rec)', `${formatCompactNumber(sys.precS)} s`, sys.precS >= 120 ? `${(sys.precS / 60).toFixed(2)} min` : '');
+  if (sys.porbH !== null) {
+    const porbParts = [`${(sys.porbH * 60).toFixed(1)} min`];
+    if (sys.orbital_period_provenance === 'inferred_from_spin_synchronism') porbParts.push('inferred from spin synchronism');
+    else if (sys.orbital_period_provenance === 'adopted_after_reanalysis') porbParts.push('TESS preferred; spin/beat under review');
+    add('Orbital period (P_orb)', `${formatCompactNumber(sys.porbH)} h`, porbParts.join(' · '));
+  }
+  if (sys.pspinS !== null) {
+    const spinParts = sys.pspinS >= 120 ? [`${(sys.pspinS / 60).toFixed(2)} min`] : [];
+    if (sys.wd_spin_period_provenance === 'inferred_from_orbit_synchronism') spinParts.push('inferred from orbit synchronism');
+    add('WD spin period (P_spin)', `${formatCompactNumber(sys.pspinS)} s`, spinParts.join(' · '));
+  }
+  if (sys.precS !== null) {
+    const recParts = sys.precS >= 120 ? [`${(sys.precS / 60).toFixed(2)} min`] : [];
+    if (sys.source_name === 'ILT J1101+5521') recParts.push('barycentric (Rodriguez+26)');
+    add('Radio recurrence (P_rec)', `${formatCompactNumber(sys.precS)} s`, recParts.join(' · '));
+  }
   if (sys.pbeatS !== null) add('Spin–orbit beat period', `${formatCompactNumber(sys.pbeatS)} s`);
 
   if (present(summary.preferred_wd_mass_msun)) add('WD mass', `${formatCompactNumber(summary.preferred_wd_mass_msun)} M☉`);
@@ -159,6 +194,86 @@ function buildPhysicalParams(sys, summary = {}) {
   return items.length ? `<div class="param-grid">${items.join('')}</div>` : '<p class="muted-sm">No adopted physical parameters listed.</p>';
 }
 
+const OPTICAL_POL_IDS = new Set([
+  'M07049', 'M07050', 'M05436', 'M07151', 'M00562', 'M00563', 'M04066', 'M04067', 'M05771',
+]);
+
+function polWaveband(r) {
+  if (r.waveband === 'optical') return 'Optical';
+  if (r.waveband === 'radio') return 'Radio';
+  if (OPTICAL_POL_IDS.has(r.record_id) || /\boptical\b|^min$|^cycles day-1$/i.test(r.original_unit || '')) {
+    return 'Optical';
+  }
+  return 'Radio';
+}
+
+function formatPolError(r, scale) {
+  if (!present(r.error_minus) || !present(r.error_plus)) return '';
+  const em = Number(r.error_minus) * scale;
+  const ep = Number(r.error_plus) * scale;
+  if (!Number.isFinite(em) || !Number.isFinite(ep)) return '';
+  if (Math.abs(em - ep) <= 1e-12) return ` ± ${formatCompactNumber(ep)}`;
+  return ` +${formatCompactNumber(ep)}/−${formatCompactNumber(em)}`;
+}
+
+function formatPolValue(r) {
+  const prefix = r.censoring === 'upper_limit' ? '&lt; ' : r.censoring === 'lower_limit' ? '&gt; ' : '';
+  const v = present(r.limit_value) ? r.limit_value : present(r.value) ? r.value : null;
+  const sigma = present(r.limit_sigma) ? ` (${formatCompactNumber(r.limit_sigma)}σ)` : '';
+  if (r.unit === '1') {
+    if (v !== null) {
+      const main = `${prefix}${formatCompactNumber(Number(v) * 100)}%${formatPolError(r, 100)}${esc(sigma)}`;
+      const note = r.record_id === 'M07050' && present(r.original_text)
+        ? `<span class="sub-val">${esc(r.original_text)}</span>`
+        : '';
+      return `${main}${note}`;
+    }
+    if (present(r.range_low) && present(r.range_high)) {
+      return `${formatCompactNumber(Number(r.range_low) * 100)}–${formatCompactNumber(Number(r.range_high) * 100)}%`;
+    }
+  }
+  if (v !== null) {
+    const unit = present(r.unit) ? ` ${esc(formatUnit(r.unit))}` : '';
+    return `${prefix}${formatCompactNumber(v)}${formatPolError(r, 1)}${unit}${esc(sigma)}`;
+  }
+  if (present(r.range_low) && present(r.range_high)) {
+    const unit = present(r.unit) ? ` ${esc(formatUnit(r.unit))}` : '';
+    return `${formatCompactNumber(r.range_low)}–${formatCompactNumber(r.range_high)}${unit}`;
+  }
+  if (present(r.original_text)) {
+    const rawUnit = r.original_unit === 'percent' ? '%' : formatUnit(r.original_unit);
+    const hasUnitHint = rawUnit && (
+      r.original_text.toLowerCase().includes(rawUnit.toLowerCase()) ||
+      (rawUnit === '%' && /\bpercent\b|%/i.test(r.original_text)) ||
+      (/\boptical polarization percent\b/i.test(r.original_unit || '') && /\bpercent\b|%/i.test(r.original_text))
+    );
+    const unitSuffix = rawUnit && !hasUnitHint && !/search outcome|qualitative variability/i.test(rawUnit)
+      ? ` (${rawUnit})`
+      : '';
+    return `${esc(r.original_text)}${esc(unitSuffix)}`;
+  }
+  if (['min', 'cycles day-1'].includes(r.original_unit) && present(r.original_value)) {
+    const err = present(r.original_error_plus) ? ` ± ${r.original_error_plus}` : '';
+    return `${esc(r.original_value)}${esc(err)} ${esc(r.original_unit)} <span class="sub-val">modulation clock</span>`;
+  }
+  if (present(r.original_unit)) return esc(formatUnit(r.original_unit));
+  return '—';
+}
+
+export function shouldDefaultShowAllRadio(records) {
+  const cons = records.filter((r) => r.recommended_group_representative === 'True');
+  if (!cons.length || cons.length === records.length) return false;
+  const consAllUL = cons.every((r) => r.censoring === 'upper_limit');
+  const hiddenHasDet = records.some((r) =>
+    r.recommended_group_representative !== 'True' && (
+      r.publication_detection_status === 'detection' ||
+      ['reported detection; significance not harmonized', 'secure reported detection']
+        .includes((r.rawdog_evidence_class || '').toLowerCase())
+    )
+  );
+  return consAllUL && hiddenHasDet;
+}
+
 export function renderRadioTable(records, refLinks, globalRefs, showAll = false) {
   if (!records.length) return '<p class="muted-sm">No normalized radio records available.</p>';
   const cons = records.filter((r) => r.recommended_group_representative === 'True');
@@ -169,7 +284,9 @@ export function renderRadioTable(records, refLinks, globalRefs, showAll = false)
       ? `${formatCompactNumber(r.frequency_ghz)} GHz`
       : present(r.frequency_low_ghz) && present(r.frequency_high_ghz)
         ? `${formatCompactNumber(r.frequency_low_ghz)}–${formatCompactNumber(r.frequency_high_ghz)} GHz`
-        : '—';
+        : present(r.frequency_original_text)
+          ? esc(r.frequency_original_text)
+          : '—';
     const refKey = r.primary_reference_key || splitList(r.reference_keys)[0];
     const ep = r.time_iso || r.epoch_text || r.original_epoch_or_state || '—';
 
@@ -191,37 +308,43 @@ export function renderRadioTable(records, refLinks, globalRefs, showAll = false)
   </table></div>`;
 }
 
-function renderPolTable(records, refLinks, globalRefs, record) {
+export function renderPolTable(records, refLinks, globalRefs, record) {
   const valid = records.filter((r) => r.availability !== 'unavailable');
-  if (!valid.length) return '<p class="muted-sm">No radio polarization measurements recorded.</p>';
-  const expanded = valid.slice(25).some(r => record === `science-pol-${r.record_id}`);
+  if (!valid.length) return '<p class="muted-sm">No polarization measurements recorded.</p>';
+  const expanded = valid.slice(25).some((r) => record === `science-pol-${r.record_id}`);
   const rows = (expanded ? valid : valid.slice(0, 25)).map((r) => {
-    const prefix = r.censoring === 'upper_limit' ? '&lt; ' : r.censoring === 'lower_limit' ? '&gt; ' : '';
-    const v = present(r.limit_value) ? r.limit_value : present(r.value) ? r.value : null;
-    const valStr = v !== null
-      ? `${prefix}${formatCompactNumber(v)} ${esc(formatUnit(r.unit === '1' ? '' : r.unit))}`.trim()
-      : present(r.range_low) && present(r.range_high)
-        ? `${formatCompactNumber(r.range_low)}–${formatCompactNumber(r.range_high)} ${esc(formatUnit(r.unit === '1' ? '' : r.unit))}`
-        : esc(r.original_text || '—');
-    const kind = [prettyLabel(r.observable), r.polarization_component, r.stokes_or_correlation].filter(Boolean).join(' · ');
-    const fStr = present(r.frequency_reference_ghz) ? `${formatCompactNumber(r.frequency_reference_ghz)} GHz` : '—';
+    const wb = polWaveband(r);
+    const valStr = formatPolValue(r);
+    const comp = r.polarization_component && r.polarization_component !== 'unspecified' ? r.polarization_component : '';
+    const kind = [prettyLabel(r.observable), comp, r.stokes_or_correlation].filter(Boolean).join(' · ');
+    const fStr = present(r.frequency_reference_ghz)
+      ? `${formatCompactNumber(r.frequency_reference_ghz)} GHz`
+      : present(r.frequency_low_ghz) && present(r.frequency_high_ghz)
+        ? `${formatCompactNumber(r.frequency_low_ghz)}–${formatCompactNumber(r.frequency_high_ghz)} GHz`
+        : present(r.frequency_original_text)
+          ? esc(r.frequency_original_text)
+          : '—';
+    const signHand = r.handedness
+      ? r.handedness
+      : (r.sign_representation && r.sign_representation !== 'unspecified' ? prettyLabel(r.sign_representation) : '—');
     const refKey = splitList(r.reference_keys)[0];
     return `<tr id="science-pol-${esc(r.record_id)}" tabindex="-1">
+      <td><span class="mini-pill ${wb === 'Optical' ? 'pill-ul' : 'pill-muted'}">${wb}</span></td>
       <td>${esc(kind)}</td>
       <td class="mono">${valStr}</td>
       <td class="mono">${fStr}</td>
-      <td>${esc(r.handedness || r.sign_representation || '—')}</td>
+      <td>${esc(signHand)}</td>
       <td>${renderRefLink(refKey, refLinks, globalRefs)}</td>
     </tr>`;
   }).join('');
   const extra = !expanded && valid.length > 25 ? `<p class="muted-sm">Showing 25 of ${valid.length} polarization records. Download full polarization CSV in Data &amp; Guide.</p>` : '';
   return `<div class="mini-table-wrap"><table class="mini-table">
-    <thead><tr><th>Observable</th><th>Value</th><th>Freq</th><th>Sign / Hand</th><th>Ref</th></tr></thead>
+    <thead><tr><th>Band</th><th>Observable</th><th>Value</th><th>Freq</th><th>Sign / Hand</th><th>Ref</th></tr></thead>
     <tbody>${rows}</tbody>
   </table></div>${extra}`;
 }
 
-function renderXrayTable(records, refLinks, globalRefs, record) {
+export function renderXrayTable(records, refLinks, globalRefs, record) {
   const valid = records.filter((r) => r.availability !== 'unavailable' || record === `science-xray-${r.measurement_id}`);
   if (!valid.length) return '<p class="muted-sm">No X-ray luminosity records available.</p>';
   const rows = valid.map((r) => {
@@ -229,7 +352,9 @@ function renderXrayTable(records, refLinks, globalRefs, record) {
       ? `${formatCompactNumber(r.energy_low_kev)}–${formatCompactNumber(r.energy_high_kev)} keV`
       : prettyLabel(r.energy_type);
     const refKey = splitList(r.reference_keys)[0];
-    const model = [r.spectral_model, prettyLabel(r.absorption_convention)].filter((x) => x && x !== 'Unknown' && x !== '—').join(' · ') || '—';
+    const model = [formatSpectralModel(r.spectral_model), prettyLabel(r.absorption_convention)]
+      .filter((x) => x && x !== 'Unknown' && x !== '—')
+      .join(' · ') || '—';
     return `<tr id="science-xray-${esc(r.measurement_id)}" tabindex="-1">
       <td class="mono">${formatXrayLum(r)}</td>
       <td class="mono">${esc(band)}</td>
@@ -241,6 +366,87 @@ function renderXrayTable(records, refLinks, globalRefs, record) {
     <thead><tr><th>L_X (erg s⁻¹)</th><th>Band</th><th>Model / Abs.</th><th>Ref</th></tr></thead>
     <tbody>${rows}</tbody>
   </table></div>`;
+}
+
+export function formatCoordsBar(sys) {
+  const j2000Display = `${formatRA(sys.raJ2000, 2)} ${formatDec(sys.decJ2000, 1)}`;
+  const j2000Dec = sys.raJ2000 !== null && sys.decJ2000 !== null
+    ? `(${sys.raJ2000.toFixed(4)}°, ${sys.decJ2000.toFixed(4)}°)`
+    : '';
+  const posEpoch = sys.coordMeta?.position_epoch || '';
+  let tableEpochNote = '';
+  if (posEpoch.includes('J2016.0')) tableEpochNote = ' · ep. J2016.0';
+  else if (posEpoch.toLowerCase().includes('no astrometric reference epoch')) tableEpochNote = ' · ep. unspecified';
+
+  let nativeHtml = '';
+  if (sys.raIcrs !== null && sys.decIcrs !== null) {
+    let nativeLabel = 'Native';
+    if (sys.coordinate_frame === 'ICRS') {
+      nativeLabel = present(sys.coordinate_epoch) ? `ICRS ${sys.coordinate_epoch}` : 'ICRS';
+    } else if (sys.coordinate_frame === 'published_radio_frame_unspecified') {
+      nativeLabel = 'Published radio (epoch unspecified)';
+    } else if (present(sys.coordinate_frame)) {
+      nativeLabel = `${prettyLabel(sys.coordinate_frame)}${present(sys.coordinate_epoch) ? ` ${sys.coordinate_epoch}` : ''}`;
+    }
+    nativeHtml = `<span class="mono muted-sm" style="margin:0" title="Native catalog position (${esc(nativeLabel)})">${esc(nativeLabel)}: ${sys.raIcrs.toFixed(4)}°, ${sys.decIcrs.toFixed(4)}°</span>`;
+  }
+
+  const glgb = sys.gl !== null && sys.gb !== null ? `l=${sys.gl.toFixed(2)}°, b=${sys.gb.toFixed(2)}°` : '';
+  return `
+    <span class="mono" title="FK5 J2000 equatorial position">J2000${esc(tableEpochNote)}: <strong>${esc(j2000Display)}</strong>${j2000Dec ? ` <span class="muted-sm">${esc(j2000Dec)}</span>` : ''}</span>
+    <button type="button" class="copy-mini" id="drawer-copy-j2000" title="Copy J2000 coordinates" aria-label="Copy J2000 coordinates">${COPY_SVG}</button>
+    ${nativeHtml}
+    ${glgb ? `<span class="mono muted-sm" style="margin:0">${esc(glgb)}</span>` : ''}
+  `;
+}
+
+export function groupReferences(refs, refLinks, globalRefs) {
+  const groups = [];
+  const byIdentity = new Map();
+  for (const r of refs) {
+    const doi = (r.doi || '').trim().toLowerCase();
+    const bib = (r.ads_bibcode || '').trim();
+    const shortCitation = (r.short_citation || r.full_citation || '').trim();
+    const url = refUrl(r.key, refLinks, globalRefs, r);
+
+    let group = null;
+    if (doi) {
+      const existing = byIdentity.get(`doi:${doi}`);
+      if (existing && (!bib || !existing.bib || existing.bib === bib)) {
+        group = existing;
+      }
+    }
+    if (group) {
+      if (!group.keys.includes(r.key)) group.keys.push(r.key);
+      if (!group.bib && bib) group.bib = bib;
+      if (!group.url && url) group.url = url;
+    } else {
+      group = {
+        primary: r,
+        keys: [r.key],
+        bib,
+        doi: (r.doi || '').trim(),
+        url,
+        shortCitation,
+        disambiguator: '',
+      };
+      groups.push(group);
+      if (doi && !byIdentity.has(`doi:${doi}`)) byIdentity.set(`doi:${doi}`, group);
+    }
+  }
+
+  const citationCounts = new Map();
+  for (const g of groups) {
+    if (g.shortCitation) {
+      citationCounts.set(g.shortCitation, (citationCounts.get(g.shortCitation) || 0) + 1);
+    }
+  }
+  for (const g of groups) {
+    if (g.shortCitation && citationCounts.get(g.shortCitation) > 1) {
+      g.disambiguator = g.bib || (g.doi ? `doi:${g.doi}` : g.primary.key);
+    }
+  }
+  return groups;
 }
 
 function renderXrayEvidence(records, refLinks, globalRefs) {
@@ -309,14 +515,7 @@ export function createDrawer({ globalRefs, onCopy, onClose }) {
     badgesEl.innerHTML = `${classTagsHtml(sys)}<span class="mini-pill ${hostClass}">${esc(hostLabel)}</span>`;
 
     const j2000Ascii = formatCoordPairAscii(sys.raJ2000, sys.decJ2000, 2, 1);
-    const j2000Display = `${formatRA(sys.raJ2000, 2)} ${formatDec(sys.decJ2000, 1)}`;
-    const glgb = sys.gl !== null && sys.gb !== null ? `l=${sys.gl.toFixed(2)}°, b=${sys.gb.toFixed(2)}°` : '';
-    coordsEl.innerHTML = `
-      <span class="mono" title="FK5 J2000 equatorial position">J2000: <strong>${esc(j2000Display)}</strong></span>
-      <button type="button" class="copy-mini" id="drawer-copy-j2000" title="Copy J2000 coordinates" aria-label="Copy J2000 coordinates">${COPY_SVG}</button>
-      ${sys.raIcrs !== null ? `<span class="mono muted-sm" style="margin:0" title="ICRS decimal degrees">(${sys.raIcrs.toFixed(4)}°, ${sys.decIcrs.toFixed(4)}°)</span>` : ''}
-      ${glgb ? `<span class="mono muted-sm" style="margin:0">${esc(glgb)}</span>` : ''}
-    `;
+    coordsEl.innerHTML = formatCoordsBar(sys);
     document.getElementById('drawer-copy-j2000')?.addEventListener('click', () => onCopy(j2000Ascii, 'J2000 coordinates copied'));
 
     extEl.innerHTML = buildExternalLinks(sys);
@@ -355,13 +554,32 @@ export function createDrawer({ globalRefs, onCopy, onClose }) {
       const issues = evidence.issues || [];
       const measurements = evidence.measurements || [];
       const altDist = science.alternatives || [];
+      const supplementalEvidence = science.supplemental_evidence || [];
+      const supplementalHtml = supplementalEvidence.length
+        ? `<section class="drawer-section">
+            <h3>Curated Notes &amp; Supplemental Evidence (${supplementalEvidence.length})</h3>
+            ${supplementalEvidence.map((item) => `
+              <div class="issue-card">
+                <strong>${esc(item.category)}: ${esc(item.title)}</strong>
+                <p>${esc(item.summary)}</p>
+                ${item.citation ? `<p class="muted-sm" style="margin:.25rem 0 0">${item.url && /^https?:\/\//i.test(item.url)
+                  ? `<a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.citation)} ↗</a>`
+                  : esc(item.citation)}</p>` : ''}
+              </div>`).join('')}
+          </section>`
+        : '';
 
-      const refsHtml = refs.length
-        ? `<ol class="ref-list">${refs.map((r) => {
-            const url = refUrl(r.key, refLinks, globalRefs, r);
+      const groupedRefs = groupReferences(refs, refLinks, globalRefs);
+      const refsHtml = groupedRefs.length
+        ? `<ol class="ref-list">${groupedRefs.map((g) => {
+            const r = g.primary;
+            const keyLink = g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(r.key)} ↗</a>` : esc(r.key);
+            const alsoKeys = g.keys.length > 1
+              ? ` <span class="ref-meta">(also: ${g.keys.slice(1).map((k) => esc(k)).join(', ')})</span>`
+              : '';
             const arx = refLinks?.[r.key]?.arxiv_id ? ` · arXiv:${refLinks[r.key].arxiv_id}` : '';
-            const title = r.short_citation || r.full_citation || '';
-            return `<li><span class="ref-key">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(r.key)} ↗</a>` : esc(r.key)}</span>${title ? ` — ${esc(title)}` : ''}${arx ? `<span class="ref-meta">${esc(arx)}</span>` : ''}</li>`;
+            const disambig = g.disambiguator ? `<span class="ref-meta"> · ${esc(g.disambiguator)}</span>` : '';
+            return `<li><span class="ref-key">${keyLink}</span>${alsoKeys}${g.shortCitation ? ` — ${esc(g.shortCitation)}` : ''}${disambig}${arx ? `<span class="ref-meta">${esc(arx)}</span>` : ''}</li>`;
           }).join('')}</ol>`
         : '<p class="muted-sm">No reference list bundled for this source.</p>';
 
@@ -389,21 +607,26 @@ export function createDrawer({ globalRefs, onCopy, onClose }) {
           </details>`
         : '';
 
+      let showingAllRadio = shouldDefaultShowAllRadio(radioRecords);
+      const radioToggleLabel = (all) => (all
+        ? `Show ${consCount} conservative record${consCount === 1 ? '' : 's'}`
+        : `Show all ${radioRecords.length} records (showing ${consCount} conservative)`);
+
       bodyEl.innerHTML = `
         ${aliases.length ? `<p class="aliases-line"><strong>Also known as:</strong> ${esc(aliases.join(' · '))}</p>` : ''}
 
         <section class="drawer-section">
           <h3>Key Physical Parameters</h3>
-          ${sys.magnetic_subclass_or_status ? `<p class="muted-sm">${esc(sys.magnetic_subclass_or_status)}</p>` : ''}
+          ${sys.magnetic_subclass_or_status ? `<p class="muted-sm">${esc(formatSubclassStatus(sys.magnetic_subclass_or_status))}</p>` : ''}
           ${buildPhysicalParams(sys, evidence.summary || {})}
         </section>
 
         <section class="drawer-section">
           <h3>
             <span>Radio Measurements (${radioRecords.length})</span>
-            ${hasExtraRadio ? `<button type="button" class="link-btn" id="toggle-all-radio">Show all ${radioRecords.length} records (showing ${consCount} conservative)</button>` : ''}
+            ${hasExtraRadio ? `<button type="button" class="link-btn" id="toggle-all-radio">${radioToggleLabel(showingAllRadio)}</button>` : ''}
           </h3>
-          <div id="drawer-radio-wrap">${renderRadioTable(radioRecords, refLinks, globalRefs, false)}</div>
+          <div id="drawer-radio-wrap">${renderRadioTable(radioRecords, refLinks, globalRefs, showingAllRadio)}</div>
         </section>
 
         <section class="drawer-section">
@@ -413,12 +636,14 @@ export function createDrawer({ globalRefs, onCopy, onClose }) {
         </section>
 
         <section class="drawer-section">
-          <h3>Radio Polarization (${polRecords.filter((r) => r.availability !== 'unavailable').length})</h3>
+          <h3>Polarization (${polRecords.filter((r) => r.availability !== 'unavailable').length})</h3>
           ${renderPolTable(polRecords, refLinks, globalRefs, record)}
         </section>
 
+        ${supplementalHtml}
+
         <section class="drawer-section">
-          <h3>References (${refs.length + publicationCorrections.length})</h3>
+          <h3>References (${groupedRefs.length + publicationCorrections.length})</h3>
           ${publicationCorrectionsHtml}
           ${refsHtml}
         </section>
@@ -438,14 +663,11 @@ export function createDrawer({ globalRefs, onCopy, onClose }) {
         </details>
       `;
 
-      let showingAllRadio = false;
       const toggleRadioBtn = document.getElementById('toggle-all-radio');
       toggleRadioBtn?.addEventListener('click', () => {
         showingAllRadio = !showingAllRadio;
         document.getElementById('drawer-radio-wrap').innerHTML = renderRadioTable(radioRecords, refLinks, globalRefs, showingAllRadio);
-        toggleRadioBtn.textContent = showingAllRadio
-          ? `Show ${consCount} conservative records`
-          : `Show all ${radioRecords.length} records (showing ${consCount} conservative)`;
+        toggleRadioBtn.textContent = radioToggleLabel(showingAllRadio);
       });
 
       if (record) {

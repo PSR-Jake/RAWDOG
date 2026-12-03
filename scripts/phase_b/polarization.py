@@ -8,6 +8,9 @@ from .observation_metadata import ledger_frequency, temporal_fields
 STOKES = re.compile(r'(?:^|_)stokes_?(rr|ll|[vqu])(?:_|$)', re.I)
 CORRELATION = re.compile(r'(?:^|_)(rr|ll)_stokes(?:_|$)', re.I)
 HANDEDNESS = re.compile(r'\b(RCP|LCP)\b', re.I)
+OPTICAL_POL_IDS = {
+    'M07049', 'M07050', 'M05436', 'M07151', 'M00562', 'M00563', 'M04066', 'M04067', 'M05771',
+}
 
 
 def polarization_records(row):
@@ -63,11 +66,19 @@ def polarization_records(row):
         limit = num.get('upper_bound', '') or num.get('value', '')
     if censoring == 'lower_limit':
         limit = num.get('lower_bound', '') or num.get('value', '')
+    waveband = (
+        'optical'
+        if row['measurement_id'] in OPTICAL_POL_IDS
+        or 'optical' in parameter
+        or 'optical' in unit.lower()
+        else 'radio'
+    )
     base = {
         **fields, **ledger_frequency(row), **temporal_fields(
             row['epoch_or_state'], row['reference_key'], row['location']
         ),
-        'record_id': row['measurement_id'], 'observable': observable, 'polarization_component': component,
+        'record_id': row['measurement_id'], 'observable': observable, 'waveband': waveband,
+        'polarization_component': component,
         'stokes_or_correlation': stokes, 'handedness': handedness[0].upper() if handedness else '',
         'sign_representation': sense if fraction else 'unspecified',
         'sign_convention': sign_convention if (fraction or stokes == 'V') else '',
@@ -80,6 +91,14 @@ def polarization_records(row):
         'limit_sigma': limit_sigma(row['limit_type'] + ' ' + row['uncertainty_convention'])
         if censoring != 'none' else '',
     }
+    if row['measurement_id'] == 'M07050':
+        # Qualitative "a few percent at most" must remain context rather than a hard <3% bound.
+        base.update(
+            observable='polarization_context', waveband='optical',
+            censoring='none', unit='', value='', range_low='', range_high='',
+            limit_value='', limit_sigma='', availability='text_only',
+        )
+        return [base]
     if row['measurement_id'] == 'M04363':
         # Methods give three pulse-specific limits in a single ledger value.
         return [

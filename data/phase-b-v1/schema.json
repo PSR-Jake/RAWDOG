@@ -166,6 +166,7 @@
         "emission_state",
         "record_id",
         "observable",
+        "waveband",
         "polarization_component",
         "stokes_or_correlation",
         "handedness",
@@ -1084,6 +1085,15 @@
         "polarized_flux_density",
         "handedness",
         "polarization_context"
+      ]
+    },
+    "waveband": {
+      "type": "string",
+      "description": "Observing waveband of the polarization record.",
+      "enum": [
+        "radio",
+        "optical",
+        "unspecified"
       ]
     },
     "statistic": {

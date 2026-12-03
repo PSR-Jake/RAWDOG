@@ -374,6 +374,29 @@
           "nullable": true,
           "unit": "s"
         },
+        "preferred_spin_orbit_beat_period_s": {
+          "type": "number",
+          "nullable": true,
+          "unit": "s"
+        },
+        "orbital_period_provenance": {
+          "type": "string",
+          "nullable": true,
+          "values": [
+            "measured",
+            "adopted_after_reanalysis",
+            "inferred_from_spin_synchronism",
+            "conditional_evidence_only"
+          ]
+        },
+        "wd_spin_period_provenance": {
+          "type": "string",
+          "nullable": true,
+          "values": [
+            "measured",
+            "inferred_from_orbit_synchronism"
+          ]
+        },
         "preferred_radio_recurrence_period_s": {
           "type": "number",
           "nullable": true,

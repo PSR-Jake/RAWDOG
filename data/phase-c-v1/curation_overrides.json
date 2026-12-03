@@ -1,0 +1,66 @@
+{
+  "clock_overrides": {
+    "gaia-dr3:4611319954072608384": {
+      "preferred_orbital_period_h": 4.84584,
+      "orbital_period_provenance": "adopted_after_reanalysis",
+      "note": "V1323 Her: Bruch+24 TESS Table 3 (0.20191(2) d = 4.84584 ± 0.00048 h; Dağ+26 consistent) adopted over legacy 2.670 h; spin/beat sideband closure remains under review."
+    },
+    "gaia-dr3:5719598950133755392": {
+      "preferred_orbital_period_h": 1.6739238144,
+      "orbital_period_provenance": "measured",
+      "note": "VV Pup: Howell+06 / Walker+65 optical eclipse ephemeris (M05321)."
+    },
+    "gaia-dr3:855784912471554176": {
+      "preferred_radio_recurrence_period_s": 7531.1699,
+      "note": "ILT J1101+5521: Rodriguez+26 barycentric timing solution (M04307); 0.6169 s frame discrepancy with de Ruiter+25 retained in provenance."
+    },
+    "gaia-dr3:4112610784274894208": {
+      "orbital_period_provenance": "conditional_evidence_only",
+      "note": "V2400 Oph: no direct measured orbit; 3.4157 h orbit is inferred conditionally from spin (927.7 s) and beat (1003.4 s)."
+    },
+    "gaia-dr3:5041907811522399488": {
+      "orbital_period_provenance": "inferred_from_spin_synchronism",
+      "wd_spin_period_provenance": "measured",
+      "note": "EQ Cet: polarimetric WD spin period measured directly; orbital period inferred under synchronism."
+    },
+    "gaia-dr3:594162958230409088": {
+      "wd_spin_period_provenance": "inferred_from_orbit_synchronism",
+      "note": "HS0922+1333: WD spin period inferred from measured orbital period under synchronism."
+    },
+    "gaia-dr3:1099223590090176896": {
+      "wd_spin_period_provenance": "inferred_from_orbit_synchronism",
+      "note": "LW Cam: WD spin period inferred from measured orbital period under synchronism."
+    },
+    "gaia-dr3:5084805635638179584": {
+      "wd_spin_period_provenance": "inferred_from_orbit_synchronism",
+      "note": "UZ For: WD spin period inferred from measured orbital period under synchronism."
+    }
+  },
+  "field_removals": {
+    "preferred_wd_polar_field_mg": [
+      "gaia-dr3:6050296829033196032"
+    ],
+    "preferred_radio_emission_region_field_gauss": [
+      "gaia-dr3:1374430388449392000",
+      "gaia-dr3:107522105369340800",
+      "gaia-dr3:558935743846455296",
+      "gaia-dr3:5099482805904892288",
+      "gaia-dr3:2507796391561705728",
+      "gaia-dr3:583340808875713280",
+      "gaia-dr3:6231616192056505984",
+      "gaia-dr3:1099223590090176896",
+      "gaia-dr3:1597621426298361216",
+      "gaia-dr3:1203639265875666304",
+      "gaia-dr3:1833014187092198912",
+      "gaia-dr3:3393408546234335488",
+      "gaia-dr3:5084805635638179584",
+      "gaia-dr3:1347851790791563136",
+      "gaia-dr3:6179636986011888512",
+      "gaia-dr3:4611319954072608384",
+      "gaia-dr3:4193346037615507968",
+      "gaia-dr3:2725143108496515840",
+      "gaia-dr3:4266547566124966912",
+      "gaia-dr3:5719598950133755392"
+    ]
+  }
+}

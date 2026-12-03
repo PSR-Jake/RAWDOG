@@ -63,12 +63,12 @@ def radio_context(row, ledger):
                 3, 'nominal_covered_band_center', 'Ridder+25_QSVir', '§2 and Table 2, VLA S band')
         else:
             frequency_text = re.sub(r'\d+(?:\.\d+)?\s*[-–−]\s*\d+(?:\.\d+)?\s*GHz', '', method + ' ' + epoch)
-            matches = set(re.findall(r'(?<![\d.])(\d+(?:\.\d+)?)\s*GHz\b', frequency_text))
+            matches = set(re.findall(r'(?<![\d.])(\d+(?:\.\d+)?)[\s-]*GHz\b', frequency_text))
             if len(matches) == 1 and 'feature centered' not in epoch and 'bandwidth' not in frequency_text.lower():
                 ref, reference_type, provenance, location = (
                     matches.pop(), 'stated_observing_frequency', primary['reference_key'], primary['location'])
     scope, statistic = row['scope'], row['statistic']
-    if rid in ('R0077', 'R0078') or statistic == 'individual_pulse_peak':
+    if rid in ('R0077', 'R0078', 'R0079') or statistic == 'individual_pulse_peak':
         category = 'pulse'
     elif statistic.startswith('maximum_'):
         category = 'maximum_pulse'
@@ -265,9 +265,12 @@ def products(phase_b_radio, ledger, distances, distance_evidence, image_config):
         base = {
             **related, 'radio_record_id': rid, 'observation_id': row.get('observation_id'), 'source_name': row['source_name'],
             'eligibility_status': status, 'eligibility_reason': reason,
-            'observable': row['observable'], 'statistic': row['statistic'], 'scope': row['scope'],
+            'observable': row['observable'],
+            'statistic': 'unspecified' if rid == 'R0079' else row['statistic'],
+            'scope': 'pulse_ensemble' if rid == 'R0079' else row['scope'],
             'rawdog_evidence_class': row.get('rawdog_evidence_class', ''),
             'publication_detection_status': 'non_detection' if rid in ('M06021', 'M06286', 'M04481')
+            else 'detection' if rid == 'R0079'
             else row['publication_detection_status'],
             'reference_keys': row['reference_keys'], 'evidence_location': row['evidence_location'],
             'censoring': row['censoring'], 'limit_sigma': row['limit_sigma'],

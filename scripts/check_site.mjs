@@ -11,7 +11,10 @@ import {
   formatDec,
   formatSeparation,
 } from '../assets/js/coords.js';
-import { selectedCSV, displayClasses, formatSci } from '../assets/js/format.js';
+import {
+  selectedCSV, displayClasses, formatSci,
+  formatSubclassStatus, classTagsHtml,
+} from '../assets/js/format.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -98,11 +101,16 @@ assert.equal(/rawdog/i.test(cff), false, 'Found stray RAWDOG branding in CITATIO
 console.log(`PASS: coords, cone search, formatting, 59 source bundles, CSV export, RWDCat branding, and ${refs.filter((r) => !/^https?:/.test(r)).length} local HTML asset links verified.`);
 
 // Exercise the same normalized records used by the source drawer.
-const { renderRadioTable } = await import('../assets/js/drawer.js');
+const {
+  renderRadioTable, formatXrayLum, renderXrayTable, renderPolTable,
+  shouldDefaultShowAllRadio, formatCoordsBar, groupReferences,
+} = await import('../assets/js/drawer.js');
 const { summarizeRadio } = await import('../assets/js/data.js');
 const checkedRows = new Map();
+const byToken = new Map();
 for (const sys of index.systems) {
   const bundle = JSON.parse(fs.readFileSync(path.join(root, 'assets/phase-d-v1/sources', sys.token + '.json')));
+  byToken.set(sys.token, bundle);
   for (const row of bundle.radio) {
     const id = row.radio_record_id;
     checkedRows.set(id, { ...bundle.radio_normalized[id], ...row, image: bundle.image[id] });
@@ -114,6 +122,7 @@ for (const [id, patterns] of [
   ['M04481', [/&lt; 30.00 µJy beam⁻¹/, /Upper limit/]],
   ['R0002', [/Marginal reported signal/, /Detection/]],
   ['R0044', [/Secure reported detection/, /Detection/]],
+  ['R0028', [/K \(~18-22; exact setup not listed\)/]],
 ]) {
   const html = renderRadioTable([checkedRows.get(id)], {}, {});
   for (const pattern of patterns) assert.match(html, pattern);
@@ -121,7 +130,97 @@ for (const [id, patterns] of [
 assert.equal(summarizeRadio([], ['Reported flux; significance not harmonized']).hasDetection, false);
 assert.equal(summarizeRadio([checkedRows.get('R0002')]).hasDetection, true);
 
-const { limitMarker, PRESETS } = await import('../assets/js/figures.js');
+// N01: X-ray fallback uses normalized erg/s values and preserves scale/log provenance
+const j1912Sys = index.systems.find((s) => s.source_name === 'J191213.72-441045.1');
+const v341Sys = index.systems.find((s) => s.source_name === 'V341 Ara');
+const j1912Xray = byToken.get(j1912Sys.token).xray.find((r) => r.measurement_id === 'M07159');
+const v341Xray = byToken.get(v341Sys.token).xray.find((r) => r.measurement_id === 'M06586');
+assert.ok(j1912Xray.at_adopted_value_erg_s, 'J1912 X-ray should now have adopted-distance luminosity');
+const j1912Fallback = formatXrayLum({ ...j1912Xray, at_adopted_value_erg_s: '' });
+assert.match(j1912Fallback, /1\.4 × 10<sup>30<\/sup>/);
+assert.match(j1912Fallback, /237(?:\.0)? pc/);
+const v341LumHtml = formatXrayLum(v341Xray);
+assert.match(v341LumHtml, /7\.9 × 10<sup>32<\/sup>/);
+assert.match(v341LumHtml, /log₁₀ 32\.9/);
+const unnormFallback = formatXrayLum({ original_value: '1.4', original_unit: '10^30 erg s-1', censoring: 'none' });
+assert.match(unnormFallback, /1\.4 10\^30 erg s⁻¹/);
+
+// A10-01 & A10-02: No raw enum leakage for subclass status or X-ray spectral models
+assert.equal(formatSubclassStatus('non_magnetic_cv'), 'Non-magnetic CV');
+const ixVelSys = index.systems.find((s) => s.source_name === 'IX Vel');
+const qsVirSys = index.systems.find((s) => s.source_name === 'QS Vir');
+const ixTags = classTagsHtml(ixVelSys);
+assert.match(ixTags, /Non-magnetic CV/);
+assert.doesNotMatch(ixTags, /non_magnetic_cv/);
+const arScoSys = index.systems.find((s) => s.source_name === 'AR Sco');
+const arScoXrayHtml = renderXrayTable(byToken.get(arScoSys.token).xray, {}, {});
+assert.doesNotMatch(arScoXrayHtml, /power_law/);
+
+// A01-01, A01-02, A10-03, N06: Polarization waveband, %, uncertainties, bands, and clean enums
+const arScoPolRows = byToken.get(arScoSys.token).polarization;
+const arScoM07050 = arScoPolRows.find((r) => r.record_id === 'M07050');
+assert.equal(arScoM07050.observable, 'polarization_context');
+assert.equal(arScoM07050.availability, 'text_only');
+assert.equal(arScoM07050.waveband, 'optical');
+assert.ok(!arScoM07050.limit_value);
+const arScoPolHtml = renderPolTable(arScoPolRows, {}, {});
+assert.match(arScoPolHtml, /Optical/);
+assert.match(arScoPolHtml, /Radio/);
+assert.match(arScoPolHtml, /40\.00%/);
+assert.match(arScoPolHtml, /&lt; 1\.00%/);
+assert.match(arScoPolHtml, /a few percent at most/);
+assert.doesNotMatch(arScoPolHtml, /&lt; 3\.00%/);
+assert.match(arScoPolHtml, /0 to approximately -30; strongest near orbital phase 0\.8 \(%\)/);
+assert.doesNotMatch(arScoPolHtml, /signed_as_reported/);
+assert.doesNotMatch(arScoPolHtml, />unspecified</i);
+const twoEndPolHtml = renderPolTable([{
+  record_id: 'TEST_POL_BAND',
+  observable: 'polarization_fraction',
+  polarization_component: 'circular',
+  stokes_or_correlation: 'V',
+  censoring: 'none',
+  value: '0.12',
+  error_minus: '0.02',
+  error_plus: '0.02',
+  unit: '1',
+  frequency_low_ghz: '4.5',
+  frequency_high_ghz: '6.5',
+  sign_representation: 'signed_as_reported',
+  reference_keys: 'Test+26',
+}], {}, {});
+assert.match(twoEndPolHtml, /12\.00% ± 2\.00/);
+assert.match(twoEndPolHtml, /4\.50–6\.50 GHz/);
+assert.match(twoEndPolHtml, /Signed/);
+
+// A04-02: GLEAM-X defaults to showing all radio records so pulse detection is visible
+const gleamSys = index.systems.find((s) => s.source_name === 'GLEAM-X J0704-37');
+assert.equal(shouldDefaultShowAllRadio(byToken.get(gleamSys.token).radio), true);
+assert.equal(shouldDefaultShowAllRadio(byToken.get(qsVirSys.token).radio), false);
+
+// A13-05 & A13-06: Deduplicate identical DOI/bibcode refs and disambiguate colliding short citations
+const her1Sys = index.systems.find((s) => s.source_name === 'Her 1');
+const her1Ev = JSON.parse(fs.readFileSync(path.join(root, 'assets/sources', her1Sys.token + '.json'), 'utf8'));
+const her1Grouped = groupReferences(her1Ev.references, {}, index.references);
+const barrett20Groups = her1Grouped.filter((g) => g.keys.some((k) => k.startsWith('Barrett+20')));
+assert.equal(barrett20Groups.length, 1);
+assert.deepEqual(barrett20Groups[0].keys.sort(), ['Barrett+20', 'Barrett+20_Her1']);
+const j1912Ev = JSON.parse(fs.readFileSync(path.join(root, 'assets/sources', j1912Sys.token + '.json'), 'utf8'));
+const j1912Grouped = groupReferences(j1912Ev.references, {}, index.references);
+const pelisoliGroups = j1912Grouped.filter((g) => g.shortCitation === 'Pelisoli et al. (2023)');
+assert.equal(pelisoliGroups.length, 2);
+assert.notEqual(pelisoliGroups[0].disambiguator, pelisoliGroups[1].disambiguator);
+
+const { limitMarker, PRESETS, scatterShapeMarkup } = await import('../assets/js/figures.js');
+assert.match(scatterShapeMarkup('magnetic_cv', 'var(--c-mcv)', 'var(--c-mcv)'), /^<circle /);
+assert.match(scatterShapeMarkup('cataclysmic_variable', 'var(--c-cv)', 'var(--c-cv)'), /^<rect /);
+assert.match(scatterShapeMarkup('white_dwarf_pulsar', 'var(--c-wdp)', 'var(--c-wdp)'), /^<polygon /);
+assert.match(scatterShapeMarkup('long_period_radio_transient', 'var(--c-lpt)', 'var(--c-lpt)'), /^<polygon /);
+
+// A09-01: Verify figures.js binds both skyObj and cmdObj on init and checks [data-source] before marking bound
+const figuresSrc = fs.readFileSync(path.join(root, 'assets/js/figures.js'), 'utf8');
+assert.match(figuresSrc, /bindSvgObject\(skyObj\);\s*bindSvgObject\(cmdObj\);/);
+assert.match(figuresSrc, /const targets = doc\.querySelectorAll\('\[data-source\]'\);\s*if \(!targets\.length\) return;/);
+
 for (const [x, y, axes] of [[false, false, ''], [true, false, 'x'], [false, true, 'y'], [true, true, 'xy']]) {
   const marker = limitMarker(x, y);
   assert.equal(marker.axes, axes);
@@ -134,12 +233,44 @@ const luminosityPoint = PRESETS['lrad-lx'].getPoint({
 });
 assert.ok(luminosityPoint.xUL && !luminosityPoint.yUL);
 
-// Check provenance against the full source bundles behind each plotted luminosity.
+// Check provenance against the full source bundles behind each plotted luminosity, plus A12-01 & A19-01 & Batch 2 policy checks.
 const { loadCatalog } = await import('../assets/js/data.js');
 const nativeFetch = globalThis.fetch;
 try {
-  globalThis.fetch = async file => ({ ok: true, json: async () => JSON.parse(fs.readFileSync(path.join(root, file))) });
+  globalThis.fetch = async (file) => {
+    assert.notEqual(file, 'assets/catalog.json', 'Startup must not fetch legacy assets/catalog.json');
+    return { ok: true, json: async () => JSON.parse(fs.readFileSync(path.join(root, file))) };
+  };
   const catalog = await loadCatalog();
+  const arScoCat = catalog.byId.get(arScoSys.source_id);
+  const j1448Sys = catalog.systems.find((s) => s.source_name === 'ASKAP J144834-685644');
+  const arCoordsHtml = formatCoordsBar(arScoCat);
+  assert.match(arCoordsHtml, /ICRS J2016\.0/);
+  assert.match(arCoordsHtml, new RegExp(arScoCat.raJ2000.toFixed(4).replace('.', '\\.')));
+  const j1448CoordsHtml = formatCoordsBar(j1448Sys);
+  assert.match(j1448CoordsHtml, /Published radio \(epoch unspecified\)/);
+  assert.doesNotMatch(j1448CoordsHtml, /J2016\.0/);
+
+  // Batch 2 P01-P06 invariants in loaded catalog
+  assert.equal(catalog.systems.filter((s) => s.distancePc !== null).length, 55);
+  const j1745 = catalog.systems.find((s) => s.source_name === 'ASKAP J174508.9-505149');
+  assert.ok(j1745.classes.includes('cataclysmic_variable') && j1745.classes.includes('long_period_radio_transient'));
+  const qsVirCat = catalog.byId.get(qsVirSys.source_id);
+  assert.match(classTagsHtml(qsVirCat), /Detached PCEB/);
+  assert.equal(catalog.systems.find((s) => s.source_name === 'V1323 Her').porbH, 4.84584);
+  assert.ok(catalog.systems.find((s) => s.source_name === 'VV Pup').porbH > 1.6);
+  assert.equal(catalog.systems.find((s) => s.source_name === 'ILT J1101+5521').precS, 7531.1699);
+  assert.equal(catalog.systems.find((s) => s.source_name === 'V2400 Oph').porbH, null);
+  const eqCet = catalog.systems.find((s) => s.source_name === 'EQ Cet');
+  assert.equal(PRESETS['spin-orb'].getPoint(eqCet).syncInferred, true);
+  assert.ok(!arScoCat.preferred_wd_polar_field_mg);
+  assert.ok(!catalog.systems.find((s) => s.source_name === 'BM CrB').preferred_radio_emission_region_field_gauss);
+  assert.equal(byToken.get(ixVelSys.token).radio.find((r) => r.radio_record_id === 'R0056').primary_reference_key, 'Hewitt+20');
+  assert.ok(byToken.get(ixVelSys.token).supplemental_evidence.some((e) => e.url.includes('2611.07448')));
+  const gleamR79 = byToken.get(gleamSys.token).radio.find((r) => r.radio_record_id === 'R0079');
+  assert.equal(gleamR79.emission_category, 'pulse');
+  assert.equal(gleamR79.publication_detection_status, 'detection');
+
   for (const sys of catalog.systems) {
     const bundle = JSON.parse(fs.readFileSync(path.join(root, 'assets/phase-d-v1/sources', sys.token + '.json')));
     for (const [kind, summary, value, field] of [
@@ -153,6 +284,8 @@ try {
   const ilt = catalog.systems.find(sys => sys.source_name === 'ILT J1101+5521');
   const point = PRESETS['lrad-lx'].getPoint(ilt);
   assert.ok(point.xUL && !point.yUL);
+  const contPoint = PRESETS['lrad-lx'].getPoint(ilt, 'continuum');
+  assert.equal(contPoint, null, 'ILT only has pulse radio rows, so continuum filter should return null');
 } finally {
   globalThis.fetch = nativeFetch;
 }

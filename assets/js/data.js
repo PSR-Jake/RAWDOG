@@ -168,10 +168,8 @@ export function loadCatalog() {
       fetchJson('assets/phase-d-v1/radio.json'),
       fetchJson('assets/phase-d-v1/xray.json'),
       fetchJson('assets/phase-d-v1/polarization.json'),
-      fetchJson('assets/catalog.json'),
-    ]).then(([index, coordsFile, radioRows, xrayRows, polRows, legacyCatalog]) => {
+    ]).then(([index, coordsFile, radioRows, xrayRows, polRows]) => {
       const coordById = new Map((coordsFile.systems || []).map((c) => [c.source_id, c]));
-      const legacyById = new Map((legacyCatalog.systems || []).map((s) => [s.summary.source_id, s]));
 
       const radioById = new Map();
       for (const r of radioRows) {
@@ -193,15 +191,23 @@ export function loadCatalog() {
 
       const systems = index.systems.map((s) => {
         const coord = coordById.get(s.source_id) || {};
-        const leg = legacyById.get(s.source_id) || {};
         const rRows = radioById.get(s.source_id) || [];
         const xRows = xrayById.get(s.source_id) || [];
         const polCount = polById.get(s.source_id) || 0;
-        const radioSummary = summarizeRadio(rRows, leg.radio_labels || []);
+        const radioLabels = s.radio_labels || [];
+        const radioSummary = summarizeRadio(rRows, radioLabels);
+        const radioSummaries = {
+          all: radioSummary,
+          continuum: summarizeRadio(rRows.filter((r) => r.emission_category === 'continuum'), []),
+          pulse: summarizeRadio(
+            rRows.filter((r) => ['pulse', 'burst', 'maximum_pulse'].includes(r.emission_category)),
+            [],
+          ),
+        };
         const xraySummary = summarizeXray(xRows);
 
         const refKeys = new Set([
-          ...splitList(leg.summary?.source_reference_keys),
+          ...splitList(s.legacy_reference_keys),
           ...rRows.flatMap((r) => splitList(r.reference_keys)),
           ...xRows.flatMap((r) => splitList(r.reference_keys)),
         ]);
@@ -247,7 +253,7 @@ export function loadCatalog() {
           porbH: numOrNull(s.preferred_orbital_period_h),
           pspinS: spinS,
           precS: recS,
-          pbeatS: numOrNull(s.preferred_ip_beat_period_s),
+          pbeatS: numOrNull(s.preferred_spin_orbit_beat_period_s) ?? numOrNull(s.preferred_ip_beat_period_s),
           fastPeriod,
           obsCount: numOrNull(s.recorded_radio_observation_count) || 0,
           hasRadio: s.has_radio_data === 'True' || rRows.length > 0,
@@ -256,9 +262,10 @@ export function loadCatalog() {
           polCount,
           hasBField,
           radioSummary,
+          radioSummaries,
           xraySummary,
-          sky: leg.sky || null,
-          cmd: leg.cmd || null,
+          sky: s.sky || null,
+          cmd: s.cmd || null,
           searchText: searchTokens.join(' | '),
           searchCompact: searchTokens.map((t) => t.replace(/\s+/g, '')).join('|'),
         };

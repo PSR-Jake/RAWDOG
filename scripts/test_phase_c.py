@@ -1,6 +1,6 @@
 """Phase C regressions for derived values, provenance, and historical compatibility."""
 from collections import Counter
-from math import pi
+from math import isclose, pi
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import subprocess
@@ -29,25 +29,35 @@ class PhaseC(unittest.TestCase):
     def test_distance_adoptions_and_uncertainty(self):
         d = self.distance
         self.assertEqual(len(d), 59)
-        self.assertEqual(sum(bool(row['distance_pc']) for row in d.values()), 51)
+        self.assertEqual(sum(bool(row['distance_pc']) for row in d.values()), 55)
         for name, mid, central, low, high in [
             ('GLEAM-X J0704-37', 'M04418', 380, 370, 390),
             ('ILT J1101+5521', 'M04294', 503.860168, 394.788361, 651.67334),
             ('ASKAP J174508.9-505149', 'M04669', 322, 261, 392),
+            ('IX Vel', 'M03659', 90.3118515, 90.1680069, 90.4550552),
+            ('J191213.72-441045.1', 'M07093', 236.729919, 231.984863, 241.091064),
+            ('V1084 Her', 'M04045', 465.464233, 461.112823, 469.947906),
+            ('VV Pup', 'M05315', 135.259247, 134.543304, 136.005585),
         ]:
             row = d[name]
             self.assertEqual(row['distance_measurement_id'], mid)
-            self.assertEqual([float(row[key]) for key in ('distance_pc', 'distance_lower_pc', 'distance_upper_pc')],
-                             [central, low, high])
+            for key, expected in zip(('distance_pc', 'distance_lower_pc', 'distance_upper_pc'), (central, low, high)):
+                self.assertAlmostEqual(float(row[key]), expected, places=6, msg=(name, key))
             self.assertEqual(row['source_id'], self.measurement[mid]['source_id'])
         self.assertEqual(d['ILT J1101+5521']['distance_uncertainty_representation'], 'posterior_quantiles')
         self.assertEqual(d['GLEAM-X J0704-37']['distance_kind'], 'model_dependent')
         self.assertEqual(float(d['GLEAM-X J0704-37']['baseline_distance_pc']), 3010.02051)
-        for name in ('ASKAP J144834-685644', 'GPM J071507-114153'):
+        for name in ('ASKAP J144834-685644', 'GPM J071507-114153', 'CM Phe', 'V347 Pup'):
             self.assertEqual(d[name]['distance_pc'], '')
             self.assertTrue(d[name]['missing_distance_reason'])
+        self.assertIn('RUWE', d['CM Phe']['missing_distance_reason'])
+        self.assertIn('RUWE', d['V347 Pup']['missing_distance_reason'])
+        approved_replacements = {
+            'GLEAM-X J0704-37', 'ASKAP J174508.9-505149',
+            'IX Vel', 'J191213.72-441045.1', 'V1084 Her', 'VV Pup',
+        }
         for sid, s in self.system.items():
-            if s['source_name'] not in ('GLEAM-X J0704-37', 'ASKAP J174508.9-505149'):
+            if s['source_name'] not in approved_replacements:
                 self.assertEqual(s['distance_measurement_ids'], d[s['source_name']]['distance_measurement_id'])
                 if s['preferred_distance_pc']:
                     self.assertEqual(float(s['preferred_distance_pc']), float(d[s['source_name']]['distance_pc']))
@@ -269,6 +279,67 @@ class PhaseC(unittest.TestCase):
                             referenced_keys[target, column] = {r[column] for r in datasets[target]}
                         values = ids(value) if multiple else [value]
                         self.assertTrue(set(values) <= referenced_keys[target, column], (name, col, value))
+
+    def test_curated_policy_updates_and_numeric_equivalence(self):
+        # Radio provenance, scope, frequency recovery, and independent J1912 gate (N02, N04, A03-04, A07-06)
+        self.assertEqual(self.radio['R0056']['primary_reference_key'], 'Hewitt+20')
+        self.assertEqual(self.radio['R0056']['distance_role'], 'preferred')
+        self.assertTrue(self.radio['R0056']['lnu_limit_erg_s_hz'])
+        self.assertEqual(
+            (self.radio['R0079']['scope'], self.radio['R0079']['emission_category'],
+             self.radio['R0079']['publication_detection_status'], self.radio['R0079']['eligibility_status']),
+            ('pulse_ensemble', 'pulse', 'detection', 'unavailable'),
+        )
+        self.assertEqual(self.radio['M07033']['frequency_ghz'], '8.4')
+        self.assertEqual(self.radio['M07034']['frequency_ghz'], '8.4')
+        self.assertEqual(self.radio['R0077']['eligibility_status'], 'withheld')
+        self.assertEqual(self.radio['R0077']['lnu_range_low_erg_s_hz'], '')
+
+        # Conditional X-ray rescaling unlocks after adopting 4 Gaia distances, keeping incompatible routes withheld
+        for mid in ('M07159', 'M05355', 'M04109'):
+            self.assertEqual(self.xray[mid]['rescaling_status'], 'rescaled', mid)
+            self.assertTrue(self.xray[mid]['at_adopted_value_erg_s'], mid)
+        for mid in ('M03725', 'M05356'):
+            self.assertEqual(self.xray[mid]['rescaling_status'], 'withheld', mid)
+
+        # Core clocks, strict field removals, and classifications (P01, P02, P05, P06)
+        core = index(read_csv(OUT / 'rawdog_systems_core.csv'), 'source_name')
+        self.assertEqual(float(core['V1323 Her']['preferred_orbital_period_h']), 4.84584)
+        self.assertEqual(core['V1323 Her']['orbital_period_provenance'], 'adopted_after_reanalysis')
+        self.assertAlmostEqual(float(core['VV Pup']['preferred_orbital_period_h']), 1.6739238144)
+        self.assertEqual(float(core['ILT J1101+5521']['preferred_radio_recurrence_period_s']), 7531.1699)
+        self.assertEqual(core['V2400 Oph']['preferred_orbital_period_h'], '')
+        self.assertEqual(core['V2400 Oph']['orbital_period_provenance'], 'conditional_evidence_only')
+        self.assertEqual(core['EQ Cet']['orbital_period_provenance'], 'inferred_from_spin_synchronism')
+        self.assertEqual(core['EQ Cet']['wd_spin_period_provenance'], 'measured')
+        for sync_name in ('HS0922+1333', 'LW Cam', 'UZ For'):
+            self.assertEqual(core[sync_name]['wd_spin_period_provenance'], 'inferred_from_orbit_synchronism')
+        for row in core.values():
+            self.assertEqual(row['preferred_spin_orbit_beat_period_s'], row['preferred_ip_beat_period_s'])
+
+        self.assertEqual(core['AR Sco']['preferred_wd_polar_field_mg'], '')
+        overrides = read_json(PHASE_C / 'curation_overrides.json')['field_removals']
+        for sid in overrides['preferred_radio_emission_region_field_gauss']:
+            match = next(r for r in core.values() if r['source_id'] == sid)
+            self.assertEqual(match['preferred_radio_emission_region_field_gauss'], '', match['source_name'])
+
+        self.assertIn('cataclysmic_variable', ids(core['ASKAP J174508.9-505149']['classification_labels']))
+        self.assertTrue(core['QS Vir']['magnetic_subclass_or_status'].startswith('Detached WD+M'))
+
+        # N11: Numeric-equivalence check separate from exact-byte determinism
+        import csv as _csv
+        import io as _io
+        generated = products()
+        for table_name, key_col in (('radio_luminosities.csv', 'product_id'), ('xray_luminosities.csv', 'measurement_id')):
+            actual_rows = index(read_csv(OUT / table_name), key_col)
+            rebuilt_rows = index(list(_csv.DictReader(_io.StringIO(generated[table_name].decode()))), key_col)
+            self.assertEqual(actual_rows.keys(), rebuilt_rows.keys())
+            for k, row in actual_rows.items():
+                other = rebuilt_rows[k]
+                for col, val in row.items():
+                    if val == other[col]:
+                        continue
+                    self.assertTrue(isclose(float(val), float(other[col]), rel_tol=1e-12), (table_name, k, col))
 
     def test_frozen_xray_and_deterministic_output(self):
         self.assertEqual((OUT / 'xray_measurements.csv').read_bytes(), (PHASE_B / 'xray_measurements.csv').read_bytes())

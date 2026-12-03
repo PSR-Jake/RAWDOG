@@ -4,5 +4,17 @@
     "classification_labels": "cataclysmic_variable; magnetic_cv; long_period_transient; long_period_radio_transient",
     "magnetic_subclass_or_status": "Confirmed CV; magnetic interpretation favored; candidate polar; possible period bouncer",
     "reference_keys": ["Anumarlapudi+25", "Mo+26_ASKAPJ1448"]
+  },
+  "gaia-dr3:5946454415417964032": {
+    "catalog_class_code": "long_period_transient",
+    "classification_labels": "cataclysmic_variable; magnetic_cv; long_period_transient; long_period_radio_transient",
+    "magnetic_subclass_or_status": "Confirmed magnetic CV and radio LPT. Polar favored by Knigge et al. (2026), with subtype unresolved. Candidate period bouncer.",
+    "reference_keys": ["Rose+26", "Knigge+26"]
+  },
+  "gaia-dr3:3612227169936143360": {
+    "catalog_class_code": "non_magnetic_cv",
+    "classification_labels": "cataclysmic_variable",
+    "magnetic_subclass_or_status": "Detached WD+M post-common-envelope binary (pre-CV / hibernating-CV comparison system; low-level accretion debated)",
+    "reference_keys": ["Ridder+25_QSVir"]
   }
 }

@@ -67,7 +67,7 @@
         <div class="search-row">
           <div class="search-input-wrap">
             <svg class="search-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8.5 3a5.5 5.5 0 1 0 3.47 9.77l4.13 4.13a.75.75 0 1 0 1.06-1.06l-4.13-4.13A5.5 5.5 0 0 0 8.5 3ZM4.5 8.5a4 4 0 1 1 8 0 4 4 0 0 1-8 0Z"/></svg>
-            <input id="search-input" type="search" placeholder="Search name, alias, Gaia DR3 ID, ref — or paste RA Dec (e.g. 16:21:47 -22:53:11) for cone search" autocomplete="off" spellcheck="false" aria-label="Search systems or coordinates">
+            <input id="search-input" type="search" placeholder="Search name, alias, Gaia ID, ref, or RA Dec (e.g. 16:21:47 -22:53:11)" autocomplete="off" spellcheck="false" aria-label="Search systems by name, alias, Gaia DR3 ID, reference, or coordinates for cone search">
             <kbd class="shortcut-hint" aria-hidden="true">/</kbd>
             <button type="button" id="search-clear" class="search-clear" aria-label="Clear search" hidden>×</button>
           </div>
@@ -227,6 +227,14 @@
                 <option value="dist-lrad">Distance vs Radio Lν</option>
               </select>
             </label>
+            <label class="inline-select" id="scatter-regime-wrap" hidden>
+              Radio regime
+              <select id="scatter-regime">
+                <option value="all">All regimes</option>
+                <option value="continuum">Continuum / persistent</option>
+                <option value="pulse">Pulse / burst</option>
+              </select>
+            </label>
           </div>
         </div>
         <div class="scatter-stage">
@@ -235,14 +243,18 @@
         </div>
         <div class="scatter-footer">
           <div class="scatter-legend">
-            <span><i class="swatch dot-mcv"></i>mCV</span>
-            <span><i class="swatch dot-cv"></i>CV</span>
-            <span><i class="swatch dot-wdp"></i>WD Pulsar</span>
-            <span><i class="swatch dot-lpt"></i>LPT</span>
-            <span class="legend-sep">·</span>
-            <span>● Established</span>
-            <span>○ Inferred/proposed</span>
-            <span>← X upper limit · ↓ Y upper limit</span>
+            <span class="legend-group">
+              <span><span class="legend-sym" style="color:var(--c-mcv)" aria-hidden="true">●</span>mCV</span>
+              <span><span class="legend-sym" style="color:var(--c-cv)" aria-hidden="true">■</span>CV</span>
+              <span><span class="legend-sym" style="color:var(--c-wdp)" aria-hidden="true">◆</span>WD Pulsar</span>
+              <span><span class="legend-sym" style="color:var(--c-lpt)" aria-hidden="true">▲</span>LPT</span>
+            </span>
+            <span class="legend-group">
+              <span>● Established</span>
+              <span>○ Inferred/proposed</span>
+              <span>Dashed: sync-inferred</span>
+              <span>← X upper limit · ↓ Y upper limit</span>
+            </span>
           </div>
           <p id="scatter-summary" class="muted-sm"></p>
         </div>
@@ -268,7 +280,7 @@
               <img src="figures/v1.0.4-web-r26/rawdog_sky.png" alt="Equatorial and Galactic all-sky maps of 59 RWDCat systems">
             </object>
           </div>
-          <p class="figure-caption">Equatorial (ICRS J2016.0) and Galactic Mollweide projections of all 59 RWDCat systems. Literature-selected sample; not uniformly surveyed.</p>
+          <p class="figure-caption">Equatorial (ICRS J2016.0) and Galactic Mollweide projections of all 59 RWDCat systems (frozen v1.0.4 web r26 snapshot). Literature-selected sample; not uniformly surveyed.</p>
           <details class="compact-details">
             <summary>Coordinate provenance &amp; credits</summary>
             <p>Native Gaia DR3 ICRS positions at J2016.0 for 58 systems; ASKAP J144834−685644 uses its published MeerKAT localization. Includes ESA Gaia astrometry processed by DPAC. <a href="docs/PLOTTING_METHODS.md">Plotting methods</a> · <a href="LICENSING.md#source-credits">Upstream credits</a>.</p>
@@ -293,10 +305,10 @@
               <img src="figures/v1.0.4-web-r26/rawdog_cmd.png" alt="Observed Gaia BP minus RP and absolute G magnitude for 56 systems">
             </object>
           </div>
-          <p class="figure-caption">Observed unresolved Gaia photometry (not extinction-corrected) over Gaia field-star density. The notes below explain the three source exclusions.</p>
+          <p class="figure-caption">Observed unresolved Gaia photometry (not extinction-corrected) over Gaia field-star density (frozen v1.0.4 web r26 snapshot). The notes below explain the three source exclusions.</p>
           <details class="compact-details">
             <summary>Distance adoptions, exclusions &amp; credits</summary>
-            <p>M<sub>G</sub> = G + 5 − 5 log<sub>10</sub>(d / pc) using adopted distances (geometric posteriors or published SED distance). <a href="docs/PLOTTING_METHODS.md">Methods &amp; provenance</a> · <a href="docs/CMD_REVISION_WEB_R13.md">Distance adoption notes</a>.</p>
+            <p>M<sub>G</sub> = G + 5 − 5 log<sub>10</sub>(d / pc) using adopted distances (geometric posteriors or published SED distance). This snapshot plots 56 CMD distances vs. 55 core adopted distances (54 shared, 2 CMD-only Gaia posteriors withheld pending high-RUWE review for CM Phe and V347 Pup, and 1 core-only SED distance for ASKAP J1745). <a href="docs/PLOTTING_METHODS.md">Methods &amp; provenance</a> · <a href="docs/CMD_REVISION_WEB_R13.md">Distance adoption notes</a>.</p>
             <ul>
               <li><strong>ASKAP J174508.9−505149</strong> has a model-dependent distance of 322 pc. A neighbor 0.9″ away contaminates the Gaia BP/RP color.</li>
               <li><strong>ASKAP J144834−685644</strong> lacks a secure Gaia counterpart and an adopted distance.</li>
@@ -323,7 +335,7 @@
           <article class="resource-card">
             <div class="resource-top">
               <h3>Master Systems Table</h3>
-              <span class="meta-tag">59 rows · 43 cols</span>
+              <span class="meta-tag">59 rows · 46 cols</span>
             </div>
             <p>One row per system with coordinates, adopted distances, orbital/spin/recurrence periods, magnetic fields, and multi-wavelength flags.</p>
             <div class="resource-links">
@@ -346,10 +358,10 @@
 
           <article class="resource-card">
             <div class="resource-top">
-              <h3>Radio Polarization</h3>
+              <h3>Polarization</h3>
               <span class="meta-tag">628 rows</span>
             </div>
-            <p>Circular and linear polarization measurements, fractions, handedness/sign conventions, and upper limits linked to radio records.</p>
+            <p>Circular and linear polarization measurements (radio and archival optical records), fractions, handedness/sign conventions, and upper limits.</p>
             <div class="resource-links">
               <a download href="data/phase-b-v1/generated/polarization_measurements.csv" class="btn btn-secondary btn-sm">Download CSV</a>
             </div>
@@ -371,7 +383,7 @@
           <article class="resource-card">
             <div class="resource-top">
               <h3>Adopted Distances &amp; Evidence</h3>
-              <span class="meta-tag"><span id="distance-count">59 systems · 51 adopted distances</span></span>
+              <span class="meta-tag"><span id="distance-count">59 systems · 55 adopted distances</span></span>
             </div>
             <p>Adopted distance table, full evidence ledger (7,219 records), source aliases, and verified arXiv/ADS/DOI reference manifest.</p>
             <div class="resource-links">
@@ -451,7 +463,7 @@ print(f"Loaded {len(systems)} systems and {len(radio)} radio rows.")</code></pre
         <article class="card">
           <h2>Quick Guide &amp; Key Conventions</h2>
           <ul class="guide-list">
-            <li><strong>Literature-selected sample:</strong> Includes detections, marginal signals, and explicit upper limits; coverage is non-uniform.</li>
+            <li><strong>Literature-selected sample &amp; boundaries:</strong> Includes detections, marginal signals, and explicit upper limits (plus detached comparison binary QS Vir and candidate polar ASKAP J1448); CHIME/ILT J1634+44 was withdrawn in v1.0.2 pending secure WD-host evidence. Coverage is non-uniform.</li>
             <li><strong>Overlapping classes:</strong> <code>mCV</code> is a subset of <code>CV</code>; other tags (<code>WD Pulsar</code>, <code>LPT</code>) can overlap without implying a single evolutionary track.</li>
             <li><strong>Host confidence:</strong> Filled markers (<strong>●</strong>) indicate an established WD host; open markers (<strong>○</strong>) mark inferred or proposed hosts.</li>
             <li><strong>Distinct clocks:</strong> Orbital (<code>P_orb</code>), WD spin (<code>P_spin</code>), radio recurrence (<code>P_rec</code>), and beat periods are stored separately and never conflated.</li>

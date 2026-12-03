@@ -1,6 +1,8 @@
 """A compact system view with detailed evidence available via source_id."""
 from collections import Counter, defaultdict
 
+from phase_b.common import ROOT, read_json
+
 from .distances import field
 
 SCALARS = (
@@ -12,6 +14,9 @@ SCALARS = (
 
 
 def products(systems, distances, coordinates, radio, xray, polarization, ledger):
+    overrides = read_json(ROOT / 'data/phase-c-v1/curation_overrides.json')
+    clock_overrides = overrides.get('clock_overrides', {})
+    field_removals = {col: set(sids) for col, sids in overrides.get('field_removals', {}).items()}
     coord = {r['source_id']: r for r in coordinates if r['coordinate_product'] == 'sky_map'}
     by_radio, by_xray = defaultdict(list), defaultdict(list)
     pol = Counter(row['source_id'] for row in polarization)
@@ -33,6 +38,17 @@ def products(systems, distances, coordinates, radio, xray, polarization, ledger)
         xray_records = [r for r in by_xray[sid] if r['availability'] == 'available']
         for alias in dict.fromkeys(value.strip() for value in row['aliases'].split(';') if value.strip()):
             aliases.append({'source_id': sid, 'alias': alias, 'origin': 'v1.0.4 source summary'})
+        scalars = {key: field(row[key]) for key in SCALARS}
+        clk = clock_overrides.get(sid, {})
+        for key in ('preferred_orbital_period_h', 'preferred_wd_spin_period_s',
+                    'preferred_ip_beat_period_s', 'preferred_radio_recurrence_period_s'):
+            if key in clk:
+                scalars[key] = clk[key]
+        for key, removed_sids in field_removals.items():
+            if sid in removed_sids:
+                scalars[key] = None
+        orbital_prov = clk.get('orbital_period_provenance', 'measured' if scalars['preferred_orbital_period_h'] is not None else '')
+        spin_prov = clk.get('wd_spin_period_provenance', 'measured' if scalars['preferred_wd_spin_period_s'] is not None else '')
         core.append({
             'source_id': sid, 'source_name': row['source_name'], 'gaia_dr3_id': row['gaia_dr3_id'],
             'catalog_class_code': row['catalog_class_code'], 'classification_labels': row['classification_labels'],
@@ -45,7 +61,10 @@ def products(systems, distances, coordinates, radio, xray, polarization, ledger)
             'distance_upper_pc': d.get('distance_upper_pc'), 'distance_status': d['distance_status'],
             'distance_method': d.get('distance_method'), 'distance_measurement_id': d['distance_measurement_id'],
             'distance_uncertainty_representation': d.get('distance_uncertainty_representation'),
-            **{key: field(row[key]) for key in SCALARS},
+            **scalars,
+            'preferred_spin_orbit_beat_period_s': scalars['preferred_ip_beat_period_s'],
+            'orbital_period_provenance': orbital_prov,
+            'wd_spin_period_provenance': spin_prov,
             'radio_detection_labels': row['radio_detection_labels'],
             'has_radio_data': any(r['eligibility_status'] != 'unavailable' for r in observations),
             'has_radio_upper_limit': any(r['censoring'] == 'upper_limit' for r in observations),

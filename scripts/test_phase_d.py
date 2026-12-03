@@ -24,11 +24,15 @@ class PhaseD(unittest.TestCase):
         selected = index(systems, 'source_id')
         self.assertEqual(core.keys(), selected.keys())
         self.assertEqual(len(selected), 59)
-        self.assertEqual(sum(bool(r.get('preferred_distance_pc')) for r in systems), 51)
+        self.assertEqual(sum(bool(r.get('preferred_distance_pc')) for r in systems), 55)
         self.assertEqual(selected['gaia-dr3:6050296829033196032']['gaia_dr3_id'], '6050296829033196032')
         self.assertIn('AR Scorpii', selected['gaia-dr3:6050296829033196032']['aliases'])
         self.assertEqual(selected['gaia-dr3:5946454415417964032']['distance_display_method'], 'model_dependent_sed')
         self.assertEqual(selected['gaia-dr3:855784912471554176']['distance_display_method'], 'geometric_posterior')
+        self.assertIn('sky', selected['gaia-dr3:6050296829033196032'])
+        self.assertIn('cmd', selected['gaia-dr3:6050296829033196032'])
+        self.assertIn('radio_labels', selected['gaia-dr3:6050296829033196032'])
+        self.assertIn('waveband', read_json(OUTPUT / 'polarization.json')[0])
         for json_name, source, key in [
             ('radio', C / 'radio_luminosities.csv', 'product_id'),
             ('polarization', B / 'polarization_measurements.csv', 'record_id'),
@@ -63,6 +67,11 @@ class PhaseD(unittest.TestCase):
                 self.assertTrue(all(record['source_id'] == sid for record in data[name]))
                 totals[name] += len(data[name])
         self.assertEqual([totals[k] for k in ('radio', 'polarization', 'coordinates', 'xray')], [354, 628, 175, 58])
+        by_id = index(systems, 'source_id')
+        for sid in ('gaia-dr3:5515820034889610112', 'gaia-dr3:855784912471554176',
+                    'gaia-dr3:6050296829033196032', 'gaia-dr3:1374430388449392000'):
+            bundle = read_json(OUTPUT / 'sources' / (by_id[sid]['token'] + '.json'))
+            self.assertTrue(bundle.get('supplemental_evidence'), sid)
 
     def test_askap_j1448_xray_evidence_and_classification(self):
         sid = 'name:askap-j144834-685644'
@@ -88,11 +97,11 @@ class PhaseD(unittest.TestCase):
     def test_conservative_and_coefficient_invariants(self):
         rows = read_json(OUTPUT / 'radio.json')
         selection = [r for r in rows if r.get('recommended_group_representative') == 'True']
-        self.assertEqual(len(selection), 141)
+        self.assertEqual(len(selection), 142)
         for field, value, count in [
             ('emission_category', 'unspecified', 67), ('publication_detection_status', 'unknown', 85),
-            ('censoring', 'upper_limit', 19), ('rawdog_evidence_class', 'Marginal reported signal', 4),
-            ('frequency_ghz', None, 53), ('distance_role', 'reference_normalization_only', 10),
+            ('censoring', 'upper_limit', 20), ('rawdog_evidence_class', 'Marginal reported signal', 4),
+            ('frequency_ghz', None, 49), ('distance_role', 'reference_normalization_only', 7),
         ]:
             self.assertEqual(sum(r.get(field) == value for r in selection), count, field)
         for row in rows:

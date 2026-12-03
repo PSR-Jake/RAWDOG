@@ -53,15 +53,36 @@ export function symbolMarkup(sys) {
   return `<span class="sys-sym" style="color:${meta.colorVar}" title="${esc(title)}" aria-label="${esc(title)}">${ch}</span>`;
 }
 
+export function formatSubclassStatus(val) {
+  if (!present(val)) return '';
+  const map = {
+    non_magnetic_cv: 'Non-magnetic CV',
+    magnetic_cv: 'Magnetic CV',
+  };
+  return map[val] || String(val);
+}
+
+export function formatSpectralModel(model) {
+  if (!present(model)) return '';
+  const map = {
+    power_law: 'Power law',
+    blackbody: 'Blackbody',
+  };
+  return map[model] || String(model);
+}
+
 export function classTagsHtml(sys) {
   const codes = displayClasses(sys.classification_labels);
-  const tip = sys.magnetic_subclass_or_status ? ` title="${esc(sys.magnetic_subclass_or_status)}"` : '';
-  return `<div class="class-tags"${tip}>${codes
-    .map((c) => {
-      const m = CLASS_META[c] || { short: c.replaceAll('_', ' '), tagClass: '' };
-      return `<span class="class-tag ${m.tagClass}">${esc(m.short)}</span>`;
-    })
-    .join('')}</div>`;
+  const statusText = formatSubclassStatus(sys.magnetic_subclass_or_status);
+  const tip = statusText ? ` title="${esc(statusText)}"` : '';
+  const tags = codes.map((c) => {
+    const m = CLASS_META[c] || { short: c.replaceAll('_', ' '), tagClass: '' };
+    return `<span class="class-tag ${m.tagClass}">${esc(m.short)}</span>`;
+  });
+  if (String(sys.magnetic_subclass_or_status || '').startsWith('Detached WD+M')) {
+    tags.push('<span class="class-tag t-detached">Detached PCEB</span>');
+  }
+  return `<div class="class-tags"${tip}>${tags.join('')}</div>`;
 }
 
 export function formatSci(val, digits = 2) {
@@ -150,6 +171,18 @@ export function prettyLabel(key) {
     model_dependent: 'Model-dependent',
     unknown: 'Unknown',
     unspecified: 'Unspecified',
+    signed_as_reported: 'Signed',
+    unsigned: 'Unsigned',
+    power_law: 'Power law',
+    blackbody: 'Blackbody',
+    polarization_fraction: 'Polarization fraction',
+    stokes_flux_density: 'Stokes flux',
+    polarized_flux_density: 'Polarized flux',
+    stokes_brightness: 'Stokes brightness',
+    polarized_brightness: 'Polarized brightness',
+    polarization_context: 'Polarization context',
+    handedness: 'Handedness',
+    published_radio_frame_unspecified: 'Published radio frame',
   };
   return map[key] || String(key || '—').replaceAll('_', ' ');
 }

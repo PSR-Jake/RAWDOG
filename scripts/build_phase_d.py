@@ -16,7 +16,8 @@ CORE_FIELDS = '''
 source_id source_name gaia_dr3_id classification_labels magnetic_subclass_or_status white_dwarf_host_confidence
 ra_deg dec_deg coordinate_frame coordinate_equinox coordinate_epoch preferred_distance_pc distance_lower_pc
 distance_upper_pc distance_status distance_method distance_uncertainty_representation preferred_orbital_period_h
-preferred_wd_spin_period_s preferred_ip_beat_period_s preferred_radio_recurrence_period_s
+preferred_wd_spin_period_s preferred_ip_beat_period_s preferred_spin_orbit_beat_period_s
+preferred_radio_recurrence_period_s orbital_period_provenance wd_spin_period_provenance
 preferred_wd_mean_photospheric_field_mg preferred_wd_polar_field_mg preferred_wd_local_emission_region_field_mg
 preferred_radio_emission_region_field_gauss has_radio_data has_xray_data has_absolute_radio_luminosity
 has_radio_upper_limit recorded_radio_observation_count
@@ -29,9 +30,10 @@ emission_category eligibility_status eligibility_reason recommended_group_repres
 flux_value_ujy flux_range_low_ujy flux_range_high_ujy flux_limit_ujy
 '''
 POL_FIELDS = '''
-source_id record_id observable stokes_or_correlation handedness sign_representation
+source_id record_id observable waveband stokes_or_correlation handedness sign_representation
 value range_low range_high limit_value unit censoring availability reference_keys
-frequency_reference_ghz original_epoch_or_state
+frequency_reference_ghz frequency_low_ghz frequency_high_ghz frequency_original_text
+original_value original_error_plus original_unit original_text original_epoch_or_state
 '''
 XRAY_FIELDS = '''
 source_id product_id measurement_id original_representation original_value original_unit original_text
@@ -165,21 +167,50 @@ def products():
     issues = read_csv(b / 'review_register.csv')
     coordinates = read_csv(b / 'coordinates.csv')
     c_eligibility = read_csv(c / 'eligibility_report.csv')
-    tokens = {row['summary']['source_id']: row['token'] for row in read_json(ROOT / 'assets/catalog.json')['systems']}
+    legacy_systems = read_json(ROOT / 'assets/catalog.json')['systems']
+    legacy_by_id = {row['summary']['source_id']: row for row in legacy_systems}
+    tokens = {sid: row['token'] for sid, row in legacy_by_id.items()}
     if systems.keys() != tokens.keys() or len(set(tokens.values())) != len(systems):
         raise ValueError('Catalog and provenance tokens must identify the same systems')
+    baseline_by_id = index(read_csv(BASELINE / 'rawdog_source_summary.csv'), 'source_id')
+    supplemental_evidence = defaultdict(list, read_json(ROOT / 'data/phase-d-v1/supplemental_evidence.json'))
+    if supplemental_evidence.keys() - systems.keys():
+        raise ValueError('Supplemental evidence references a non-member')
+    overrides = read_json(PHASE_C / 'curation_overrides.json')
+    for sid in overrides.get('field_removals', {}).get('preferred_radio_emission_region_field_gauss', []):
+        b_gauss = baseline_by_id[sid].get('preferred_radio_emission_region_field_gauss', '')
+        if b_gauss:
+            supplemental_evidence[sid].append({
+                'category': 'Conditional ECM B-field',
+                'title': f'Frequency-derived radio-region field ({b_gauss} G, evidence-only)',
+                'summary': (
+                    f'Withheld from preferred core scalars: {b_gauss} G is inferred from the observing '
+                    'frequency under an assumed fundamental electron-cyclotron maser harmonic (ν ≈ 2.8 MHz G⁻¹ × n B, n = 1), '
+                    'not an independent direct surface field measurement.'
+                ),
+                'citation': 'Barrett et al. (2020)',
+                'url': 'https://doi.org/10.1016/j.asr.2020.04.007',
+            })
     refs = read_json(ROOT / 'assets/reference_links.json')['references']
     if any(row['reference_key'] not in refs for row in supplemental_aliases):
         raise ValueError('Unknown search alias reference')
     result = {
         'index.json': json_bytes({
             'schema_version': '1.0.0',
-            'systems': [{**project(row, CORE_FIELDS), 'token': tokens[row['source_id']],
-                         'aliases': [a['alias'] for a in aliases[row['source_id']]],
-                         'distance_kind': published[row['source_id']]['distance_kind'],
-                         'distance_display_method': distance_display_method(published[row['source_id']]),
-                         'distance_uncertainty_convention': published[row['source_id']]['distance_uncertainty_convention']}
-                        for row in core],
+            'systems': [{
+                **project(row, CORE_FIELDS),
+                'token': tokens[row['source_id']],
+                'aliases': [a['alias'] for a in aliases[row['source_id']]],
+                'distance_kind': published[row['source_id']]['distance_kind'],
+                'distance_display_method': distance_display_method(published[row['source_id']]),
+                'distance_uncertainty_convention': published[row['source_id']]['distance_uncertainty_convention'],
+                'radio_labels': legacy_by_id[row['source_id']].get('radio_labels', []),
+                'sky': {'display_group': legacy_by_id[row['source_id']]['sky']['display_group']}
+                if legacy_by_id[row['source_id']].get('sky') else None,
+                'cmd': {'included': legacy_by_id[row['source_id']]['cmd']['included']}
+                if legacy_by_id[row['source_id']].get('cmd') else None,
+                'legacy_reference_keys': legacy_by_id[row['source_id']].get('summary', {}).get('source_reference_keys', ''),
+            } for row in core],
             'programs': {row['program_id']: row for row in programs},
             'references': {key: val['url'] for key, val in refs.items()},
             'statistics': read_json(c / 'statistics.json'),
@@ -213,6 +244,8 @@ def products():
         bundle['adopted_distance'] = published[sid]
         if sid in publication_corrections:
             bundle['publication_corrections'] = publication_corrections[sid]
+        if sid in supplemental_evidence:
+            bundle['supplemental_evidence'] = supplemental_evidence[sid]
         if sid == xray_evidence_source:
             bundle['xray_evidence'] = xray_evidence
         bundle['search_alias_provenance'] = [r for r in supplemental_aliases if r['source_id'] == sid]

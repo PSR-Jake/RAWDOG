@@ -1,14 +1,14 @@
 {
-  "core_columns": 43,
-  "eligible_frequency_scaled": 163,
+  "core_columns": 46,
+  "eligible_frequency_scaled": 170,
   "eligible_radio_context_groups": 168,
   "eligible_radio_equivalence_groups": 299,
   "eligible_spectral": 305,
-  "preferred_distances": 51,
+  "preferred_distances": 55,
   "program_linked_original_radio_observations": 95,
   "program_linked_radio_records": 227,
   "program_linked_systems": 56,
-  "radio_absolute_records": 274,
+  "radio_absolute_records": 279,
   "radio_alternative_distance_rows": 9,
   "radio_emission_categories": {
     "burst": 20,
@@ -32,7 +32,7 @@
     "point_source_conversion_unverified": 10
   },
   "radio_records": 354,
-  "radio_reference_normalized_records": 31,
+  "radio_reference_normalized_records": 26,
   "radio_statuses": {
     "eligible": 305,
     "ineligible": 37,
@@ -40,37 +40,37 @@
     "withheld": 11
   },
   "radio_uncertainty_statuses": {
-    "conditional_censored_distance_sensitivity": 26,
+    "conditional_censored_distance_sensitivity": 29,
     "incomplete_uncertainty": 37,
-    "normalization_only_flux_offsets_available": 22,
+    "normalization_only_flux_offsets_available": 20,
     "normalization_only_incomplete_uncertainty": 4,
-    "reference_normalized_censored": 5,
-    "separate_flux_and_distance_only": 211
+    "reference_normalized_censored": 2,
+    "separate_flux_and_distance_only": 213
   },
   "radio_upper_limits_eligible": 29,
-  "recommended_radio_representatives": 141,
+  "recommended_radio_representatives": 142,
   "systems": 59,
-  "systems_with_absolute_radio_luminosities": 51,
-  "systems_with_recommended_representatives": 55,
-  "systems_with_reference_normalized_radio_only": 7,
-  "without_preferred_distances": 8,
+  "systems_with_absolute_radio_luminosities": 54,
+  "systems_with_recommended_representatives": 56,
+  "systems_with_reference_normalized_radio_only": 4,
+  "without_preferred_distances": 4,
   "xray_available": 52,
-  "xray_incomplete_or_undecomposed_uncertainty": 27,
+  "xray_incomplete_or_undecomposed_uncertainty": 30,
   "xray_original_upper_limit_records": 10,
   "xray_records": 58,
   "xray_statuses": {
     "existing_retained": 3,
-    "rescaled": 33,
+    "rescaled": 36,
     "unavailable": 6,
-    "withheld": 16
+    "withheld": 13
   },
   "xray_systems_available": 26,
   "xray_uncertainty_statuses": {
     "conditional_censored_distance_only": 7,
     "existing_errors_preserved": 2,
-    "incomplete_uncertainty": 22,
-    "not_evaluated": 22,
-    "published_error_decomposition_unavailable": 5
+    "incomplete_uncertainty": 24,
+    "not_evaluated": 19,
+    "published_error_decomposition_unavailable": 6
   },
   "xray_upper_limits_at_adopted_distance": 9
 }

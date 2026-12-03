@@ -37,6 +37,8 @@ def relations(radio, ledger):
         primary = next((mid for mid in mids if ledger[mid]['value_numeric'] or ledger[mid]['upper_bound']), '')
         if rid in ('R0078', 'R0078:1s') or rid.startswith('R0078:pulse'):
             primary = mids[-1]
+        if rid == 'R0056':
+            primary = 'M03710'
         if rid in ('R0079', 'R0083'):
             primary = ''
         original = ledger.get(primary, {})

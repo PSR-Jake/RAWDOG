@@ -9,11 +9,24 @@ APPROVED = {
               'Reported offsets do not include all possible binary-model systematics.',
     'M04669': 'Adopt the two-component WD/donor SED fit. The nearby Gaia candidate and blended '
               'photometry qualify the association and the fit; WD and donor model assumptions remain.',
+    'M03659': 'Adopt audited Gaia EDR3 Bailer-Jones geometric posterior (RUWE 0.976; counterpart residual 0.009 arcsec).',
+    'M07093': 'Adopt audited Gaia EDR3 Bailer-Jones geometric posterior (RUWE 1.100; literature-confirmed optical counterpart).',
+    'M04045': 'Adopt audited Gaia EDR3 Bailer-Jones geometric posterior (RUWE 0.977; counterpart residual 0.011 arcsec).',
+    'M05315': 'Adopt audited Gaia EDR3 Bailer-Jones geometric posterior (RUWE 1.069; counterpart residual 0.008 arcsec).',
 }
-REPLACEMENTS = {'GLEAM-X J0704-37': 'M04418', 'ASKAP J174508.9-505149': 'M04669'}
+REPLACEMENTS = {
+    'GLEAM-X J0704-37': 'M04418',
+    'ASKAP J174508.9-505149': 'M04669',
+    'IX Vel': 'M03659',
+    'J191213.72-441045.1': 'M07093',
+    'V1084 Her': 'M04045',
+    'VV Pup': 'M05315',
+}
 NO_DISTANCE = {
     'ASKAP J144834-685644': 'No secure Gaia counterpart; distance bounds and scenarios are companion-model conditional.',
     'GPM J071507-114153': 'Gaia position-only solution; YMW16 and NE2001 DM distances are model dependent.',
+    'CM Phe': 'Gaia EDR3 geometric posterior (308.4 pc) used in CMD snapshot is withheld from preferred luminosity distances pending binary photocenter review (Gaia DR3 RUWE 1.626).',
+    'V347 Pup': 'Gaia EDR3 geometric posterior (290.3 pc) used in CMD snapshot is withheld from preferred luminosity distances pending binary photocenter review (Gaia DR3 RUWE 1.515).',
 }
 ALTERNATIVES = {'ILT J1101+5521': 'M04296', 'GLEAM-X J0704-37': 'M04422'}
 

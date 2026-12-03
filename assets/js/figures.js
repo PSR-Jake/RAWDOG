@@ -10,28 +10,32 @@ export const PRESETS = {
     yLabel: 'WD spin or radio recurrence period (s)',
     getPoint: (s) => {
       if (s.porbH === null || !s.fastPeriod) return null;
+      const syncInferred = (s.orbital_period_provenance || '').startsWith('inferred_from_') ||
+        (s.wd_spin_period_provenance || '').startsWith('inferred_from_');
       return {
         x: s.porbH,
         y: s.fastPeriod.value,
         xUL: false, yUL: false,
+        syncInferred,
         xFmt: `${formatCompactNumber(s.porbH)} h`,
-        yFmt: `${formatCompactNumber(s.fastPeriod.value)} s (${s.fastPeriod.kind})`,
+        yFmt: `${formatCompactNumber(s.fastPeriod.value)} s (${s.fastPeriod.kind}${syncInferred ? ', sync-inferred' : ''})`,
       };
     },
   },
   'lrad-lx': {
     xLabel: 'X-ray luminosity L_X (erg s⁻¹)',
     yLabel: 'Radio spectral luminosity Lν (erg s⁻¹ Hz⁻¹)',
-    getPoint: (s) => {
+    getPoint: (s, regime = 'all') => {
       const lx = s.xraySummary.repLx;
-      const lnu = s.radioSummary.repLnu;
+      const rSum = s.radioSummaries?.[regime] || s.radioSummary;
+      const lnu = rSum.repLnu;
       if (lx === null || lnu === null || lx <= 0 || lnu <= 0) return null;
       return {
         x: lx,
         y: lnu,
-        xUL: s.xraySummary.repLxIsUL, yUL: s.radioSummary.repLnuIsUL,
+        xUL: s.xraySummary.repLxIsUL, yUL: rSum.repLnuIsUL,
         xFmt: `${s.xraySummary.repLxIsUL ? '< ' : ''}${formatSciPlain(lx)} erg/s`,
-        yFmt: `${s.radioSummary.repLnuIsUL ? '< ' : ''}${formatSciPlain(lnu)} erg/s/Hz`,
+        yFmt: `${rSum.repLnuIsUL ? '< ' : ''}${formatSciPlain(lnu)} erg/s/Hz`,
       };
     },
   },
@@ -52,15 +56,16 @@ export const PRESETS = {
   'dist-lrad': {
     xLabel: 'Adopted distance (pc)',
     yLabel: 'Radio spectral luminosity Lν (erg s⁻¹ Hz⁻¹)',
-    getPoint: (s) => {
-      const lnu = s.radioSummary.repLnu;
+    getPoint: (s, regime = 'all') => {
+      const rSum = s.radioSummaries?.[regime] || s.radioSummary;
+      const lnu = rSum.repLnu;
       if (s.distancePc === null || lnu === null || lnu <= 0) return null;
       return {
         x: s.distancePc,
         y: lnu,
-        xUL: false, yUL: s.radioSummary.repLnuIsUL,
+        xUL: false, yUL: rSum.repLnuIsUL,
         xFmt: `${formatCompactNumber(s.distancePc)} pc`,
-        yFmt: `${s.radioSummary.repLnuIsUL ? '< ' : ''}${formatSciPlain(lnu)} erg/s/Hz`,
+        yFmt: `${rSum.repLnuIsUL ? '< ' : ''}${formatSciPlain(lnu)} erg/s/Hz`,
       };
     },
   },
@@ -84,6 +89,22 @@ function expLabel(e) {
   return `10${String(e).replace('-', '−').replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)])}`;
 }
 
+export function scatterShapeMarkup(group, fill, color, dashed = false) {
+  const dash = dashed ? ' stroke-dasharray="3,2"' : '';
+  switch (group) {
+    case 'cataclysmic_variable':
+      return `<rect x="-4.8" y="-4.8" width="9.6" height="9.6" fill="${fill}" stroke="${color}" stroke-width="2"${dash}/>`;
+    case 'white_dwarf_pulsar':
+      return `<polygon points="0,-6.5 6.5,0 0,6.5 -6.5,0" fill="${fill}" stroke="${color}" stroke-width="2"${dash}/>`;
+    case 'long_period_radio_transient':
+    case 'long_period_transient':
+      return `<polygon points="0,-6.2 5.8,4.6 -5.8,4.6" fill="${fill}" stroke="${color}" stroke-width="2"${dash}/>`;
+    case 'magnetic_cv':
+    default:
+      return `<circle r="5.2" fill="${fill}" stroke="${color}" stroke-width="2"${dash}/>`;
+  }
+}
+
 export function limitMarker(xUL, yUL) {
   if (xUL && yUL) return { axes: 'xy', path: 'M0 0H-11m0 0 4 -3m-4 3 4 3 M0 0V11m0 0 -3 -4m3 4 3 -4' };
   if (xUL) return { axes: 'x', path: 'M0 0H-11m0 0 4 -3m-4 3 4 3' };
@@ -91,14 +112,14 @@ export function limitMarker(xUL, yUL) {
   return { axes: '', path: '' };
 }
 
-function measurementNote(sys, kind, science, value, refLinks) {
+function measurementNote(sys, kind, science, value, refLinks, regime = 'all') {
   const radio = kind === 'radio';
-  const pick = (radio ? sys.radioSummary : sys.xraySummary).representative;
+  const pick = (radio ? (sys.radioSummaries?.[regime] || sys.radioSummary) : sys.xraySummary).representative;
   const row = science[kind].find(r => (radio ? r.radio_record_id : r.measurement_id) === pick.id);
   if (!row) return '<p>Measurement record unavailable.</p>';
   const band = radio
-    ? (row.frequency_ghz ? row.frequency_ghz + ' GHz' : row.frequency_low_ghz && row.frequency_high_ghz ? row.frequency_low_ghz + '–' + row.frequency_high_ghz + ' GHz' : '')
-    : (row.energy_low_kev && row.energy_high_kev ? row.energy_low_kev + '–' + row.energy_high_kev + ' keV' : row.energy_type);
+    ? (row.frequency_ghz ? row.frequency_ghz + ' GHz' : row.frequency_low_ghz && row.frequency_high_ghz ? row.frequency_low_ghz + '–' + row.frequency_high_ghz + ' GHz' : (row.frequency_original_text || ''))
+    : (row.energy_low_kev && row.energy_high_kev ? row.energy_low_kev + '–' + row.energy_high_kev + ' keV' : row.energy_type) + (row.energy_type === 'bolometric' ? ' (bolometric)' : '');
   const epoch = row.time_iso || row.epoch_text || row.original_epoch_or_state;
   const link = '#source=' + encodeURIComponent(sys.source_id) + '&record=' + encodeURIComponent('science-' + kind + '-' + pick.id);
   const refs = splitList(row.reference_keys || row.primary_reference_key).map(key => {
@@ -114,6 +135,8 @@ export function createFiguresController({ systems, onSelectSource, onCopy }) {
   const tooltip = document.getElementById('scatter-tooltip');
   const summaryEl = document.getElementById('scatter-summary');
   const presetSelect = document.getElementById('scatter-preset');
+  const regimeWrap = document.getElementById('scatter-regime-wrap');
+  const regimeSelect = document.getElementById('scatter-regime');
   const syncCheckbox = document.getElementById('figure-sync-filter');
   const syncCountEl = document.getElementById('figure-sync-count');
   const skyObj = document.getElementById('sky-plot');
@@ -134,11 +157,14 @@ export function createFiguresController({ systems, onSelectSource, onCopy }) {
     ++detailRequest;
     detail.hidden = true;
     const presetKey = presetSelect.value;
+    const isRadioPreset = presetKey === 'lrad-lx' || presetKey === 'dist-lrad';
+    if (regimeWrap) regimeWrap.hidden = !isRadioPreset;
+    const regime = isRadioPreset && regimeSelect ? regimeSelect.value : 'all';
     const preset = PRESETS[presetKey] || PRESETS['spin-orb'];
     const pool = activeSystems();
     const pts = [];
     for (const s of pool) {
-      const p = preset.getPoint(s);
+      const p = preset.getPoint(s, regime);
       if (p && p.x > 0 && p.y > 0) pts.push({ sys: s, ...p });
     }
 
@@ -193,7 +219,7 @@ export function createFiguresController({ systems, onSelectSource, onCopy }) {
 
       const marker = limitMarker(p.xUL, p.yUL);
       markup += `<g transform="translate(${cx} ${cy})" class="scatter-pt" data-limit="${marker.axes}" data-pt="${i}" tabindex="0" role="button" aria-label="${esc(p.sys.source_name)}" style="cursor:pointer">
-        <circle r="5.5" fill="${fill}" stroke="${color}" stroke-width="2"/>
+        ${scatterShapeMarkup(grp, fill, color, Boolean(p.syncInferred))}
         ${marker.path ? `<path d="${marker.path}" fill="none" stroke="${color}" stroke-width="2"/>` : ''}
       </g>`;
     });
@@ -230,8 +256,8 @@ export function createFiguresController({ systems, onSelectSource, onCopy }) {
         try {
           const { science, refLinks } = await loadSourceDetail(p.sys);
           if (request !== detailRequest) return;
-          detail.insertAdjacentHTML('beforeend', measurementNote(p.sys, 'radio', science, p.yFmt, refLinks));
-          if (presetKey === 'lrad-lx') detail.insertAdjacentHTML('beforeend', measurementNote(p.sys, 'xray', science, p.xFmt, refLinks));
+          detail.insertAdjacentHTML('beforeend', measurementNote(p.sys, 'radio', science, p.yFmt, refLinks, regime));
+          if (presetKey === 'lrad-lx') detail.insertAdjacentHTML('beforeend', measurementNote(p.sys, 'xray', science, p.xFmt, refLinks, regime));
           const copy = document.createElement('button');
           copy.className = 'btn btn-secondary btn-sm';
           copy.textContent = 'Copy measurement details';
@@ -252,11 +278,13 @@ export function createFiguresController({ systems, onSelectSource, onCopy }) {
     });
   }
 
-  function bindSvgObject(obj) {
+  function bindSvgObject(obj, syncVisibility = true) {
     const doc = obj?.contentDocument;
-    if (!doc || doc.documentElement.dataset.rwdcatBound) return;
+    if (!doc || !doc.documentElement || doc.documentElement.dataset.rwdcatBound) return;
+    const targets = doc.querySelectorAll('[data-source]');
+    if (!targets.length) return;
     doc.documentElement.dataset.rwdcatBound = '1';
-    for (const el of doc.querySelectorAll('[data-source]')) {
+    for (const el of targets) {
       el.style.cursor = 'pointer';
       el.addEventListener('click', (ev) => {
         ev.preventDefault();
@@ -269,10 +297,12 @@ export function createFiguresController({ systems, onSelectSource, onCopy }) {
         }
       });
     }
-    syncSvgPlots();
+    if (syncVisibility) syncSvgPlots();
   }
 
   function syncSvgPlots() {
+    bindSvgObject(skyObj, false);
+    bindSvgObject(cmdObj, false);
     const synced = syncCheckbox.checked;
     for (const [obj, isCmd, countEl] of [
       [skyObj, false, skyCountEl],
@@ -295,6 +325,7 @@ export function createFiguresController({ systems, onSelectSource, onCopy }) {
   skyObj?.addEventListener('load', () => bindSvgObject(skyObj));
   cmdObj?.addEventListener('load', () => bindSvgObject(cmdObj));
   presetSelect?.addEventListener('change', renderScatter);
+  regimeSelect?.addEventListener('change', renderScatter);
   syncCheckbox?.addEventListener('change', () => {
     renderScatter();
     syncSvgPlots();
@@ -307,8 +338,9 @@ export function createFiguresController({ systems, onSelectSource, onCopy }) {
     syncSvgPlots();
   }
 
-  // Try binding in case SVG already loaded before JS ran
+  // Try binding in case either SVG already loaded before JS ran
   bindSvgObject(skyObj);
+  bindSvgObject(cmdObj);
   renderScatter();
 
   return { updateFilteredTokens, renderScatter, syncSvgPlots };

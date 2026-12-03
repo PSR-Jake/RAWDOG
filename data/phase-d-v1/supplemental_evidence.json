@@ -1,0 +1,102 @@
+{
+  "gaia-dr3:5515820034889610112": [
+    {
+      "category": "Radio detection (preprint)",
+      "title": "First radio detection in 10 h ASKAP EMU track",
+      "summary": "0.35 ± 0.05 mJy (~7σ) at 943.5 MHz (Lν ≈ 3.42 ± 0.49 × 10¹⁵ erg s⁻¹ Hz⁻¹ at 90.31 pc); independent historical limits (<42 µJy MeerKAT, <0.6 mJy ATCA) remain separate.",
+      "citation": "Rao et al. (2026 preprint, arXiv:2611.07448, Table 1 & §IV.1)",
+      "url": "https://arxiv.org/abs/2611.07448"
+    }
+  ],
+  "gaia-dr3:855784912471554176": [
+    {
+      "category": "Distance scenario",
+      "title": "Published 300 ± 30 pc SED model distance",
+      "summary": "Rodriguez et al. (2026) SED modeling yields 300 ± 30 pc, scaling fixed-flux luminosities by 0.355× relative to the preferred Gaia EDR3 geometric posterior (503.86 pc); a 333 pc alternative is also tracked.",
+      "citation": "Rodriguez et al. (2026, Table 2 & §2)",
+      "url": "https://doi.org/10.33232/001c.167716"
+    },
+    {
+      "category": "Timing provenance",
+      "title": "Barycentric recurrence (7531.1699 s) vs. historical 7531.7868 s",
+      "summary": "Adopted barycentric radio recurrence 7531.1699 ± 0.0012 s (M04307) differs by 0.6169 s from de Ruiter et al. (2025) 7531.7868 s; later footnote attributes the earlier figure to topocentric timing while discovery Methods describe barycentred TOAs.",
+      "citation": "Rodriguez et al. (2026, §2.2 footnote 2) & de Ruiter et al. (2025)",
+      "url": "https://doi.org/10.33232/001c.167716"
+    }
+  ],
+  "gaia-dr3:4611319954072608384": [
+    {
+      "category": "Clock review",
+      "title": "TESS 4.84584 h orbit adopted; spin–beat closure under review",
+      "summary": "Bruch (2024, Table 3) gives P_orb = 0.20191(2) d (4.84584 ± 0.00048 h, consistent with Dağ et al. 2026 and Anzolin et al. 2008 4.846 h alias) over legacy 2.670 h. Combining 1520.51 s spin with 4.84584 h implies a beat near 1665.7 s vs. stored 1697 s, so the triplet remains under joint review.",
+      "citation": "Bruch (2024, Table 3) & Dağ et al. (2026)"
+    }
+  ],
+  "gaia-dr3:4112610784274894208": [
+    {
+      "category": "Conditional clock",
+      "title": "Spin–beat derived orbital period (3.4157 ± 0.0097 h)",
+      "summary": "No direct photometric or spectroscopic orbital signal is detected in K2; the ~3.416 h period (M03201) is conditionally inferred from the 927.7 s spin and 1003.4 s beat periods.",
+      "citation": "Langford et al. (2022, Table 1)"
+    }
+  ],
+  "gaia-dr3:4193346037615507968": [
+    {
+      "category": "Epoch-dependent beat",
+      "title": "Staubert et al. (2003) Table 5 beat solutions & long-term drift",
+      "summary": "At epoch 1995.2, optical-only trough timing gives 50.28 (+0.21/−0.15) d (misattributed to the combined fit in ledger M02667) while the optical+X-ray joint fit gives 50.062 (+0.064/−0.066) d. Subsequent synchronization evolution shifted the beat to ~61.7 d by 2013.",
+      "citation": "Staubert et al. (2003, Table 5) & Boyd et al. (2014)",
+      "url": "https://arxiv.org/abs/astro-ph/0306072"
+    }
+  ],
+  "gaia-dr3:719893044876142848": [
+    {
+      "category": "Magnetic field uncertainty",
+      "title": "Local cyclotron field 34 ± 2 MG (uncertainty restored)",
+      "summary": "Kolbin et al. (2023) report 34 ± 2 MG for the local cyclotron emission fit (M05434 omitted ±2 MG in the baseline ledger), distinct from the 28.5 ± 1.5 MG photospheric estimate.",
+      "citation": "Kolbin et al. (2023, §4)",
+      "url": "https://doi.org/10.1134/S1063773723080029"
+    }
+  ],
+  "gaia-dr3:6050296829033196032": [
+    {
+      "category": "Model-inferred B-field",
+      "title": "WD polar field (~15 MG) retained as model evidence only",
+      "summary": "The ~15 MG polar field is inferred from Barrett & Gurwell synchrotron modeling alongside a UV Zeeman upper limit (<100 MG) and is excluded from direct preferred WD surface scalars.",
+      "citation": "Barrett & Gurwell; UV Zeeman constraint"
+    }
+  ],
+  "gaia-dr3:2123837555230207744": [
+    {
+      "category": "Field geometry & local diagnostics",
+      "title": "Centered dipole (22 MG) vs. offset/local fields (13–14.5 MG)",
+      "summary": "The preferred 22 MG value comes from a centered-dipole model; offset-dipole geometry favors ~14 MG at the active pole, consistent with 13.6–14.5 MG local cyclotron fits and a 13 MG Balmer absorption mean.",
+      "citation": "Wickramasinghe & Ferrario; local cyclotron & Zeeman literature"
+    }
+  ],
+  "gaia-dr3:4972697024889419520": [
+    {
+      "category": "Distance review",
+      "title": "CMD Gaia distance (308.4 pc) withheld pending high-RUWE review",
+      "summary": "The Gaia EDR3 geometric posterior (305.4–311.2 pc) plotted in the CMD snapshot has Gaia DR3 RUWE = 1.626 and is withheld from preferred luminosity distances pending binary photocenter/systematics review.",
+      "citation": "Bailer-Jones et al. (2021) & Gaia DR3 I/355"
+    }
+  ],
+  "gaia-dr3:5553468275089335040": [
+    {
+      "category": "Distance review",
+      "title": "CMD Gaia distance (290.3 pc) withheld pending high-RUWE review",
+      "summary": "The Gaia EDR3 geometric posterior (289.3–291.5 pc) plotted in the CMD snapshot has Gaia DR3 RUWE = 1.515 and is withheld from preferred luminosity distances pending binary photocenter/systematics review.",
+      "citation": "Bailer-Jones et al. (2021) & Gaia DR3 I/355"
+    }
+  ],
+  "gaia-dr3:5946454415417964032": [
+    {
+      "category": "Illustrative model B-field",
+      "title": "Illustrative dipole model inputs (4 MG WD / 1.2 kG companion)",
+      "summary": "Rose et al. (2026) use 4 MG and 1.2 kG as illustrative dipole-model parameters rather than uniquely constrained field measurements; retained as evidence-only.",
+      "citation": "Rose et al. (2026)",
+      "url": "https://doi.org/10.1038/s41550-026-03027-w"
+    }
+  ]
+}

@@ -54,7 +54,7 @@ R0052,gaia-dr3:5553468275089335040,M05779,EQ:R0052,OBS:gaia-dr3:5553468275089335
 R0053,gaia-dr3:674214551557961984,M05913,EQ:R0053,OBS:gaia-dr3:674214551557961984/Coppejans+16/obs1,,measurement,observation_context_identified,obs1,Coppejans+16,M05913
 R0054,gaia-dr3:683908812437792000,M06019,EQ:R0054,OBS:gaia-dr3:683908812437792000/Coppejans+16/obs1,,measurement,observation_context_identified,obs1,Coppejans+16,M06019
 R0055,gaia-dr3:683908812437792000,M06020,EQ:R0055,OBS:gaia-dr3:683908812437792000/Coppejans+16/obs2,,measurement,observation_context_identified,obs2,Coppejans+16,M06020
-R0056,gaia-dr3:5515820034889610112,M03709,EQ:R0056,OBS:gaia-dr3:5515820034889610112/Koerding+11_IXVel/epoch-unresolved,,measurement,epoch_unresolved,,Koerding+11_IXVel,M03709; M03710
+R0056,gaia-dr3:5515820034889610112,M03710,EQ:R0056,OBS:gaia-dr3:5515820034889610112/Hewitt+20/2018-10-31,,measurement,observation_context_identified,2018-10-31,Hewitt+20,M03709; M03710
 R0057,gaia-dr3:1091051096255456384,M06159,EQ:R0057,OBS:gaia-dr3:1091051096255456384/Coppejans+16/obs3,,measurement,observation_context_identified,obs3,Coppejans+16,M06159; M06164
 R0058,gaia-dr3:1091051096255456384,M06152,EQ:R0058,OBS:gaia-dr3:1091051096255456384/Coppejans+16/obs2,,measurement,observation_context_identified,obs2,Coppejans+16,M06152; M06165
 R0059,gaia-dr3:1123169888190445568,M03832,EQ:R0059,OBS:gaia-dr3:1123169888190445568/Coppejans+16/obs1,,measurement,observation_context_identified,obs1,Coppejans+16,M03832

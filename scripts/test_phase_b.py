@@ -385,6 +385,16 @@ class Integrity(unittest.TestCase):
         self.assertTrue(all(row['censoring'] == 'upper_limit' and row['value'] == '' for row in limits))
         self.assertTrue(any(row['observable'] == 'stokes_brightness' for row in rows.values()))
         self.assertTrue(any(row['observable'] == 'stokes_flux_density' for row in rows.values()))
+        for mid, band in (
+            ('M07049', 'optical'), ('M07050', 'optical'), ('M05771', 'optical'),
+            ('M04066', 'optical'), ('M07030', 'radio'), ('M07202', 'radio'),
+        ):
+            self.assertEqual(rows[mid]['waveband'], band, mid)
+        self.assertEqual(
+            (rows['M07050']['observable'], rows['M07050']['availability'],
+             rows['M07050']['limit_value'], rows['M07050']['censoring']),
+            ('polarization_context', 'text_only', '', 'none'),
+        )
 
     def test_coordinates_scientific_equivalence_and_provenance(self):
         rows = {(r['source_id'], r['coordinate_product']): r for r in generated('coordinates')}
